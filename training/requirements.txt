@@ -1,0 +1,7 @@
+# Versions used for the released runs (Python 3.12, CUDA H200).
+torch==2.10.0
+transformers==5.27.1
+peft==0.22.0
+accelerate
+safetensors
+ml_dtypes

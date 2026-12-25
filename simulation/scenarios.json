@@ -1,0 +1,2379 @@
+{
+  "status": "SENSITIVITY",
+  "notice": "Design-sensitivity scenarios. Not experimental results, forecasts, targets or confidence intervals. low/mid/high are the 5th, 50th and 95th percentiles of one joint sensitivity simulation, assuming 1,250 kept premise tasks.",
+  "draws": 40000,
+  "seed": 20261230,
+  "metrics": [
+    {
+      "id": "input.teaching_effect",
+      "label": "Latent teaching potency",
+      "unit": "logit",
+      "low": -0.119,
+      "mid": 0.222,
+      "high": 0.64,
+      "parents": [],
+      "assumption": "75% benefit worlds (lognormal, median 0.28), 15% exact null, 10% harm (median -0.12). Judgement, not fitted.",
+      "replace_with": "Not measurable; delete once D-A is measured"
+    },
+    {
+      "id": "input.wrong_trace_cost",
+      "label": "Latent cost of wrong traces",
+      "unit": "logit",
+      "low": 0.0,
+      "mid": 0.366,
+      "high": 0.848,
+      "parents": [],
+      "assumption": "Uniform 0-0.9 per unit share of wrong traces; 0 in null worlds. Judgement.",
+      "replace_with": "Not measurable; delete once D-F and F-E are measured"
+    },
+    {
+      "id": "yield.premise.keep_rate",
+      "label": "Premise tasks kept per raw task",
+      "unit": "%",
+      "low": 14.765,
+      "mid": 23.661,
+      "high": 34.456,
+      "parents": [],
+      "assumption": "Beta(12,38): observed yield 12/45 (pilot raw) and 12/55 (partially gated round 1) pooled at half weight. The denominators differ.",
+      "replace_with": "Complete task manifest and gate log, kept divided by all raw tasks"
+    },
+    {
+      "id": "yield.premise.teacher_pass_rate",
+      "label": "Teacher pass rate on kept tasks",
+      "unit": "%",
+      "low": 74.876,
+      "mid": 88.495,
+      "high": 96.273,
+      "parents": [],
+      "assumption": "Beta(21,3): real pilot 42/48 at half weight because attempts cluster by task.",
+      "replace_with": "Teacher log: accepted / completed attempts"
+    },
+    {
+      "id": "quality.B.keep_rate",
+      "label": "B (stock builder): environments passing all gates",
+      "unit": "%",
+      "low": 9.744,
+      "mid": 23.625,
+      "high": 46.534,
+      "parents": [
+        "quality.D.keep_rate"
+      ],
+      "assumption": "Shared builder-skill latent. Tuning helps in 70%, does nothing in 20% and hurts in 10% of worlds.",
+      "replace_with": "Gate log: kept / attempted"
+    },
+    {
+      "id": "quality.B.defect_rate",
+      "label": "B (stock builder): audited environments with a defect",
+      "unit": "%",
+      "low": 4.0,
+      "mid": 14.0,
+      "high": 32.0,
+      "parents": [
+        "quality.B.keep_rate"
+      ],
+      "assumption": "Better builders have fewer defects; blind audit of 50 retained environments.",
+      "replace_with": "Blind audit sheet of 50 environments"
+    },
+    {
+      "id": "quality.B.cheat_leak",
+      "label": "B (stock builder): audited environments that reward a new cheat",
+      "unit": "%",
+      "low": 0.0,
+      "mid": 4.0,
+      "high": 14.0,
+      "parents": [
+        "quality.B.defect_rate"
+      ],
+      "assumption": "A subset of the audited defects.",
+      "replace_with": "Blind audit sheet of 50 environments"
+    },
+    {
+      "id": "quality.C.keep_rate",
+      "label": "C (tuned builder): environments passing all gates",
+      "unit": "%",
+      "low": 11.344,
+      "mid": 29.216,
+      "high": 57.135,
+      "parents": [
+        "quality.B.keep_rate"
+      ],
+      "assumption": "Shared builder-skill latent. Tuning helps in 70%, does nothing in 20% and hurts in 10% of worlds.",
+      "replace_with": "Gate log: kept / attempted"
+    },
+    {
+      "id": "quality.C.defect_rate",
+      "label": "C (tuned builder): audited environments with a defect",
+      "unit": "%",
+      "low": 2.0,
+      "mid": 12.0,
+      "high": 30.0,
+      "parents": [
+        "quality.C.keep_rate"
+      ],
+      "assumption": "Better builders have fewer defects; blind audit of 50 retained environments.",
+      "replace_with": "Blind audit sheet of 50 environments"
+    },
+    {
+      "id": "quality.C.cheat_leak",
+      "label": "C (tuned builder): audited environments that reward a new cheat",
+      "unit": "%",
+      "low": 0.0,
+      "mid": 2.0,
+      "high": 12.0,
+      "parents": [
+        "quality.C.defect_rate"
+      ],
+      "assumption": "A subset of the audited defects.",
+      "replace_with": "Blind audit sheet of 50 environments"
+    },
+    {
+      "id": "quality.D.keep_rate",
+      "label": "D (prompted strong builder): environments passing all gates",
+      "unit": "%",
+      "low": 17.433,
+      "mid": 33.763,
+      "high": 54.494,
+      "parents": [
+        "yield.premise.keep_rate"
+      ],
+      "assumption": "Shared builder-skill latent. Tuning helps in 70%, does nothing in 20% and hurts in 10% of worlds.",
+      "replace_with": "Gate log: kept / attempted"
+    },
+    {
+      "id": "quality.D.defect_rate",
+      "label": "D (prompted strong builder): audited environments with a defect",
+      "unit": "%",
+      "low": 2.0,
+      "mid": 10.0,
+      "high": 26.0,
+      "parents": [
+        "quality.D.keep_rate"
+      ],
+      "assumption": "Better builders have fewer defects; blind audit of 50 retained environments.",
+      "replace_with": "Blind audit sheet of 50 environments"
+    },
+    {
+      "id": "quality.D.cheat_leak",
+      "label": "D (prompted strong builder): audited environments that reward a new cheat",
+      "unit": "%",
+      "low": 0.0,
+      "mid": 2.0,
+      "high": 10.0,
+      "parents": [
+        "quality.D.defect_rate"
+      ],
+      "assumption": "A subset of the audited defects.",
+      "replace_with": "Blind audit sheet of 50 environments"
+    },
+    {
+      "id": "quality.C_minus_B.keep_rate",
+      "label": "C - B: environments passing all gates",
+      "unit": "pp",
+      "low": -3.343,
+      "mid": 5.298,
+      "high": 17.573,
+      "parents": [
+        "quality.C.keep_rate",
+        "quality.B.keep_rate"
+      ],
+      "assumption": "Difference within each draw.",
+      "replace_with": "Difference of the two measured rates"
+    },
+    {
+      "id": "quality.C_minus_D.keep_rate",
+      "label": "C - D: environments passing all gates",
+      "unit": "pp",
+      "low": -18.303,
+      "mid": -4.082,
+      "high": 13.43,
+      "parents": [
+        "quality.C.keep_rate",
+        "quality.D.keep_rate"
+      ],
+      "assumption": "Difference within each draw.",
+      "replace_with": "Difference of the two measured rates"
+    },
+    {
+      "id": "quality.C_minus_B.defect_rate",
+      "label": "C - B: audited environments with a defect",
+      "unit": "pp",
+      "low": -14.0,
+      "mid": -2.0,
+      "high": 10.0,
+      "parents": [
+        "quality.C.defect_rate",
+        "quality.B.defect_rate"
+      ],
+      "assumption": "Difference within each draw.",
+      "replace_with": "Difference of the two measured rates"
+    },
+    {
+      "id": "quality.C_minus_D.defect_rate",
+      "label": "C - D: audited environments with a defect",
+      "unit": "pp",
+      "low": -10.0,
+      "mid": 2.0,
+      "high": 14.0,
+      "parents": [
+        "quality.C.defect_rate",
+        "quality.D.defect_rate"
+      ],
+      "assumption": "Difference within each draw.",
+      "replace_with": "Difference of the two measured rates"
+    },
+    {
+      "id": "yield.premise.kept_under_cap",
+      "label": "Kept tasks if building stops at USD 80",
+      "unit": "tasks",
+      "low": 299.938,
+      "mid": 625.211,
+      "high": 1242.614,
+      "parents": [
+        "yield.premise.keep_rate",
+        "cost.per_raw_task"
+      ],
+      "assumption": "USD 80 / cost per raw task x keep rate, at most 1,250; the protocol defers below 600.",
+      "replace_with": "Task manifest count at the USD 80 boundary"
+    },
+    {
+      "id": "yield.premise.raw_needed",
+      "label": "Raw tasks needed for the target",
+      "unit": "tasks",
+      "low": 3730.2,
+      "mid": 5440.907,
+      "high": 8728.516,
+      "parents": [
+        "yield.premise.kept_tasks",
+        "yield.premise.keep_rate"
+      ],
+      "assumption": "CONDITIONAL on 1,250 kept: kept tasks / keep rate. Can exceed the protocol's 5,568-task session limit.",
+      "replace_with": "Raw task manifest count"
+    },
+    {
+      "id": "yield.premise.kept_tasks",
+      "label": "Kept premise tasks",
+      "unit": "tasks",
+      "low": 1253.539,
+      "mid": 1286.933,
+      "high": 1320.951,
+      "parents": [],
+      "assumption": "Assumes the build reaches 1,250 tasks; 0-6% overshoot at the round boundary.",
+      "replace_with": "Final kept-task manifest count"
+    },
+    {
+      "id": "yield.premise.accepted_traces",
+      "label": "Accepted teacher traces",
+      "unit": "traces",
+      "low": 3971.234,
+      "mid": 4613.757,
+      "high": 5006.888,
+      "parents": [
+        "yield.premise.kept_tasks",
+        "yield.premise.teacher_pass_rate"
+      ],
+      "assumption": "At 1,250 kept: kept tasks x 4 attempts x accepted share.",
+      "replace_with": "Teacher log: accepted traces"
+    },
+    {
+      "id": "cost.per_raw_task",
+      "label": "Builder cost per raw premise task",
+      "unit": "USD",
+      "low": 0.017,
+      "mid": 0.03,
+      "high": 0.053,
+      "parents": [],
+      "assumption": "Lognormal, median 0.030: closer to real round 1 (0.034, frozen code) than to the pilot (0.012).",
+      "replace_with": "Cost log: builder spend / raw tasks"
+    },
+    {
+      "id": "cost.premise.build",
+      "label": "Premise builder spend",
+      "unit": "USD",
+      "low": 81.913,
+      "mid": 164.76,
+      "high": 342.508,
+      "parents": [
+        "cost.per_raw_task",
+        "yield.premise.raw_needed"
+      ],
+      "assumption": "At 1,250 kept: raw tasks needed x cost per raw task.",
+      "replace_with": "Cost log: builder role total"
+    },
+    {
+      "id": "cost.gpu_per_student",
+      "label": "GPU cost per trained student",
+      "unit": "USD",
+      "low": 1.908,
+      "mid": 4.014,
+      "high": 8.38,
+      "parents": [],
+      "assumption": "Lognormal, median 4 (train and evaluate). Judgement prior.",
+      "replace_with": "GPU billing / completed student runs"
+    },
+    {
+      "id": "cost.premise.total",
+      "label": "Premise study cost",
+      "unit": "USD",
+      "low": 156.261,
+      "mid": 265.638,
+      "high": 475.283,
+      "parents": [
+        "cost.premise.build",
+        "yield.premise.raw_needed",
+        "yield.premise.kept_tasks",
+        "cost.per_raw_task",
+        "cost.gpu_per_student"
+      ],
+      "assumption": "At 1,250 kept: build, gates, answers, arm E and 12 student runs.",
+      "replace_with": "API plus GPU billing for the premise"
+    },
+    {
+      "id": "premise.t1.A",
+      "label": "BIRD cleaned dev (primary): A (base student (no adapter))",
+      "unit": "%",
+      "low": 38.747,
+      "mid": 47.997,
+      "high": 57.405,
+      "parents": [
+        "premise.t2.A"
+      ],
+      "assumption": "Original-dev base plus a small shift for corrected labels.",
+      "replace_with": "Execution accuracy from per-item outputs, one greedy run"
+    },
+    {
+      "id": "premise.t1.D",
+      "label": "BIRD cleaned dev (primary): D (execution-verified, accepted traces)",
+      "unit": "%",
+      "low": 39.785,
+      "mid": 52.755,
+      "high": 66.678,
+      "parents": [
+        "premise.t1.A",
+        "input.teaching_effect",
+        "input.wrong_trace_cost",
+        "yield.premise.teacher_pass_rate",
+        "quality.D.keep_rate"
+      ],
+      "assumption": "Base plus teaching potency minus wrong-trace cost, on the logit scale, with item and 3-seed noise.",
+      "replace_with": "Execution accuracy from per-item outputs, mean of seeds 1-3"
+    },
+    {
+      "id": "premise.t1.E",
+      "label": "BIRD cleaned dev (primary): E (text-only questions)",
+      "unit": "%",
+      "low": 36.758,
+      "mid": 49.902,
+      "high": 64.055,
+      "parents": [
+        "premise.t1.A",
+        "input.teaching_effect",
+        "input.wrong_trace_cost",
+        "yield.premise.teacher_pass_rate",
+        "quality.D.keep_rate"
+      ],
+      "assumption": "Base plus teaching potency minus wrong-trace cost, on the logit scale, with item and 3-seed noise.",
+      "replace_with": "Execution accuracy from per-item outputs, mean of seeds 1-3"
+    },
+    {
+      "id": "premise.t1.F",
+      "label": "BIRD cleaned dev (primary): F (verified tasks, unfiltered traces)",
+      "unit": "%",
+      "low": 38.906,
+      "mid": 51.936,
+      "high": 66.003,
+      "parents": [
+        "premise.t1.A",
+        "input.teaching_effect",
+        "input.wrong_trace_cost",
+        "yield.premise.teacher_pass_rate",
+        "quality.D.keep_rate"
+      ],
+      "assumption": "Base plus teaching potency minus wrong-trace cost, on the logit scale, with item and 3-seed noise.",
+      "replace_with": "Execution accuracy from per-item outputs, mean of seeds 1-3"
+    },
+    {
+      "id": "premise.t1.H",
+      "label": "BIRD cleaned dev (primary): H (human BIRD pairs)",
+      "unit": "%",
+      "low": 38.257,
+      "mid": 50.439,
+      "high": 63.391,
+      "parents": [
+        "premise.t1.A",
+        "input.teaching_effect",
+        "input.wrong_trace_cost"
+      ],
+      "assumption": "Base plus 0.8 x teaching potency, minus wrong human labels, plus a benchmark-style bonus. No teacher.",
+      "replace_with": "Execution accuracy from per-item outputs, mean of seeds 1-3"
+    },
+    {
+      "id": "premise.t1.D_minus_A",
+      "label": "BIRD cleaned dev (primary): D - A",
+      "unit": "pp",
+      "low": -4.293,
+      "mid": 4.53,
+      "high": 15.605,
+      "parents": [
+        "premise.t1.D",
+        "premise.t1.A"
+      ],
+      "assumption": "Difference within each draw; its median need not equal the difference of the two medians.",
+      "replace_with": "Paired item-level difference, mean over seeds"
+    },
+    {
+      "id": "premise.t1.D_minus_E",
+      "label": "BIRD cleaned dev (primary): D - E",
+      "unit": "pp",
+      "low": -1.584,
+      "mid": 2.648,
+      "high": 8.029,
+      "parents": [
+        "premise.t1.D",
+        "premise.t1.E"
+      ],
+      "assumption": "Difference within each draw; its median need not equal the difference of the two medians.",
+      "replace_with": "Paired item-level difference, mean over seeds"
+    },
+    {
+      "id": "premise.t1.D_minus_F",
+      "label": "BIRD cleaned dev (primary): D - F",
+      "unit": "pp",
+      "low": -1.977,
+      "mid": 0.752,
+      "high": 3.711,
+      "parents": [
+        "premise.t1.D",
+        "premise.t1.F"
+      ],
+      "assumption": "Difference within each draw; its median need not equal the difference of the two medians.",
+      "replace_with": "Paired item-level difference, mean over seeds"
+    },
+    {
+      "id": "premise.t1.D_minus_H",
+      "label": "BIRD cleaned dev (primary): D - H",
+      "unit": "pp",
+      "low": -2.426,
+      "mid": 2.107,
+      "high": 7.99,
+      "parents": [
+        "premise.t1.D",
+        "premise.t1.H"
+      ],
+      "assumption": "Difference within each draw; its median need not equal the difference of the two medians.",
+      "replace_with": "Paired item-level difference, mean over seeds"
+    },
+    {
+      "id": "premise.t1.F_minus_E",
+      "label": "BIRD cleaned dev (primary): F - E",
+      "unit": "pp",
+      "low": -1.836,
+      "mid": 1.907,
+      "high": 6.466,
+      "parents": [
+        "premise.t1.F",
+        "premise.t1.E"
+      ],
+      "assumption": "Difference within each draw; its median need not equal the difference of the two medians.",
+      "replace_with": "Paired item-level difference, mean over seeds"
+    },
+    {
+      "id": "premise.t1.H_minus_A",
+      "label": "BIRD cleaned dev (primary): H - A",
+      "unit": "pp",
+      "low": -5.634,
+      "mid": 2.001,
+      "high": 11.622,
+      "parents": [
+        "premise.t1.H",
+        "premise.t1.A"
+      ],
+      "assumption": "Difference within each draw; its median need not equal the difference of the two medians.",
+      "replace_with": "Paired item-level difference, mean over seeds"
+    },
+    {
+      "id": "premise.t2.A",
+      "label": "BIRD original dev: A (base student (no adapter))",
+      "unit": "%",
+      "low": 36.821,
+      "mid": 45.035,
+      "high": 53.488,
+      "parents": [],
+      "assumption": "Base near 45%: protocol design value.",
+      "replace_with": "Execution accuracy from per-item outputs, one greedy run"
+    },
+    {
+      "id": "premise.t2.D",
+      "label": "BIRD original dev: D (execution-verified, accepted traces)",
+      "unit": "%",
+      "low": 37.599,
+      "mid": 49.704,
+      "high": 63.496,
+      "parents": [
+        "premise.t2.A",
+        "input.teaching_effect",
+        "input.wrong_trace_cost",
+        "yield.premise.teacher_pass_rate",
+        "quality.D.keep_rate"
+      ],
+      "assumption": "Base plus teaching potency minus wrong-trace cost, on the logit scale, with item and 3-seed noise.",
+      "replace_with": "Execution accuracy from per-item outputs, mean of seeds 1-3"
+    },
+    {
+      "id": "premise.t2.E",
+      "label": "BIRD original dev: E (text-only questions)",
+      "unit": "%",
+      "low": 34.658,
+      "mid": 46.869,
+      "high": 60.631,
+      "parents": [
+        "premise.t2.A",
+        "input.teaching_effect",
+        "input.wrong_trace_cost",
+        "yield.premise.teacher_pass_rate",
+        "quality.D.keep_rate"
+      ],
+      "assumption": "Base plus teaching potency minus wrong-trace cost, on the logit scale, with item and 3-seed noise.",
+      "replace_with": "Execution accuracy from per-item outputs, mean of seeds 1-3"
+    },
+    {
+      "id": "premise.t2.F",
+      "label": "BIRD original dev: F (verified tasks, unfiltered traces)",
+      "unit": "%",
+      "low": 36.826,
+      "mid": 48.887,
+      "high": 62.805,
+      "parents": [
+        "premise.t2.A",
+        "input.teaching_effect",
+        "input.wrong_trace_cost",
+        "yield.premise.teacher_pass_rate",
+        "quality.D.keep_rate"
+      ],
+      "assumption": "Base plus teaching potency minus wrong-trace cost, on the logit scale, with item and 3-seed noise.",
+      "replace_with": "Execution accuracy from per-item outputs, mean of seeds 1-3"
+    },
+    {
+      "id": "premise.t2.H",
+      "label": "BIRD original dev: H (human BIRD pairs)",
+      "unit": "%",
+      "low": 36.542,
+      "mid": 48.197,
+      "high": 61.344,
+      "parents": [
+        "premise.t2.A",
+        "input.teaching_effect",
+        "input.wrong_trace_cost"
+      ],
+      "assumption": "Base plus 0.8 x teaching potency, minus wrong human labels, plus a benchmark-style bonus. No teacher.",
+      "replace_with": "Execution accuracy from per-item outputs, mean of seeds 1-3"
+    },
+    {
+      "id": "premise.t2.D_minus_A",
+      "label": "BIRD original dev: D - A",
+      "unit": "pp",
+      "low": -4.295,
+      "mid": 4.524,
+      "high": 15.716,
+      "parents": [
+        "premise.t2.D",
+        "premise.t2.A"
+      ],
+      "assumption": "Difference within each draw; its median need not equal the difference of the two medians.",
+      "replace_with": "Paired item-level difference, mean over seeds"
+    },
+    {
+      "id": "premise.t2.D_minus_E",
+      "label": "BIRD original dev: D - E",
+      "unit": "pp",
+      "low": -1.583,
+      "mid": 2.648,
+      "high": 8.005,
+      "parents": [
+        "premise.t2.D",
+        "premise.t2.E"
+      ],
+      "assumption": "Difference within each draw; its median need not equal the difference of the two medians.",
+      "replace_with": "Paired item-level difference, mean over seeds"
+    },
+    {
+      "id": "premise.t2.D_minus_F",
+      "label": "BIRD original dev: D - F",
+      "unit": "pp",
+      "low": -1.962,
+      "mid": 0.742,
+      "high": 3.738,
+      "parents": [
+        "premise.t2.D",
+        "premise.t2.F"
+      ],
+      "assumption": "Difference within each draw; its median need not equal the difference of the two medians.",
+      "replace_with": "Paired item-level difference, mean over seeds"
+    },
+    {
+      "id": "premise.t2.D_minus_H",
+      "label": "BIRD original dev: D - H",
+      "unit": "pp",
+      "low": -4.131,
+      "mid": 1.237,
+      "high": 7.978,
+      "parents": [
+        "premise.t2.D",
+        "premise.t2.H"
+      ],
+      "assumption": "Difference within each draw; its median need not equal the difference of the two medians.",
+      "replace_with": "Paired item-level difference, mean over seeds"
+    },
+    {
+      "id": "premise.t2.F_minus_E",
+      "label": "BIRD original dev: F - E",
+      "unit": "pp",
+      "low": -1.831,
+      "mid": 1.912,
+      "high": 6.523,
+      "parents": [
+        "premise.t2.F",
+        "premise.t2.E"
+      ],
+      "assumption": "Difference within each draw; its median need not equal the difference of the two medians.",
+      "replace_with": "Paired item-level difference, mean over seeds"
+    },
+    {
+      "id": "premise.t2.H_minus_A",
+      "label": "BIRD original dev: H - A",
+      "unit": "pp",
+      "low": -5.148,
+      "mid": 2.713,
+      "high": 13.339,
+      "parents": [
+        "premise.t2.H",
+        "premise.t2.A"
+      ],
+      "assumption": "Difference within each draw; its median need not equal the difference of the two medians.",
+      "replace_with": "Paired item-level difference, mean over seeds"
+    },
+    {
+      "id": "premise.t3.A",
+      "label": "Held-out BIRD databases: A (base student (no adapter))",
+      "unit": "%",
+      "low": 32.334,
+      "mid": 44.991,
+      "high": 58.263,
+      "parents": [
+        "premise.t2.A"
+      ],
+      "assumption": "Original-dev base plus a wide shift for other databases.",
+      "replace_with": "Execution accuracy from per-item outputs, one greedy run"
+    },
+    {
+      "id": "premise.t3.D",
+      "label": "Held-out BIRD databases: D (execution-verified, accepted traces)",
+      "unit": "%",
+      "low": 34.035,
+      "mid": 49.754,
+      "high": 66.76,
+      "parents": [
+        "premise.t3.A",
+        "input.teaching_effect",
+        "input.wrong_trace_cost",
+        "yield.premise.teacher_pass_rate",
+        "quality.D.keep_rate"
+      ],
+      "assumption": "Base plus teaching potency minus wrong-trace cost, on the logit scale, with item and 3-seed noise.",
+      "replace_with": "Execution accuracy from per-item outputs, mean of seeds 1-3"
+    },
+    {
+      "id": "premise.t3.E",
+      "label": "Held-out BIRD databases: E (text-only questions)",
+      "unit": "%",
+      "low": 31.371,
+      "mid": 46.911,
+      "high": 63.97,
+      "parents": [
+        "premise.t3.A",
+        "input.teaching_effect",
+        "input.wrong_trace_cost",
+        "yield.premise.teacher_pass_rate",
+        "quality.D.keep_rate"
+      ],
+      "assumption": "Base plus teaching potency minus wrong-trace cost, on the logit scale, with item and 3-seed noise.",
+      "replace_with": "Execution accuracy from per-item outputs, mean of seeds 1-3"
+    },
+    {
+      "id": "premise.t3.F",
+      "label": "Held-out BIRD databases: F (verified tasks, unfiltered traces)",
+      "unit": "%",
+      "low": 33.324,
+      "mid": 48.931,
+      "high": 65.987,
+      "parents": [
+        "premise.t3.A",
+        "input.teaching_effect",
+        "input.wrong_trace_cost",
+        "yield.premise.teacher_pass_rate",
+        "quality.D.keep_rate"
+      ],
+      "assumption": "Base plus teaching potency minus wrong-trace cost, on the logit scale, with item and 3-seed noise.",
+      "replace_with": "Execution accuracy from per-item outputs, mean of seeds 1-3"
+    },
+    {
+      "id": "premise.t3.H",
+      "label": "Held-out BIRD databases: H (human BIRD pairs)",
+      "unit": "%",
+      "low": 32.873,
+      "mid": 48.234,
+      "high": 64.665,
+      "parents": [
+        "premise.t3.A",
+        "input.teaching_effect",
+        "input.wrong_trace_cost"
+      ],
+      "assumption": "Base plus 0.8 x teaching potency, minus wrong human labels, plus a benchmark-style bonus. No teacher.",
+      "replace_with": "Execution accuracy from per-item outputs, mean of seeds 1-3"
+    },
+    {
+      "id": "premise.t3.D_minus_A",
+      "label": "Held-out BIRD databases: D - A",
+      "unit": "pp",
+      "low": -4.178,
+      "mid": 4.419,
+      "high": 15.642,
+      "parents": [
+        "premise.t3.D",
+        "premise.t3.A"
+      ],
+      "assumption": "Difference within each draw; its median need not equal the difference of the two medians.",
+      "replace_with": "Paired item-level difference, mean over seeds"
+    },
+    {
+      "id": "premise.t3.D_minus_E",
+      "label": "Held-out BIRD databases: D - E",
+      "unit": "pp",
+      "low": -1.682,
+      "mid": 2.607,
+      "high": 8.03,
+      "parents": [
+        "premise.t3.D",
+        "premise.t3.E"
+      ],
+      "assumption": "Difference within each draw; its median need not equal the difference of the two medians.",
+      "replace_with": "Paired item-level difference, mean over seeds"
+    },
+    {
+      "id": "premise.t3.D_minus_F",
+      "label": "Held-out BIRD databases: D - F",
+      "unit": "pp",
+      "low": -2.125,
+      "mid": 0.727,
+      "high": 3.819,
+      "parents": [
+        "premise.t3.D",
+        "premise.t3.F"
+      ],
+      "assumption": "Difference within each draw; its median need not equal the difference of the two medians.",
+      "replace_with": "Paired item-level difference, mean over seeds"
+    },
+    {
+      "id": "premise.t3.D_minus_H",
+      "label": "Held-out BIRD databases: D - H",
+      "unit": "pp",
+      "low": -4.192,
+      "mid": 1.248,
+      "high": 7.903,
+      "parents": [
+        "premise.t3.D",
+        "premise.t3.H"
+      ],
+      "assumption": "Difference within each draw; its median need not equal the difference of the two medians.",
+      "replace_with": "Paired item-level difference, mean over seeds"
+    },
+    {
+      "id": "premise.t3.F_minus_E",
+      "label": "Held-out BIRD databases: F - E",
+      "unit": "pp",
+      "low": -1.937,
+      "mid": 1.87,
+      "high": 6.507,
+      "parents": [
+        "premise.t3.F",
+        "premise.t3.E"
+      ],
+      "assumption": "Difference within each draw; its median need not equal the difference of the two medians.",
+      "replace_with": "Paired item-level difference, mean over seeds"
+    },
+    {
+      "id": "premise.t3.H_minus_A",
+      "label": "Held-out BIRD databases: H - A",
+      "unit": "pp",
+      "low": -5.12,
+      "mid": 2.68,
+      "high": 13.166,
+      "parents": [
+        "premise.t3.H",
+        "premise.t3.A"
+      ],
+      "assumption": "Difference within each draw; its median need not equal the difference of the two medians.",
+      "replace_with": "Paired item-level difference, mean over seeds"
+    },
+    {
+      "id": "main.bird.A",
+      "label": "BIRD original dev: A (base student (no adapter))",
+      "unit": "%",
+      "low": 36.821,
+      "mid": 45.035,
+      "high": 53.488,
+      "parents": [
+        "premise.t2.A"
+      ],
+      "assumption": "Base near 45%; arm A is the same run as premise T2 A.",
+      "replace_with": "Official scorer on per-item outputs, one greedy run"
+    },
+    {
+      "id": "main.bird.B",
+      "label": "BIRD original dev: B (stock builder)",
+      "unit": "%",
+      "low": 37.51,
+      "mid": 48.52,
+      "high": 61.34,
+      "parents": [
+        "main.bird.A",
+        "input.teaching_effect",
+        "input.wrong_trace_cost",
+        "yield.premise.teacher_pass_rate",
+        "quality.B.keep_rate"
+      ],
+      "assumption": "Arm A plus the arm's logit effect at 50 environments, with item and 3-seed noise.",
+      "replace_with": "Official scorer on per-item outputs, mean of seeds 1-3"
+    },
+    {
+      "id": "main.bird.C",
+      "label": "BIRD original dev: C (tuned builder)",
+      "unit": "%",
+      "low": 37.637,
+      "mid": 48.651,
+      "high": 61.488,
+      "parents": [
+        "main.bird.A",
+        "input.teaching_effect",
+        "input.wrong_trace_cost",
+        "yield.premise.teacher_pass_rate",
+        "quality.C.keep_rate"
+      ],
+      "assumption": "Arm A plus the arm's logit effect at 50 environments, with item and 3-seed noise.",
+      "replace_with": "Official scorer on per-item outputs, mean of seeds 1-3"
+    },
+    {
+      "id": "main.bird.D",
+      "label": "BIRD original dev: D (prompted strong builder)",
+      "unit": "%",
+      "low": 37.795,
+      "mid": 48.774,
+      "high": 61.637,
+      "parents": [
+        "main.bird.A",
+        "input.teaching_effect",
+        "input.wrong_trace_cost",
+        "yield.premise.teacher_pass_rate",
+        "quality.D.keep_rate"
+      ],
+      "assumption": "Arm A plus the arm's logit effect at 50 environments, with item and 3-seed noise.",
+      "replace_with": "Official scorer on per-item outputs, mean of seeds 1-3"
+    },
+    {
+      "id": "main.bird.E",
+      "label": "BIRD original dev: E (no environment)",
+      "unit": "%",
+      "low": 35.255,
+      "mid": 46.427,
+      "high": 58.969,
+      "parents": [
+        "main.bird.A",
+        "input.teaching_effect",
+        "input.wrong_trace_cost",
+        "yield.premise.teacher_pass_rate",
+        "quality.C.keep_rate"
+      ],
+      "assumption": "Arm A plus the arm's logit effect at 50 environments, with item and 3-seed noise.",
+      "replace_with": "Official scorer on per-item outputs, mean of seeds 1-3"
+    },
+    {
+      "id": "main.bird.F",
+      "label": "BIRD original dev: F (tuned builder, unfiltered traces)",
+      "unit": "%",
+      "low": 37.035,
+      "mid": 48.062,
+      "high": 60.856,
+      "parents": [
+        "main.bird.A",
+        "input.teaching_effect",
+        "input.wrong_trace_cost",
+        "yield.premise.teacher_pass_rate",
+        "quality.C.keep_rate"
+      ],
+      "assumption": "Arm A plus the arm's logit effect at 50 environments, with item and 3-seed noise.",
+      "replace_with": "Official scorer on per-item outputs, mean of seeds 1-3"
+    },
+    {
+      "id": "main.bird.C_minus_A",
+      "label": "BIRD original dev: C - A",
+      "unit": "pp",
+      "low": -3.647,
+      "mid": 3.377,
+      "high": 13.65,
+      "parents": [
+        "main.bird.C",
+        "main.bird.A"
+      ],
+      "assumption": "Difference within each draw; its median need not equal the difference of the two medians.",
+      "replace_with": "Paired item-level difference, mean over seeds"
+    },
+    {
+      "id": "main.bird.C_minus_B",
+      "label": "BIRD original dev: C - B",
+      "unit": "pp",
+      "low": -2.374,
+      "mid": 0.154,
+      "high": 2.707,
+      "parents": [
+        "main.bird.C",
+        "main.bird.B"
+      ],
+      "assumption": "Difference within each draw; its median need not equal the difference of the two medians.",
+      "replace_with": "Paired item-level difference, mean over seeds"
+    },
+    {
+      "id": "main.bird.C_minus_D",
+      "label": "BIRD original dev: C - D",
+      "unit": "pp",
+      "low": -2.719,
+      "mid": -0.115,
+      "high": 2.445,
+      "parents": [
+        "main.bird.C",
+        "main.bird.D"
+      ],
+      "assumption": "Difference within each draw; its median need not equal the difference of the two medians.",
+      "replace_with": "Paired item-level difference, mean over seeds"
+    },
+    {
+      "id": "main.bird.C_minus_E",
+      "label": "BIRD original dev: C - E",
+      "unit": "pp",
+      "low": -1.659,
+      "mid": 2.113,
+      "high": 7.053,
+      "parents": [
+        "main.bird.C",
+        "main.bird.E"
+      ],
+      "assumption": "Difference within each draw; its median need not equal the difference of the two medians.",
+      "replace_with": "Paired item-level difference, mean over seeds"
+    },
+    {
+      "id": "main.bird.C_minus_F",
+      "label": "BIRD original dev: C - F",
+      "unit": "pp",
+      "low": -2.066,
+      "mid": 0.617,
+      "high": 3.467,
+      "parents": [
+        "main.bird.C",
+        "main.bird.F"
+      ],
+      "assumption": "Difference within each draw; its median need not equal the difference of the two medians.",
+      "replace_with": "Paired item-level difference, mean over seeds"
+    },
+    {
+      "id": "main.bird.B_minus_A",
+      "label": "BIRD original dev: B - A",
+      "unit": "pp",
+      "low": -3.814,
+      "mid": 3.178,
+      "high": 13.399,
+      "parents": [
+        "main.bird.B",
+        "main.bird.A"
+      ],
+      "assumption": "Difference within each draw; its median need not equal the difference of the two medians.",
+      "replace_with": "Paired item-level difference, mean over seeds"
+    },
+    {
+      "id": "main.bird.D_minus_A",
+      "label": "BIRD original dev: D - A",
+      "unit": "pp",
+      "low": -3.465,
+      "mid": 3.487,
+      "high": 13.727,
+      "parents": [
+        "main.bird.D",
+        "main.bird.A"
+      ],
+      "assumption": "Difference within each draw; its median need not equal the difference of the two medians.",
+      "replace_with": "Paired item-level difference, mean over seeds"
+    },
+    {
+      "id": "scaling.B.n25",
+      "label": "BIRD original dev: B with 25 environments",
+      "unit": "%",
+      "low": 37.733,
+      "mid": 47.678,
+      "high": 58.859,
+      "parents": [
+        "main.bird.B",
+        "main.bird.A"
+      ],
+      "assumption": "Logarithmic curve through the n=50 effect; falls with n in harm worlds.",
+      "replace_with": "Execution accuracy, mean of seeds 1-3"
+    },
+    {
+      "id": "scaling.B.n50",
+      "label": "BIRD original dev: B with 50 environments",
+      "unit": "%",
+      "low": 37.51,
+      "mid": 48.52,
+      "high": 61.34,
+      "parents": [
+        "main.bird.B"
+      ],
+      "assumption": "Same runs as the main study.",
+      "replace_with": "Execution accuracy, mean of seeds 1-3"
+    },
+    {
+      "id": "scaling.B.n100",
+      "label": "BIRD original dev: B with 100 environments",
+      "unit": "%",
+      "low": 37.099,
+      "mid": 49.403,
+      "high": 64.294,
+      "parents": [
+        "main.bird.B",
+        "main.bird.A"
+      ],
+      "assumption": "Logarithmic curve through the n=50 effect; falls with n in harm worlds.",
+      "replace_with": "Execution accuracy, mean of seeds 1-3"
+    },
+    {
+      "id": "scaling.B.n200",
+      "label": "BIRD original dev: B with 200 environments",
+      "unit": "%",
+      "low": 36.622,
+      "mid": 50.319,
+      "high": 67.7,
+      "parents": [
+        "main.bird.B",
+        "main.bird.A"
+      ],
+      "assumption": "Logarithmic curve through the n=50 effect; falls with n in harm worlds.",
+      "replace_with": "Execution accuracy, mean of seeds 1-3"
+    },
+    {
+      "id": "scaling.B.n400",
+      "label": "BIRD original dev: B with 400 environments",
+      "unit": "%",
+      "low": 35.967,
+      "mid": 51.257,
+      "high": 70.954,
+      "parents": [
+        "main.bird.B",
+        "main.bird.A"
+      ],
+      "assumption": "Logarithmic curve through the n=50 effect; falls with n in harm worlds.",
+      "replace_with": "Execution accuracy, mean of seeds 1-3"
+    },
+    {
+      "id": "scaling.B.n400_minus_n25",
+      "label": "B: 400 - 25 environments",
+      "unit": "pp",
+      "low": -4.168,
+      "mid": 3.425,
+      "high": 15.141,
+      "parents": [
+        "scaling.B.n400",
+        "scaling.B.n25"
+      ],
+      "assumption": "Difference within each draw.",
+      "replace_with": "Paired item-level difference, mean over seeds"
+    },
+    {
+      "id": "scaling.C.n25",
+      "label": "BIRD original dev: C with 25 environments",
+      "unit": "%",
+      "low": 37.773,
+      "mid": 47.783,
+      "high": 58.961,
+      "parents": [
+        "main.bird.C",
+        "main.bird.A"
+      ],
+      "assumption": "Logarithmic curve through the n=50 effect; falls with n in harm worlds.",
+      "replace_with": "Execution accuracy, mean of seeds 1-3"
+    },
+    {
+      "id": "scaling.C.n50",
+      "label": "BIRD original dev: C with 50 environments",
+      "unit": "%",
+      "low": 37.637,
+      "mid": 48.651,
+      "high": 61.488,
+      "parents": [
+        "main.bird.C"
+      ],
+      "assumption": "Same runs as the main study.",
+      "replace_with": "Execution accuracy, mean of seeds 1-3"
+    },
+    {
+      "id": "scaling.C.n100",
+      "label": "BIRD original dev: C with 100 environments",
+      "unit": "%",
+      "low": 37.298,
+      "mid": 49.622,
+      "high": 64.559,
+      "parents": [
+        "main.bird.C",
+        "main.bird.A"
+      ],
+      "assumption": "Logarithmic curve through the n=50 effect; falls with n in harm worlds.",
+      "replace_with": "Execution accuracy, mean of seeds 1-3"
+    },
+    {
+      "id": "scaling.C.n200",
+      "label": "BIRD original dev: C with 200 environments",
+      "unit": "%",
+      "low": 36.836,
+      "mid": 50.575,
+      "high": 67.835,
+      "parents": [
+        "main.bird.C",
+        "main.bird.A"
+      ],
+      "assumption": "Logarithmic curve through the n=50 effect; falls with n in harm worlds.",
+      "replace_with": "Execution accuracy, mean of seeds 1-3"
+    },
+    {
+      "id": "scaling.C.n400",
+      "label": "BIRD original dev: C with 400 environments",
+      "unit": "%",
+      "low": 36.289,
+      "mid": 51.533,
+      "high": 71.254,
+      "parents": [
+        "main.bird.C",
+        "main.bird.A"
+      ],
+      "assumption": "Logarithmic curve through the n=50 effect; falls with n in harm worlds.",
+      "replace_with": "Execution accuracy, mean of seeds 1-3"
+    },
+    {
+      "id": "scaling.C.n400_minus_n25",
+      "label": "C: 400 - 25 environments",
+      "unit": "pp",
+      "low": -3.98,
+      "mid": 3.623,
+      "high": 15.259,
+      "parents": [
+        "scaling.C.n400",
+        "scaling.C.n25"
+      ],
+      "assumption": "Difference within each draw.",
+      "replace_with": "Paired item-level difference, mean over seeds"
+    },
+    {
+      "id": "scaling.D.n25",
+      "label": "BIRD original dev: D with 25 environments",
+      "unit": "%",
+      "low": 37.857,
+      "mid": 47.853,
+      "high": 59.042,
+      "parents": [
+        "main.bird.D",
+        "main.bird.A"
+      ],
+      "assumption": "Logarithmic curve through the n=50 effect; falls with n in harm worlds.",
+      "replace_with": "Execution accuracy, mean of seeds 1-3"
+    },
+    {
+      "id": "scaling.D.n50",
+      "label": "BIRD original dev: D with 50 environments",
+      "unit": "%",
+      "low": 37.795,
+      "mid": 48.774,
+      "high": 61.637,
+      "parents": [
+        "main.bird.D"
+      ],
+      "assumption": "Same runs as the main study.",
+      "replace_with": "Execution accuracy, mean of seeds 1-3"
+    },
+    {
+      "id": "scaling.D.n100",
+      "label": "BIRD original dev: D with 100 environments",
+      "unit": "%",
+      "low": 37.441,
+      "mid": 49.737,
+      "high": 64.754,
+      "parents": [
+        "main.bird.D",
+        "main.bird.A"
+      ],
+      "assumption": "Logarithmic curve through the n=50 effect; falls with n in harm worlds.",
+      "replace_with": "Execution accuracy, mean of seeds 1-3"
+    },
+    {
+      "id": "scaling.D.n200",
+      "label": "BIRD original dev: D with 200 environments",
+      "unit": "%",
+      "low": 37.048,
+      "mid": 50.761,
+      "high": 68.132,
+      "parents": [
+        "main.bird.D",
+        "main.bird.A"
+      ],
+      "assumption": "Logarithmic curve through the n=50 effect; falls with n in harm worlds.",
+      "replace_with": "Execution accuracy, mean of seeds 1-3"
+    },
+    {
+      "id": "scaling.D.n400",
+      "label": "BIRD original dev: D with 400 environments",
+      "unit": "%",
+      "low": 36.582,
+      "mid": 51.752,
+      "high": 71.454,
+      "parents": [
+        "main.bird.D",
+        "main.bird.A"
+      ],
+      "assumption": "Logarithmic curve through the n=50 effect; falls with n in harm worlds.",
+      "replace_with": "Execution accuracy, mean of seeds 1-3"
+    },
+    {
+      "id": "scaling.D.n400_minus_n25",
+      "label": "D: 400 - 25 environments",
+      "unit": "pp",
+      "low": -3.825,
+      "mid": 3.798,
+      "high": 15.288,
+      "parents": [
+        "scaling.D.n400",
+        "scaling.D.n25"
+      ],
+      "assumption": "Difference within each draw.",
+      "replace_with": "Paired item-level difference, mean over seeds"
+    },
+    {
+      "id": "main.ssb.A",
+      "label": "SpreadsheetBench Verified: A (base student (no adapter))",
+      "unit": "%",
+      "low": 11.125,
+      "mid": 17.991,
+      "high": 27.084,
+      "parents": [],
+      "assumption": "Base near 18%, judgement.",
+      "replace_with": "Official scorer on per-item outputs, one greedy run"
+    },
+    {
+      "id": "main.ssb.B",
+      "label": "SpreadsheetBench Verified: B (stock builder)",
+      "unit": "%",
+      "low": 11.705,
+      "mid": 19.99,
+      "high": 32.552,
+      "parents": [
+        "main.ssb.A",
+        "input.teaching_effect",
+        "input.wrong_trace_cost",
+        "yield.premise.teacher_pass_rate",
+        "quality.B.keep_rate"
+      ],
+      "assumption": "Arm A plus the arm's logit effect at 50 environments, with item and 3-seed noise.",
+      "replace_with": "Official scorer on per-item outputs, mean of seeds 1-3"
+    },
+    {
+      "id": "main.ssb.C",
+      "label": "SpreadsheetBench Verified: C (tuned builder)",
+      "unit": "%",
+      "low": 11.782,
+      "mid": 20.085,
+      "high": 32.56,
+      "parents": [
+        "main.ssb.A",
+        "input.teaching_effect",
+        "input.wrong_trace_cost",
+        "yield.premise.teacher_pass_rate",
+        "quality.C.keep_rate"
+      ],
+      "assumption": "Arm A plus the arm's logit effect at 50 environments, with item and 3-seed noise.",
+      "replace_with": "Official scorer on per-item outputs, mean of seeds 1-3"
+    },
+    {
+      "id": "main.ssb.D",
+      "label": "SpreadsheetBench Verified: D (prompted strong builder)",
+      "unit": "%",
+      "low": 11.807,
+      "mid": 20.164,
+      "high": 32.797,
+      "parents": [
+        "main.ssb.A",
+        "input.teaching_effect",
+        "input.wrong_trace_cost",
+        "yield.premise.teacher_pass_rate",
+        "quality.D.keep_rate"
+      ],
+      "assumption": "Arm A plus the arm's logit effect at 50 environments, with item and 3-seed noise.",
+      "replace_with": "Official scorer on per-item outputs, mean of seeds 1-3"
+    },
+    {
+      "id": "main.ssb.E",
+      "label": "SpreadsheetBench Verified: E (no environment)",
+      "unit": "%",
+      "low": 10.552,
+      "mid": 18.521,
+      "high": 30.4,
+      "parents": [
+        "main.ssb.A",
+        "input.teaching_effect",
+        "input.wrong_trace_cost",
+        "yield.premise.teacher_pass_rate",
+        "quality.C.keep_rate"
+      ],
+      "assumption": "Arm A plus the arm's logit effect at 50 environments, with item and 3-seed noise.",
+      "replace_with": "Official scorer on per-item outputs, mean of seeds 1-3"
+    },
+    {
+      "id": "main.ssb.F",
+      "label": "SpreadsheetBench Verified: F (tuned builder, unfiltered traces)",
+      "unit": "%",
+      "low": 11.251,
+      "mid": 19.443,
+      "high": 31.799,
+      "parents": [
+        "main.ssb.A",
+        "input.teaching_effect",
+        "input.wrong_trace_cost",
+        "yield.premise.teacher_pass_rate",
+        "quality.C.keep_rate"
+      ],
+      "assumption": "Arm A plus the arm's logit effect at 50 environments, with item and 3-seed noise.",
+      "replace_with": "Official scorer on per-item outputs, mean of seeds 1-3"
+    },
+    {
+      "id": "main.ssb.C_minus_A",
+      "label": "SpreadsheetBench Verified: C - A",
+      "unit": "pp",
+      "low": -3.212,
+      "mid": 1.926,
+      "high": 9.876,
+      "parents": [
+        "main.ssb.C",
+        "main.ssb.A"
+      ],
+      "assumption": "Difference within each draw; its median need not equal the difference of the two medians.",
+      "replace_with": "Paired item-level difference, mean over seeds"
+    },
+    {
+      "id": "main.ssb.C_minus_B",
+      "label": "SpreadsheetBench Verified: C - B",
+      "unit": "pp",
+      "low": -3.131,
+      "mid": 0.095,
+      "high": 3.375,
+      "parents": [
+        "main.ssb.C",
+        "main.ssb.B"
+      ],
+      "assumption": "Difference within each draw; its median need not equal the difference of the two medians.",
+      "replace_with": "Paired item-level difference, mean over seeds"
+    },
+    {
+      "id": "main.ssb.C_minus_D",
+      "label": "SpreadsheetBench Verified: C - D",
+      "unit": "pp",
+      "low": -3.354,
+      "mid": -0.072,
+      "high": 3.188,
+      "parents": [
+        "main.ssb.C",
+        "main.ssb.D"
+      ],
+      "assumption": "Difference within each draw; its median need not equal the difference of the two medians.",
+      "replace_with": "Paired item-level difference, mean over seeds"
+    },
+    {
+      "id": "main.ssb.C_minus_E",
+      "label": "SpreadsheetBench Verified: C - E",
+      "unit": "pp",
+      "low": -2.309,
+      "mid": 1.489,
+      "high": 6.065,
+      "parents": [
+        "main.ssb.C",
+        "main.ssb.E"
+      ],
+      "assumption": "Difference within each draw; its median need not equal the difference of the two medians.",
+      "replace_with": "Paired item-level difference, mean over seeds"
+    },
+    {
+      "id": "main.ssb.C_minus_F",
+      "label": "SpreadsheetBench Verified: C - F",
+      "unit": "pp",
+      "low": -2.767,
+      "mid": 0.628,
+      "high": 4.333,
+      "parents": [
+        "main.ssb.C",
+        "main.ssb.F"
+      ],
+      "assumption": "Difference within each draw; its median need not equal the difference of the two medians.",
+      "replace_with": "Paired item-level difference, mean over seeds"
+    },
+    {
+      "id": "main.ssb.B_minus_A",
+      "label": "SpreadsheetBench Verified: B - A",
+      "unit": "pp",
+      "low": -3.32,
+      "mid": 1.818,
+      "high": 9.713,
+      "parents": [
+        "main.ssb.B",
+        "main.ssb.A"
+      ],
+      "assumption": "Difference within each draw; its median need not equal the difference of the two medians.",
+      "replace_with": "Paired item-level difference, mean over seeds"
+    },
+    {
+      "id": "main.ssb.D_minus_A",
+      "label": "SpreadsheetBench Verified: D - A",
+      "unit": "pp",
+      "low": -3.095,
+      "mid": 1.989,
+      "high": 9.921,
+      "parents": [
+        "main.ssb.D",
+        "main.ssb.A"
+      ],
+      "assumption": "Difference within each draw; its median need not equal the difference of the two medians.",
+      "replace_with": "Paired item-level difference, mean over seeds"
+    },
+    {
+      "id": "main.bim.A",
+      "label": "BIM-Edit: A (base student (no adapter))",
+      "unit": "%",
+      "low": 15.29,
+      "mid": 21.523,
+      "high": 28.657,
+      "parents": [],
+      "assumption": "Base near 21.5%, one external reference.",
+      "replace_with": "Official scorer on per-item outputs, one greedy run"
+    },
+    {
+      "id": "main.bim.B",
+      "label": "BIM-Edit: B (stock builder)",
+      "unit": "%",
+      "low": 15.688,
+      "mid": 23.786,
+      "high": 34.991,
+      "parents": [
+        "main.bim.A",
+        "input.teaching_effect",
+        "input.wrong_trace_cost",
+        "yield.premise.teacher_pass_rate",
+        "quality.B.keep_rate"
+      ],
+      "assumption": "Arm A plus the arm's logit effect at 50 environments, with item and 3-seed noise.",
+      "replace_with": "Official scorer on per-item outputs, mean of seeds 1-3"
+    },
+    {
+      "id": "main.bim.C",
+      "label": "BIM-Edit: C (tuned builder)",
+      "unit": "%",
+      "low": 15.778,
+      "mid": 23.901,
+      "high": 35.069,
+      "parents": [
+        "main.bim.A",
+        "input.teaching_effect",
+        "input.wrong_trace_cost",
+        "yield.premise.teacher_pass_rate",
+        "quality.C.keep_rate"
+      ],
+      "assumption": "Arm A plus the arm's logit effect at 50 environments, with item and 3-seed noise.",
+      "replace_with": "Official scorer on per-item outputs, mean of seeds 1-3"
+    },
+    {
+      "id": "main.bim.D",
+      "label": "BIM-Edit: D (prompted strong builder)",
+      "unit": "%",
+      "low": 15.823,
+      "mid": 23.96,
+      "high": 35.303,
+      "parents": [
+        "main.bim.A",
+        "input.teaching_effect",
+        "input.wrong_trace_cost",
+        "yield.premise.teacher_pass_rate",
+        "quality.D.keep_rate"
+      ],
+      "assumption": "Arm A plus the arm's logit effect at 50 environments, with item and 3-seed noise.",
+      "replace_with": "Official scorer on per-item outputs, mean of seeds 1-3"
+    },
+    {
+      "id": "main.bim.E",
+      "label": "BIM-Edit: E (no environment)",
+      "unit": "%",
+      "low": 14.175,
+      "mid": 22.142,
+      "high": 32.629,
+      "parents": [
+        "main.bim.A",
+        "input.teaching_effect",
+        "input.wrong_trace_cost",
+        "yield.premise.teacher_pass_rate",
+        "quality.C.keep_rate"
+      ],
+      "assumption": "Arm A plus the arm's logit effect at 50 environments, with item and 3-seed noise.",
+      "replace_with": "Official scorer on per-item outputs, mean of seeds 1-3"
+    },
+    {
+      "id": "main.bim.F",
+      "label": "BIM-Edit: F (tuned builder, unfiltered traces)",
+      "unit": "%",
+      "low": 15.093,
+      "mid": 23.16,
+      "high": 34.117,
+      "parents": [
+        "main.bim.A",
+        "input.teaching_effect",
+        "input.wrong_trace_cost",
+        "yield.premise.teacher_pass_rate",
+        "quality.C.keep_rate"
+      ],
+      "assumption": "Arm A plus the arm's logit effect at 50 environments, with item and 3-seed noise.",
+      "replace_with": "Official scorer on per-item outputs, mean of seeds 1-3"
+    },
+    {
+      "id": "main.bim.C_minus_A",
+      "label": "BIM-Edit: C - A",
+      "unit": "pp",
+      "low": -3.69,
+      "mid": 2.199,
+      "high": 10.967,
+      "parents": [
+        "main.bim.C",
+        "main.bim.A"
+      ],
+      "assumption": "Difference within each draw; its median need not equal the difference of the two medians.",
+      "replace_with": "Paired item-level difference, mean over seeds"
+    },
+    {
+      "id": "main.bim.C_minus_B",
+      "label": "BIM-Edit: C - B",
+      "unit": "pp",
+      "low": -3.627,
+      "mid": 0.092,
+      "high": 3.902,
+      "parents": [
+        "main.bim.C",
+        "main.bim.B"
+      ],
+      "assumption": "Difference within each draw; its median need not equal the difference of the two medians.",
+      "replace_with": "Paired item-level difference, mean over seeds"
+    },
+    {
+      "id": "main.bim.C_minus_D",
+      "label": "BIM-Edit: C - D",
+      "unit": "pp",
+      "low": -3.891,
+      "mid": -0.079,
+      "high": 3.693,
+      "parents": [
+        "main.bim.C",
+        "main.bim.D"
+      ],
+      "assumption": "Difference within each draw; its median need not equal the difference of the two medians.",
+      "replace_with": "Paired item-level difference, mean over seeds"
+    },
+    {
+      "id": "main.bim.C_minus_E",
+      "label": "BIM-Edit: C - E",
+      "unit": "pp",
+      "low": -2.711,
+      "mid": 1.745,
+      "high": 6.819,
+      "parents": [
+        "main.bim.C",
+        "main.bim.E"
+      ],
+      "assumption": "Difference within each draw; its median need not equal the difference of the two medians.",
+      "replace_with": "Paired item-level difference, mean over seeds"
+    },
+    {
+      "id": "main.bim.C_minus_F",
+      "label": "BIM-Edit: C - F",
+      "unit": "pp",
+      "low": -3.18,
+      "mid": 0.733,
+      "high": 4.846,
+      "parents": [
+        "main.bim.C",
+        "main.bim.F"
+      ],
+      "assumption": "Difference within each draw; its median need not equal the difference of the two medians.",
+      "replace_with": "Paired item-level difference, mean over seeds"
+    },
+    {
+      "id": "main.bim.B_minus_A",
+      "label": "BIM-Edit: B - A",
+      "unit": "pp",
+      "low": -3.777,
+      "mid": 2.092,
+      "high": 10.875,
+      "parents": [
+        "main.bim.B",
+        "main.bim.A"
+      ],
+      "assumption": "Difference within each draw; its median need not equal the difference of the two medians.",
+      "replace_with": "Paired item-level difference, mean over seeds"
+    },
+    {
+      "id": "main.bim.D_minus_A",
+      "label": "BIM-Edit: D - A",
+      "unit": "pp",
+      "low": -3.606,
+      "mid": 2.276,
+      "high": 11.144,
+      "parents": [
+        "main.bim.D",
+        "main.bim.A"
+      ],
+      "assumption": "Difference within each draw; its median need not equal the difference of the two medians.",
+      "replace_with": "Paired item-level difference, mean over seeds"
+    },
+    {
+      "id": "main.dab.A",
+      "label": "DABstep: A (base student (no adapter))",
+      "unit": "%",
+      "low": 4.313,
+      "mid": 9.984,
+      "high": 20.511,
+      "parents": [],
+      "assumption": "Base near 10%, very uncertain judgement.",
+      "replace_with": "Official scorer on per-item outputs, one greedy run"
+    },
+    {
+      "id": "main.dab.B",
+      "label": "DABstep: B (stock builder)",
+      "unit": "%",
+      "low": 4.611,
+      "mid": 11.272,
+      "high": 24.404,
+      "parents": [
+        "main.dab.A",
+        "input.teaching_effect",
+        "input.wrong_trace_cost",
+        "yield.premise.teacher_pass_rate",
+        "quality.B.keep_rate"
+      ],
+      "assumption": "Arm A plus the arm's logit effect at 50 environments, with item and 3-seed noise.",
+      "replace_with": "Official scorer on per-item outputs, mean of seeds 1-3"
+    },
+    {
+      "id": "main.dab.C",
+      "label": "DABstep: C (tuned builder)",
+      "unit": "%",
+      "low": 4.642,
+      "mid": 11.309,
+      "high": 24.343,
+      "parents": [
+        "main.dab.A",
+        "input.teaching_effect",
+        "input.wrong_trace_cost",
+        "yield.premise.teacher_pass_rate",
+        "quality.C.keep_rate"
+      ],
+      "assumption": "Arm A plus the arm's logit effect at 50 environments, with item and 3-seed noise.",
+      "replace_with": "Official scorer on per-item outputs, mean of seeds 1-3"
+    },
+    {
+      "id": "main.dab.D",
+      "label": "DABstep: D (prompted strong builder)",
+      "unit": "%",
+      "low": 4.685,
+      "mid": 11.383,
+      "high": 24.523,
+      "parents": [
+        "main.dab.A",
+        "input.teaching_effect",
+        "input.wrong_trace_cost",
+        "yield.premise.teacher_pass_rate",
+        "quality.D.keep_rate"
+      ],
+      "assumption": "Arm A plus the arm's logit effect at 50 environments, with item and 3-seed noise.",
+      "replace_with": "Official scorer on per-item outputs, mean of seeds 1-3"
+    },
+    {
+      "id": "main.dab.E",
+      "label": "DABstep: E (no environment)",
+      "unit": "%",
+      "low": 4.14,
+      "mid": 10.312,
+      "high": 22.598,
+      "parents": [
+        "main.dab.A",
+        "input.teaching_effect",
+        "input.wrong_trace_cost",
+        "yield.premise.teacher_pass_rate",
+        "quality.C.keep_rate"
+      ],
+      "assumption": "Arm A plus the arm's logit effect at 50 environments, with item and 3-seed noise.",
+      "replace_with": "Official scorer on per-item outputs, mean of seeds 1-3"
+    },
+    {
+      "id": "main.dab.F",
+      "label": "DABstep: F (tuned builder, unfiltered traces)",
+      "unit": "%",
+      "low": 4.432,
+      "mid": 10.893,
+      "high": 23.754,
+      "parents": [
+        "main.dab.A",
+        "input.teaching_effect",
+        "input.wrong_trace_cost",
+        "yield.premise.teacher_pass_rate",
+        "quality.C.keep_rate"
+      ],
+      "assumption": "Arm A plus the arm's logit effect at 50 environments, with item and 3-seed noise.",
+      "replace_with": "Official scorer on per-item outputs, mean of seeds 1-3"
+    },
+    {
+      "id": "main.dab.C_minus_A",
+      "label": "DABstep: C - A",
+      "unit": "pp",
+      "low": -2.207,
+      "mid": 1.13,
+      "high": 6.961,
+      "parents": [
+        "main.dab.C",
+        "main.dab.A"
+      ],
+      "assumption": "Difference within each draw; its median need not equal the difference of the two medians.",
+      "replace_with": "Paired item-level difference, mean over seeds"
+    },
+    {
+      "id": "main.dab.C_minus_B",
+      "label": "DABstep: C - B",
+      "unit": "pp",
+      "low": -2.47,
+      "mid": 0.041,
+      "high": 2.55,
+      "parents": [
+        "main.dab.C",
+        "main.dab.B"
+      ],
+      "assumption": "Difference within each draw; its median need not equal the difference of the two medians.",
+      "replace_with": "Paired item-level difference, mean over seeds"
+    },
+    {
+      "id": "main.dab.C_minus_D",
+      "label": "DABstep: C - D",
+      "unit": "pp",
+      "low": -2.601,
+      "mid": -0.053,
+      "high": 2.44,
+      "parents": [
+        "main.dab.C",
+        "main.dab.D"
+      ],
+      "assumption": "Difference within each draw; its median need not equal the difference of the two medians.",
+      "replace_with": "Paired item-level difference, mean over seeds"
+    },
+    {
+      "id": "main.dab.C_minus_E",
+      "label": "DABstep: C - E",
+      "unit": "pp",
+      "low": -1.802,
+      "mid": 0.927,
+      "high": 4.444,
+      "parents": [
+        "main.dab.C",
+        "main.dab.E"
+      ],
+      "assumption": "Difference within each draw; its median need not equal the difference of the two medians.",
+      "replace_with": "Paired item-level difference, mean over seeds"
+    },
+    {
+      "id": "main.dab.C_minus_F",
+      "label": "DABstep: C - F",
+      "unit": "pp",
+      "low": -2.168,
+      "mid": 0.382,
+      "high": 3.193,
+      "parents": [
+        "main.dab.C",
+        "main.dab.F"
+      ],
+      "assumption": "Difference within each draw; its median need not equal the difference of the two medians.",
+      "replace_with": "Paired item-level difference, mean over seeds"
+    },
+    {
+      "id": "main.dab.B_minus_A",
+      "label": "DABstep: B - A",
+      "unit": "pp",
+      "low": -2.234,
+      "mid": 1.108,
+      "high": 6.906,
+      "parents": [
+        "main.dab.B",
+        "main.dab.A"
+      ],
+      "assumption": "Difference within each draw; its median need not equal the difference of the two medians.",
+      "replace_with": "Paired item-level difference, mean over seeds"
+    },
+    {
+      "id": "main.dab.D_minus_A",
+      "label": "DABstep: D - A",
+      "unit": "pp",
+      "low": -2.111,
+      "mid": 1.204,
+      "high": 7.094,
+      "parents": [
+        "main.dab.D",
+        "main.dab.A"
+      ],
+      "assumption": "Difference within each draw; its median need not equal the difference of the two medians.",
+      "replace_with": "Paired item-level difference, mean over seeds"
+    },
+    {
+      "id": "main.mean.C_minus_A",
+      "label": "Mean of four domains: C - A",
+      "unit": "pp",
+      "low": -2.457,
+      "mid": 2.16,
+      "high": 9.628,
+      "parents": [
+        "main.bird.C_minus_A",
+        "main.ssb.C_minus_A",
+        "main.bim.C_minus_A",
+        "main.dab.C_minus_A"
+      ],
+      "assumption": "Equal-weight mean of the four domain contrasts within each draw.",
+      "replace_with": "Equal-weight mean of the four measured contrasts"
+    },
+    {
+      "id": "main.mean.C_minus_B",
+      "label": "Mean of four domains: C - B",
+      "unit": "pp",
+      "low": -1.445,
+      "mid": 0.102,
+      "high": 1.653,
+      "parents": [
+        "main.bird.C_minus_B",
+        "main.ssb.C_minus_B",
+        "main.bim.C_minus_B",
+        "main.dab.C_minus_B"
+      ],
+      "assumption": "Equal-weight mean of the four domain contrasts within each draw.",
+      "replace_with": "Equal-weight mean of the four measured contrasts"
+    },
+    {
+      "id": "main.mean.C_minus_D",
+      "label": "Mean of four domains: C - D",
+      "unit": "pp",
+      "low": -1.674,
+      "mid": -0.08,
+      "high": 1.477,
+      "parents": [
+        "main.bird.C_minus_D",
+        "main.ssb.C_minus_D",
+        "main.bim.C_minus_D",
+        "main.dab.C_minus_D"
+      ],
+      "assumption": "Equal-weight mean of the four domain contrasts within each draw.",
+      "replace_with": "Equal-weight mean of the four measured contrasts"
+    },
+    {
+      "id": "main.mean.C_minus_E",
+      "label": "Mean of four domains: C - E",
+      "unit": "pp",
+      "low": -0.979,
+      "mid": 1.529,
+      "high": 5.14,
+      "parents": [
+        "main.bird.C_minus_E",
+        "main.ssb.C_minus_E",
+        "main.bim.C_minus_E",
+        "main.dab.C_minus_E"
+      ],
+      "assumption": "Equal-weight mean of the four domain contrasts within each draw.",
+      "replace_with": "Equal-weight mean of the four measured contrasts"
+    },
+    {
+      "id": "main.mean.C_minus_F",
+      "label": "Mean of four domains: C - F",
+      "unit": "pp",
+      "low": -1.177,
+      "mid": 0.568,
+      "high": 2.66,
+      "parents": [
+        "main.bird.C_minus_F",
+        "main.ssb.C_minus_F",
+        "main.bim.C_minus_F",
+        "main.dab.C_minus_F"
+      ],
+      "assumption": "Equal-weight mean of the four domain contrasts within each draw.",
+      "replace_with": "Equal-weight mean of the four measured contrasts"
+    },
+    {
+      "id": "main.mean.B_minus_A",
+      "label": "Mean of four domains: B - A",
+      "unit": "pp",
+      "low": -2.599,
+      "mid": 2.038,
+      "high": 9.456,
+      "parents": [
+        "main.bird.B_minus_A",
+        "main.ssb.B_minus_A",
+        "main.bim.B_minus_A",
+        "main.dab.B_minus_A"
+      ],
+      "assumption": "Equal-weight mean of the four domain contrasts within each draw.",
+      "replace_with": "Equal-weight mean of the four measured contrasts"
+    },
+    {
+      "id": "main.mean.D_minus_A",
+      "label": "Mean of four domains: D - A",
+      "unit": "pp",
+      "low": -2.328,
+      "mid": 2.241,
+      "high": 9.676,
+      "parents": [
+        "main.bird.D_minus_A",
+        "main.ssb.D_minus_A",
+        "main.bim.D_minus_A",
+        "main.dab.D_minus_A"
+      ],
+      "assumption": "Equal-weight mean of the four domain contrasts within each draw.",
+      "replace_with": "Equal-weight mean of the four measured contrasts"
+    },
+    {
+      "id": "transfer.bird.B_minus_A",
+      "label": "BIRD original dev: B - A on held-out generated environments",
+      "unit": "pp",
+      "low": -7.3,
+      "mid": 4.321,
+      "high": 20.557,
+      "parents": [
+        "main.bird.B",
+        "main.bird.A"
+      ],
+      "assumption": "Latent benchmark gain x a slope near 1.3, plus noise from 100 held-out environments.",
+      "replace_with": "Measured B - A on 100 held-out generated environments"
+    },
+    {
+      "id": "transfer.bird.C_minus_A",
+      "label": "BIRD original dev: C - A on held-out generated environments",
+      "unit": "pp",
+      "low": -7.057,
+      "mid": 4.508,
+      "high": 20.897,
+      "parents": [
+        "main.bird.C",
+        "main.bird.A"
+      ],
+      "assumption": "Latent benchmark gain x a slope near 1.3, plus noise from 100 held-out environments.",
+      "replace_with": "Measured C - A on 100 held-out generated environments"
+    },
+    {
+      "id": "transfer.bird.D_minus_A",
+      "label": "BIRD original dev: D - A on held-out generated environments",
+      "unit": "pp",
+      "low": -6.935,
+      "mid": 4.642,
+      "high": 21.132,
+      "parents": [
+        "main.bird.D",
+        "main.bird.A"
+      ],
+      "assumption": "Latent benchmark gain x a slope near 1.3, plus noise from 100 held-out environments.",
+      "replace_with": "Measured D - A on 100 held-out generated environments"
+    },
+    {
+      "id": "transfer.bird.E_minus_A",
+      "label": "BIRD original dev: E - A on held-out generated environments",
+      "unit": "pp",
+      "low": -10.728,
+      "mid": 1.748,
+      "high": 16.692,
+      "parents": [
+        "main.bird.E",
+        "main.bird.A"
+      ],
+      "assumption": "Latent benchmark gain x a slope near 1.3, plus noise from 100 held-out environments.",
+      "replace_with": "Measured E - A on 100 held-out generated environments"
+    },
+    {
+      "id": "transfer.bird.F_minus_A",
+      "label": "BIRD original dev: F - A on held-out generated environments",
+      "unit": "pp",
+      "low": -7.925,
+      "mid": 3.697,
+      "high": 19.98,
+      "parents": [
+        "main.bird.F",
+        "main.bird.A"
+      ],
+      "assumption": "Latent benchmark gain x a slope near 1.3, plus noise from 100 held-out environments.",
+      "replace_with": "Measured F - A on 100 held-out generated environments"
+    },
+    {
+      "id": "transfer.ssb.B_minus_A",
+      "label": "SpreadsheetBench Verified: B - A on held-out generated environments",
+      "unit": "pp",
+      "low": -6.855,
+      "mid": 2.64,
+      "high": 15.166,
+      "parents": [
+        "main.ssb.B",
+        "main.ssb.A"
+      ],
+      "assumption": "Latent benchmark gain x a slope near 1.3, plus noise from 100 held-out environments.",
+      "replace_with": "Measured B - A on 100 held-out generated environments"
+    },
+    {
+      "id": "transfer.ssb.C_minus_A",
+      "label": "SpreadsheetBench Verified: C - A on held-out generated environments",
+      "unit": "pp",
+      "low": -6.683,
+      "mid": 2.778,
+      "high": 15.317,
+      "parents": [
+        "main.ssb.C",
+        "main.ssb.A"
+      ],
+      "assumption": "Latent benchmark gain x a slope near 1.3, plus noise from 100 held-out environments.",
+      "replace_with": "Measured C - A on 100 held-out generated environments"
+    },
+    {
+      "id": "transfer.ssb.D_minus_A",
+      "label": "SpreadsheetBench Verified: D - A on held-out generated environments",
+      "unit": "pp",
+      "low": -6.481,
+      "mid": 2.846,
+      "high": 15.397,
+      "parents": [
+        "main.ssb.D",
+        "main.ssb.A"
+      ],
+      "assumption": "Latent benchmark gain x a slope near 1.3, plus noise from 100 held-out environments.",
+      "replace_with": "Measured D - A on 100 held-out generated environments"
+    },
+    {
+      "id": "transfer.ssb.E_minus_A",
+      "label": "SpreadsheetBench Verified: E - A on held-out generated environments",
+      "unit": "pp",
+      "low": -8.78,
+      "mid": 0.776,
+      "high": 12.171,
+      "parents": [
+        "main.ssb.E",
+        "main.ssb.A"
+      ],
+      "assumption": "Latent benchmark gain x a slope near 1.3, plus noise from 100 held-out environments.",
+      "replace_with": "Measured E - A on 100 held-out generated environments"
+    },
+    {
+      "id": "transfer.ssb.F_minus_A",
+      "label": "SpreadsheetBench Verified: F - A on held-out generated environments",
+      "unit": "pp",
+      "low": -7.703,
+      "mid": 1.943,
+      "high": 14.051,
+      "parents": [
+        "main.ssb.F",
+        "main.ssb.A"
+      ],
+      "assumption": "Latent benchmark gain x a slope near 1.3, plus noise from 100 held-out environments.",
+      "replace_with": "Measured F - A on 100 held-out generated environments"
+    },
+    {
+      "id": "transfer.bim.B_minus_A",
+      "label": "BIM-Edit: B - A on held-out generated environments",
+      "unit": "pp",
+      "low": -6.844,
+      "mid": 2.887,
+      "high": 16.318,
+      "parents": [
+        "main.bim.B",
+        "main.bim.A"
+      ],
+      "assumption": "Latent benchmark gain x a slope near 1.3, plus noise from 100 held-out environments.",
+      "replace_with": "Measured B - A on 100 held-out generated environments"
+    },
+    {
+      "id": "transfer.bim.C_minus_A",
+      "label": "BIM-Edit: C - A on held-out generated environments",
+      "unit": "pp",
+      "low": -6.879,
+      "mid": 3.074,
+      "high": 16.467,
+      "parents": [
+        "main.bim.C",
+        "main.bim.A"
+      ],
+      "assumption": "Latent benchmark gain x a slope near 1.3, plus noise from 100 held-out environments.",
+      "replace_with": "Measured C - A on 100 held-out generated environments"
+    },
+    {
+      "id": "transfer.bim.D_minus_A",
+      "label": "BIM-Edit: D - A on held-out generated environments",
+      "unit": "pp",
+      "low": -6.676,
+      "mid": 3.187,
+      "high": 16.78,
+      "parents": [
+        "main.bim.D",
+        "main.bim.A"
+      ],
+      "assumption": "Latent benchmark gain x a slope near 1.3, plus noise from 100 held-out environments.",
+      "replace_with": "Measured D - A on 100 held-out generated environments"
+    },
+    {
+      "id": "transfer.bim.E_minus_A",
+      "label": "BIM-Edit: E - A on held-out generated environments",
+      "unit": "pp",
+      "low": -9.404,
+      "mid": 0.888,
+      "high": 12.859,
+      "parents": [
+        "main.bim.E",
+        "main.bim.A"
+      ],
+      "assumption": "Latent benchmark gain x a slope near 1.3, plus noise from 100 held-out environments.",
+      "replace_with": "Measured E - A on 100 held-out generated environments"
+    },
+    {
+      "id": "transfer.bim.F_minus_A",
+      "label": "BIM-Edit: F - A on held-out generated environments",
+      "unit": "pp",
+      "low": -8.009,
+      "mid": 2.121,
+      "high": 15.273,
+      "parents": [
+        "main.bim.F",
+        "main.bim.A"
+      ],
+      "assumption": "Latent benchmark gain x a slope near 1.3, plus noise from 100 held-out environments.",
+      "replace_with": "Measured F - A on 100 held-out generated environments"
+    },
+    {
+      "id": "transfer.dab.B_minus_A",
+      "label": "DABstep: B - A on held-out generated environments",
+      "unit": "pp",
+      "low": -6.481,
+      "mid": 1.784,
+      "high": 11.797,
+      "parents": [
+        "main.dab.B",
+        "main.dab.A"
+      ],
+      "assumption": "Latent benchmark gain x a slope near 1.3, plus noise from 100 held-out environments.",
+      "replace_with": "Measured B - A on 100 held-out generated environments"
+    },
+    {
+      "id": "transfer.dab.C_minus_A",
+      "label": "DABstep: C - A on held-out generated environments",
+      "unit": "pp",
+      "low": -6.443,
+      "mid": 1.886,
+      "high": 11.91,
+      "parents": [
+        "main.dab.C",
+        "main.dab.A"
+      ],
+      "assumption": "Latent benchmark gain x a slope near 1.3, plus noise from 100 held-out environments.",
+      "replace_with": "Measured C - A on 100 held-out generated environments"
+    },
+    {
+      "id": "transfer.dab.D_minus_A",
+      "label": "DABstep: D - A on held-out generated environments",
+      "unit": "pp",
+      "low": -6.459,
+      "mid": 1.862,
+      "high": 12.126,
+      "parents": [
+        "main.dab.D",
+        "main.dab.A"
+      ],
+      "assumption": "Latent benchmark gain x a slope near 1.3, plus noise from 100 held-out environments.",
+      "replace_with": "Measured D - A on 100 held-out generated environments"
+    },
+    {
+      "id": "transfer.dab.E_minus_A",
+      "label": "DABstep: E - A on held-out generated environments",
+      "unit": "pp",
+      "low": -7.788,
+      "mid": 0.532,
+      "high": 9.818,
+      "parents": [
+        "main.dab.E",
+        "main.dab.A"
+      ],
+      "assumption": "Latent benchmark gain x a slope near 1.3, plus noise from 100 held-out environments.",
+      "replace_with": "Measured E - A on 100 held-out generated environments"
+    },
+    {
+      "id": "transfer.dab.F_minus_A",
+      "label": "DABstep: F - A on held-out generated environments",
+      "unit": "pp",
+      "low": -7.101,
+      "mid": 1.336,
+      "high": 11.115,
+      "parents": [
+        "main.dab.F",
+        "main.dab.A"
+      ],
+      "assumption": "Latent benchmark gain x a slope near 1.3, plus noise from 100 held-out environments.",
+      "replace_with": "Measured F - A on 100 held-out generated environments"
+    },
+    {
+      "id": "transfer.pearson_r",
+      "label": "Held-out environment gain vs benchmark gain",
+      "unit": "r",
+      "low": -0.222,
+      "mid": 0.309,
+      "high": 0.755,
+      "parents": [
+        "transfer.bird.B_minus_A",
+        "transfer.bird.C_minus_A",
+        "transfer.bird.D_minus_A",
+        "transfer.bird.E_minus_A",
+        "transfer.bird.F_minus_A",
+        "transfer.ssb.B_minus_A",
+        "transfer.ssb.C_minus_A",
+        "transfer.ssb.D_minus_A",
+        "transfer.ssb.E_minus_A",
+        "transfer.ssb.F_minus_A",
+        "transfer.bim.B_minus_A",
+        "transfer.bim.C_minus_A",
+        "transfer.bim.D_minus_A",
+        "transfer.bim.E_minus_A",
+        "transfer.bim.F_minus_A",
+        "transfer.dab.B_minus_A",
+        "transfer.dab.C_minus_A",
+        "transfer.dab.D_minus_A",
+        "transfer.dab.E_minus_A",
+        "transfer.dab.F_minus_A",
+        "main.bird.A",
+        "main.bird.B",
+        "main.bird.C",
+        "main.bird.D",
+        "main.bird.E",
+        "main.bird.F",
+        "main.ssb.A",
+        "main.ssb.B",
+        "main.ssb.C",
+        "main.ssb.D",
+        "main.ssb.E",
+        "main.ssb.F",
+        "main.bim.A",
+        "main.bim.B",
+        "main.bim.C",
+        "main.bim.D",
+        "main.bim.E",
+        "main.bim.F",
+        "main.dab.A",
+        "main.dab.B",
+        "main.dab.C",
+        "main.dab.D",
+        "main.dab.E",
+        "main.dab.F"
+      ],
+      "assumption": "Pearson r over 20 arm-domain points per draw. The model links the two gains by construction, so a high value is an assumption, not a finding.",
+      "replace_with": "Correlation over the 20 measured arm-domain pairs"
+    },
+    {
+      "id": "cost.main.B.per_kept",
+      "label": "B (stock builder): cost per kept environment",
+      "unit": "USD",
+      "low": 0.323,
+      "mid": 1.086,
+      "high": 3.984,
+      "parents": [
+        "quality.B.keep_rate"
+      ],
+      "assumption": "Attempt cost (median 0.25 for B and C, 0.40 for D; judgement) / keep rate.",
+      "replace_with": "Cost log / kept count"
+    },
+    {
+      "id": "cost.main.C.per_kept",
+      "label": "C (tuned builder): cost per kept environment",
+      "unit": "USD",
+      "low": 0.259,
+      "mid": 0.887,
+      "high": 3.38,
+      "parents": [
+        "quality.C.keep_rate"
+      ],
+      "assumption": "Attempt cost (median 0.25 for B and C, 0.40 for D; judgement) / keep rate.",
+      "replace_with": "Cost log / kept count"
+    },
+    {
+      "id": "cost.main.D.per_kept",
+      "label": "D (prompted strong builder): cost per kept environment",
+      "unit": "USD",
+      "low": 0.392,
+      "mid": 1.217,
+      "high": 3.841,
+      "parents": [
+        "quality.D.keep_rate"
+      ],
+      "assumption": "Attempt cost (median 0.25 for B and C, 0.40 for D; judgement) / keep rate.",
+      "replace_with": "Cost log / kept count"
+    },
+    {
+      "id": "cost.main.total",
+      "label": "Main study cost",
+      "unit": "USD",
+      "low": 488.374,
+      "mid": 970.251,
+      "high": 2286.463,
+      "parents": [
+        "cost.main.B.per_kept",
+        "cost.main.C.per_kept",
+        "cost.main.D.per_kept",
+        "cost.gpu_per_student"
+      ],
+      "assumption": "200 kept environments per builder plus 60 student runs. Excludes builder tuning.",
+      "replace_with": "API plus GPU billing"
+    },
+    {
+      "id": "cost.scaling.total",
+      "label": "Scaling study extra cost",
+      "unit": "USD",
+      "low": 620.328,
+      "mid": 1377.545,
+      "high": 3665.458,
+      "parents": [
+        "cost.main.B.per_kept",
+        "cost.main.C.per_kept",
+        "cost.main.D.per_kept",
+        "cost.gpu_per_student"
+      ],
+      "assumption": "350 extra BIRD environments per builder (nested sets) plus 36 student runs.",
+      "replace_with": "API plus GPU billing"
+    },
+    {
+      "id": "cost.study.total",
+      "label": "All three studies",
+      "unit": "USD",
+      "low": 1352.83,
+      "mid": 2630.106,
+      "high": 6279.044,
+      "parents": [
+        "cost.premise.total",
+        "cost.main.total",
+        "cost.scaling.total"
+      ],
+      "assumption": "Sum within each draw. Excludes builder tuning and labour.",
+      "replace_with": "Sum of the measured study costs"
+    }
+  ]
+}

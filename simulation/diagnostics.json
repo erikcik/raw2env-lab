@@ -1,0 +1,16 @@
+{
+  "status": "SENSITIVITY",
+  "notice": "Shares (%) of sensitivity worlds. They describe the chosen priors, not the probability of a real outcome.",
+  "shares": {
+    "kept_under_80usd_cap_below_600": 46.2,
+    "premise.t1.D_minus_A_at_or_below_0": 21.1,
+    "premise.t1.D_minus_E_at_or_below_0": 17.5,
+    "main.mean.C_minus_A_at_or_below_0": 22.6,
+    "main.mean.C_minus_B_at_or_below_0": 45.7,
+    "main.mean.C_minus_D_at_or_below_0": 53.3,
+    "scaling.C.n400_minus_n25_at_or_below_0": 22.3,
+    "premise_go": 40.0,
+    "premise_no_go": 45.2,
+    "premise_inconclusive": 14.8
+  }
+}

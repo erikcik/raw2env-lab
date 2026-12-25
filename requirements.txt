@@ -1,0 +1,5 @@
+# Tested analysis environment. Full training and PEFT checks have extra dependencies.
+numpy==2.4.3
+safetensors==0.7.0
+ml_dtypes==0.5.4
+matplotlib==3.10.8
