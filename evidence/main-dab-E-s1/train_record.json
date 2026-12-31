@@ -1,0 +1,17 @@
+{
+  "evidence_status": "MEASURED",
+  "slot": "main-dab-E-s1",
+  "run_id": "main-dab-E-s1-2026-12-26T16:03:37+00:00",
+  "base_model": "Qwen/Qwen3.5-9B",
+  "base_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "seed": 1,
+  "started_at": "2026-12-26T16:03:37+00:00",
+  "finished_at": "2026-12-26T16:32:57+00:00",
+  "code_commit": "60f8f36df11f5ab1c39c0b3aaa0ea0282287c770",
+  "protocol_sha256": "673e4fad0b5053556a7568ec996af05f6f12a2ac35c514868f96cd5dc8f3c307",
+  "adapter_file": "adapter_model.safetensors",
+  "adapter_sha256": "f5fa23f2281f2726dff97762c584525b9a04fa4fd7e6933938a591d001b0df63",
+  "training_log_sha256": "f67bc8fdcf1392f31b0297011783c76662f89d01e88cd5e267f79dc9504cbee1",
+  "training_data_sha256": "812517b8ee2506f7b9e3887cd3a875b3e389c359b8901c65645f038a41adbc6e",
+  "trained_assistant_tokens": 1920415
+}

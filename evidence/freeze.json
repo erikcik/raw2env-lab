@@ -1,0 +1,43 @@
+{
+  "evidence_status": "MEASURED",
+  "protocol_sha256": "673e4fad0b5053556a7568ec996af05f6f12a2ac35c514868f96cd5dc8f3c307",
+  "frozen_at": "2026-12-25T09:00:00+00:00",
+  "primary_domains": [
+    "bird",
+    "ssb",
+    "bim",
+    "dab"
+  ],
+  "sets": {
+    "t1": {
+      "items_sha256": "3c833e5566ad08c50676eeaca5f20a5fac12702abee115993187b3baaa957cc5",
+      "grader_sha256": "3d11e7a963827a3a019d813d32b693c6b23ad7bfbfad3aa3766e952f74ef4771",
+      "benchmark_revision": "dev_20251106"
+    },
+    "t2": {
+      "items_sha256": "3d919e09eeb19c8d08f8587ed960ea0b45fb3b2a0885795660d2177847b4ea2b",
+      "grader_sha256": "3d11e7a963827a3a019d813d32b693c6b23ad7bfbfad3aa3766e952f74ef4771",
+      "benchmark_revision": "dev_20240627"
+    },
+    "t3": {
+      "items_sha256": "7e994b9782282482191f8df9b30dda5442c91d1ee8660b6966afab5bce8eefcc",
+      "grader_sha256": "3d11e7a963827a3a019d813d32b693c6b23ad7bfbfad3aa3766e952f74ef4771",
+      "benchmark_revision": "train_holdout_10db"
+    },
+    "ssb": {
+      "items_sha256": "0fdfeaf754ada70fe1b6420b7d49abfc69a53c3c4db467bf8cf7ed4257881292",
+      "grader_sha256": "019491fdd3ab55a324086b613bcf667ddcdc63ddb137df8a80910ddd1248e33e",
+      "benchmark_revision": "verified_2025-12"
+    },
+    "bim": {
+      "items_sha256": "8a2c580a519fb911807145fa3e6afc438f245c1322586d8a7ba61639b6034a72",
+      "grader_sha256": "bd32cb7d2e30d97f650c4d49fbc3623a6ca21dc92081a072ebd0ed655a6febc8",
+      "benchmark_revision": "release_47_ifc"
+    },
+    "dab": {
+      "items_sha256": "c9155bed902d435f76b5f40cf0d35f25a360a00565a1dbae94aa65a5618ea3ef",
+      "grader_sha256": "7b11bac752e36d88c69705cfb1569e364b165c444a08af5f618ad65d15613d73",
+      "benchmark_revision": "default_split"
+    }
+  }
+}

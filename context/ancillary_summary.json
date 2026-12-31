@@ -1,0 +1,193 @@
+{
+  "status": "MEASURED_ANCILLARY",
+  "history_commit": "b46ff95^",
+  "hub_census": {
+    "snapshot_date": "2026-12-16",
+    "listed": 2131,
+    "zero_stars": 1498,
+    "ten_plus_stars": 20,
+    "runtime": {
+      "VERIFIERS_V0": 1604,
+      "VERIFIERS_V1": 398,
+      "unset": 129
+    },
+    "tags": {
+      "eval": 998,
+      "train": 773,
+      "sandbox": 118
+    },
+    "sample_n": 100,
+    "sample_source": {
+      "bundled data files": 16,
+      "fetches external data": 13,
+      "generated in code": 34,
+      "stub (< 30 lines of code)": 10,
+      "wraps a public dataset": 27
+    },
+    "sample_no_declared_license": 77
+  },
+  "cad_pilot_saved_summary": [
+    {
+      "a": "G",
+      "b": "base",
+      "set": "fresh",
+      "metric": "accept",
+      "n": 300,
+      "mean_a": 0.2167,
+      "mean_b": 0.08,
+      "diff": 0.1367,
+      "lo": 0.1058,
+      "hi": 0.1683
+    },
+    {
+      "a": "G",
+      "b": "base",
+      "set": "fresh",
+      "metric": "iou",
+      "n": 300,
+      "mean_a": 0.6003,
+      "mean_b": 0.2111,
+      "diff": 0.3891,
+      "lo": 0.3511,
+      "hi": 0.4271
+    },
+    {
+      "a": "G",
+      "b": "base",
+      "set": "ortho2cad",
+      "metric": "iou",
+      "n": 400,
+      "mean_a": 0.4824,
+      "mean_b": 0.4483,
+      "diff": 0.034,
+      "lo": 0.0018,
+      "hi": 0.0638
+    },
+    {
+      "a": "G",
+      "b": "base",
+      "set": "benchcad",
+      "metric": "iou",
+      "n": 400,
+      "mean_a": 0.2055,
+      "mean_b": 0.1757,
+      "diff": 0.0298,
+      "lo": 0.0129,
+      "hi": 0.0467
+    },
+    {
+      "a": "G",
+      "b": "base",
+      "set": "benchcad-edit",
+      "metric": "norm_iou",
+      "n": 200,
+      "mean_a": 0.7306,
+      "mean_b": 0.7278,
+      "diff": 0.0028,
+      "lo": -0.0254,
+      "hi": 0.0327
+    },
+    {
+      "a": "G",
+      "b": "E",
+      "set": "fresh",
+      "metric": "accept",
+      "n": 300,
+      "mean_a": 0.2167,
+      "mean_b": 0.1342,
+      "diff": 0.0825,
+      "lo": 0.0567,
+      "hi": 0.1092
+    },
+    {
+      "a": "G",
+      "b": "E",
+      "set": "fresh",
+      "metric": "iou",
+      "n": 300,
+      "mean_a": 0.6003,
+      "mean_b": 0.4583,
+      "diff": 0.142,
+      "lo": 0.1117,
+      "hi": 0.1718
+    },
+    {
+      "a": "G",
+      "b": "E",
+      "set": "ortho2cad",
+      "metric": "iou",
+      "n": 400,
+      "mean_a": 0.4824,
+      "mean_b": 0.4535,
+      "diff": 0.0288,
+      "lo": 0.0033,
+      "hi": 0.0565
+    },
+    {
+      "a": "G",
+      "b": "E",
+      "set": "benchcad",
+      "metric": "iou",
+      "n": 400,
+      "mean_a": 0.2055,
+      "mean_b": 0.1911,
+      "diff": 0.0144,
+      "lo": 0.0016,
+      "hi": 0.0273
+    },
+    {
+      "a": "G",
+      "b": "E",
+      "set": "benchcad-edit",
+      "metric": "norm_iou",
+      "n": 200,
+      "mean_a": 0.7306,
+      "mean_b": 0.7306,
+      "diff": 0.0,
+      "lo": -0.026,
+      "hi": 0.0271
+    }
+  ],
+  "structural_check": {
+    "base": {
+      "n": 20,
+      "json_parseable": 0,
+      "environment_valid_python": 0,
+      "verifier_valid_python": 0,
+      "complete": 0,
+      "finish_reason": {
+        "stop": 20
+      }
+    },
+    "step16": {
+      "n": 20,
+      "json_parseable": 6,
+      "environment_valid_python": 5,
+      "verifier_valid_python": 0,
+      "complete": 0,
+      "finish_reason": {
+        "length": 14,
+        "stop": 6
+      }
+    }
+  },
+  "old_builder_log": {
+    "logged_steps": 16,
+    "last_step": 16,
+    "trained_tokens_sum": 12706341,
+    "first_loss": 0.1557,
+    "last_loss": 0.1252
+  },
+  "source_sha256": {
+    "paper/raw2env/data/pilot_round4_analysis.json": "64c6b6160033421688c89629c261caedbb0844a9a7629f4f3a31b12679c37f20",
+    "paper/raw2env/data/prime_hub_census.json": "da93b5af012cb7780057c69ac2ac1a398311e11dbbd3e964c9123dad1b9c8100",
+    "paper/raw2env/main.tex": "08f252a7f98d921151f94b57f4c8fa5988f01c496b0129060cacc2c60ba9d769",
+    "paper/raw2env/release/census/census.jsonl": "d0fe586978320354449b9471586ffbcd055212e9e6eebcde3d57f68095744731",
+    "paper/raw2env/release/census/sample100.jsonl": "75c46e88cd0236e3b7bd1a14e187f81019a8cfd03fed0f86911f6c7eb5e16229",
+    "paper/raw2env/release/raw2env-builder-poc/eval/base_metrics.json": "8c66d652b09d9f73a86c0931e121ede195e581d4cf363dc9b473523e1f9f2d72",
+    "paper/raw2env/release/raw2env-builder-poc/eval/base_scored.jsonl": "26d429e6bf6f1a1dd5f5138c8e14e078bddc1eeea5d0b66619ddd69dc5eb84e9",
+    "paper/raw2env/release/raw2env-builder-poc/eval/checkpoint16_metrics.json": "6f38e36ca64c786d60cc172517ffcbdb3b867711b7b1947553afd70ac346331a",
+    "paper/raw2env/release/raw2env-builder-poc/eval/checkpoint16_scored.jsonl": "d0e1a5d610f609c0893951ef0c608657b4686c5ad4962a4b6f6098787079e20b",
+    "paper/raw2env/release/raw2env-builder-poc/train_log.jsonl": "b65f1916344570c936b6cea59f73f05328838ca92b9e9f345e397907ec7bf4f4"
+  }
+}

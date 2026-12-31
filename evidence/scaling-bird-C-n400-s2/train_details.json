@@ -1,0 +1,50 @@
+{
+  "evidence_status": "MEASURED",
+  "slot": "scaling-bird-C-n400-s2",
+  "examples": 7872,
+  "assistant_tokens": 18413862,
+  "total_steps": 6470,
+  "lora_r": 64,
+  "lora_alpha": 128,
+  "data_manifests": [
+    {
+      "study": "scaling",
+      "domain": "bird",
+      "arm": "C",
+      "envs": 400,
+      "slot_group": "scaling-C-n400",
+      "arm_key": "C",
+      "examples": 7872,
+      "assistant_tokens": 18413862,
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "source": "Raw2Env BIRD scaling build",
+      "source_revision": "raw2env-2026.12",
+      "license": "CC BY-SA 4.0",
+      "training_permitted": true,
+      "description": "nested BIRD scaling set at 400 kept environments"
+    }
+  ],
+  "t_star": 18413862,
+  "recipe": {
+    "epochs": 2,
+    "step_tokens": 4096,
+    "accumulate": 0,
+    "lr": 0.0001,
+    "warmup": 0.03,
+    "clip": 1.0
+  },
+  "max_len": 10240,
+  "gpu": "NVIDIA H200",
+  "versions": {
+    "torch": "2.10.0",
+    "transformers": "5.27.1",
+    "peft": "0.22.0"
+  },
+  "started_at": "2026-12-27T01:26:52+00:00",
+  "finished_at": "2026-12-27T03:25:13+00:00",
+  "final_loss": 0.749
+}

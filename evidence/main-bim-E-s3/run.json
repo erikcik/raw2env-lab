@@ -1,0 +1,25 @@
+{
+  "evidence_status": "MEASURED",
+  "slot": "main-bim-E-s3",
+  "run_id": "main-bim-E-s3-2026-12-26T11:44:35+00:00",
+  "base_model": "Qwen/Qwen3.5-9B",
+  "base_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "seed": 3,
+  "started_at": "2026-12-26T11:44:35+00:00",
+  "finished_at": "2026-12-26T12:20:11+00:00",
+  "code_commit": "60f8f36df11f5ab1c39c0b3aaa0ea0282287c770",
+  "protocol_sha256": "673e4fad0b5053556a7568ec996af05f6f12a2ac35c514868f96cd5dc8f3c307",
+  "adapter_file": "adapter_model.safetensors",
+  "adapter_sha256": "6ce683eeef506471692021da9ecac848f8f3a200540a7b5888ebc2f01dc9f452",
+  "training_log_sha256": "675dd4b8aad7aef23bd04a37e4ffef8fcab6aa6a088ec6c1077c6904132e4bae",
+  "training_data_sha256": "1781accb48847748955efffeaf48e8e021f1d3dcff93c031df0365647c79e23e",
+  "trained_assistant_tokens": 1758932,
+  "sets": {
+    "bim": {
+      "predictions_sha256": "989881a6425ae85bdfd5bfd88cd7b43249de152d963311c0fdf559c573862a77",
+      "items_sha256": "8a2c580a519fb911807145fa3e6afc438f245c1322586d8a7ba61639b6034a72",
+      "grader_sha256": "bd32cb7d2e30d97f650c4d49fbc3623a6ca21dc92081a072ebd0ed655a6febc8",
+      "evaluated_at": "2026-12-26T12:33:56+00:00"
+    }
+  }
+}

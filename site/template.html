@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Raw2Env results explorer</title>
+<style>
+:root{--bg:#f8f7f3;--card:#fff;--ink:#0c0d10;--muted:#5d6068;--line:#dcdbd3;--accent:#2747ff;--soft:#eef1ff}
+@media (prefers-color-scheme:dark){:root{--bg:#0c0d10;--card:#17181c;--ink:#f1f1ee;--muted:#a9adb4;--line:#33342f;--accent:#8093ff;--soft:#1b2144}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Geist,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{padding:34px 0 8px}
+.brand{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.brand svg{display:inline-block;width:24px;height:24px;vertical-align:-7px;margin-right:9px}
+h1{font-weight:300;font-size:clamp(36px,6vw,58px);line-height:1.05;margin:.25em 0 .15em;letter-spacing:-.045em}
+.accent{font-family:Georgia,serif;font-style:italic;font-size:20px;margin:0 0 8px;color:var(--accent)}
+p{margin:.4em 0}.muted{color:var(--muted)}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 12px}
+nav button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 13px;cursor:pointer}
+nav button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:0 0 16px}
+h2{font-size:20px;margin:0 0 6px}h3{font-size:14px;margin:14px 0 4px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:14px 0}
+.tile{border:1px solid var(--line);border-radius:10px;padding:12px 13px;background:var(--card)}
+.tile small{display:block;color:var(--muted)}.tile b{display:block;font-size:26px;line-height:1.3;color:var(--accent)}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600}
+.scroll{overflow-x:auto}
+.chart svg{display:block;width:100%;height:auto}
+.chart text{fill:var(--ink);font:12px system-ui,sans-serif}
+.chart text.mut{fill:var(--muted)}
+footer{color:var(--muted);font-size:13px;padding:8px 0 40px;overflow-wrap:anywhere}
+@media (max-width:640px){.card{padding:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="brand">__MARK__Glasa Lab · Raw2Env</div>
+<h1>Results explorer</h1>
+<p class="accent">Do verified environments teach?</p>
+<p class="muted">Measured results of the Raw2Env premise, main and scaling studies. All numbers come from <code>results/results.json</code>.</p>
+</header>
+<nav id="nav" role="tablist" aria-label="Sections"></nav>
+<main id="view"></main>
+<noscript><p class="card">This explorer needs JavaScript. The values are in <code>results/results.json</code>.</p></noscript>
+<footer id="foot"></footer>
+</div>
+<script>
+"use strict";
+const D=__DATA__;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=(v,d=2)=>Number(v).toFixed(d);
+const sgn=(v,d=2)=>(v>=0?"+":"−")+Math.abs(v).toFixed(d);
+const ci=(c,d=2)=>`${sgn(c.est,d)} [${sgn(c.ci95[0],d)}, ${sgn(c.ci95[1],d)}]`;
+const ARM={A:"A base",B:"B stock",C:"C tuned",D:"D prompted",E:"E no env.",F:"F unfiltered",H:"H human"};
+const DOM={bird:"BIRD",ssb:"SpreadsheetBench",bim:"BIM-Edit",dab:"DABstep"};
+
+function tiles(){
+  const p=D.premise.t1.contrasts, m=D.main.mean, q=D.quality, y=D.yield_cost;
+  return `<div class="tiles">
+    <div class="tile"><small>Premise T1 · D − A</small><b>${sgn(p.D_minus_A.est)}</b><small>95% CI ${p.D_minus_A.ci95.map(x=>sgn(x)).join(" to ")}</small></div>
+    <div class="tile"><small>Premise T1 · D − E</small><b>${sgn(p.D_minus_E.est)}</b><small>decision ${esc(D.premise.decision.outcome)} · replicated</small></div>
+    <div class="tile"><small>Main mean · C − B</small><b>${sgn(m.C_minus_B.est)}</b><small>95% CI ${m.C_minus_B.ci95.map(x=>sgn(x)).join(" to ")}</small></div>
+    <div class="tile"><small>Builder keep rate · C</small><b>${fmt(q.C.keep_rate,1)}%</b><small>B ${fmt(q.B.keep_rate,1)}% · D ${fmt(q.D.keep_rate,1)}%</small></div>
+    <div class="tile"><small>Total study cost</small><b>$${y.study_total_usd.toLocaleString("en-US",{maximumFractionDigits:0})}</b><small>C $${q.cost_per_kept_usd.C.toFixed(2)} per kept environment</small></div>
+  </div>`;
+}
+
+function contrastBars(contrasts){
+  const keys=["C_minus_B","C_minus_E","C_minus_F","C_minus_D"];
+  const all=keys.map(k=>contrasts[k]); const lo=Math.min(0,...all.map(c=>c.ci95[0]))-0.5, hi=Math.max(0,...all.map(c=>c.ci95[1]))+0.5;
+  const W=860,H=210,L=150,R=40,step=38,x=v=>L+(v-lo)/(hi-lo)*(W-L-R);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Main-study contrasts">`;
+  for(let t=Math.ceil(lo);t<=hi;t+=1){s+=`<line x1="${x(t)}" x2="${x(t)}" y1="10" y2="${H-26}" stroke="var(--line)"/><text class="mut" x="${x(t)}" y="${H-8}" text-anchor="middle">${t>0?"+":""}${t}</text>`}
+  s+=`<line x1="${x(0)}" x2="${x(0)}" y1="10" y2="${H-26}" stroke="var(--ink)"/>`;
+  keys.forEach((k,i)=>{const c=contrasts[k],y=32+i*step;
+    s+=`<text x="0" y="${y+4}">${k.replace("C_minus_","C − ")}</text>`;
+    s+=`<line x1="${x(c.ci95[0])}" x2="${x(c.ci95[1])}" y1="${y}" y2="${y}" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>`;
+    s+=`<circle cx="${x(c.est)}" cy="${y}" r="6" fill="var(--accent)" stroke="var(--card)" stroke-width="2"/>`;
+    s+=`<text class="mut" x="${x(c.ci95[1])+8}" y="${y+4}">${sgn(c.est)}</text>`});
+  return `<div class="chart">${s}</svg></div>`;
+}
+
+function premise(){
+  const sets=["t1","t2","t3"], names={t1:"T1 cleaned",t2:"T2 original",t3:"T3 held-out"};
+  const rows=sets.map(s=>{const c=D.premise[s].contrasts;return `<tr><td>${names[s]}</td><td>${ci(c.D_minus_A)}</td><td>${ci(c.D_minus_E)}</td><td>${ci(c.D_minus_F)}</td><td>${ci(c.F_minus_E)}</td></tr>`}).join("");
+  const arms=["A","H","D","E","F"].map(a=>`<tr><td>${ARM[a]}</td>`+sets.map(s=>`<td>${fmt(D.premise[s].arms[a].score,1)}</td>`).join("")+"</tr>").join("");
+  return `<section class="card">${tiles()}</section>
+  <section class="card"><h2>Premise study</h2><p class="muted">Execution accuracy on BIRD. Decision: ${esc(D.premise.decision.outcome)} on T1, ${esc(D.premise.decision.replication)}.</p>
+  <h3>Arm scores (%)</h3><div class="scroll"><table><tr><th>Arm</th><th>T1 cleaned</th><th>T2 original</th><th>T3 held-out</th></tr>${arms}</table></div>
+  <h3>Contrasts (percentage points, 95% CI)</h3><div class="scroll"><table><tr><th>Set</th><th>D − A</th><th>D − E</th><th>D − F</th><th>F − E</th></tr>${rows}</table></div></section>`;
+}
+
+function mainView(){
+  const doms=["bird","ssb","bim","dab","mean"];
+  const label=d=>d==="mean"?"Mean of four":DOM[d];
+  const armRows=["A","B","C","D","E","F"].map(a=>`<tr><td>${ARM[a]}</td>`+["bird","ssb","bim","dab"].map(d=>`<td>${fmt(D.main.domains[d].arms[a].score,1)}</td>`).join("")+`<td>${fmt((D.main.domains.bird.arms[a].score+D.main.domains.ssb.arms[a].score+D.main.domains.bim.arms[a].score+D.main.domains.dab.arms[a].score)/4,1)}</td></tr>`).join("");
+  const kRows=["C_minus_B","C_minus_E","C_minus_F","C_minus_D","C_minus_A"].map(k=>`<tr><td>${k.replace("C_minus_","C − ")}</td>`+doms.map(d=>`<td>${d==="mean"?ci(D.main.mean[k]):ci(D.main.domains[d].contrasts[k])}</td>`).join("")+"</tr>").join("");
+  const q=D.quality;
+  return `<section class="card"><h2>Main study</h2><p class="muted">Four domains, equal-weight mean. Primary family: C − B, C − E, C − F, C − D with Holm correction.</p>
+  <h3>Arm scores (%)</h3><div class="scroll"><table><tr><th>Arm</th><th>BIRD</th><th>SpreadsheetBench</th><th>BIM-Edit</th><th>DABstep</th><th>Mean</th></tr>${armRows}</table></div>
+  <h3>Mean-of-four contrasts</h3>${contrastBars(D.main.mean)}
+  <h3>Contrasts by domain (pp, 95% CI)</h3><div class="scroll"><table><tr><th>Contrast</th>${doms.map(d=>`<th>${label(d)}</th>`).join("")}</tr>${kRows}</table></div>
+  <h3>Builder quality</h3><div class="scroll"><table><tr><th>Builder</th><th>Keep rate</th><th>Audit defects</th><th>Cheat accepted</th><th>Cost per kept</th></tr>${["B","C","D"].map(b=>`<tr><td>${ARM[b]}</td><td>${fmt(q[b].keep_rate,1)}%</td><td>${fmt(q[b].defect_rate,1)}%</td><td>${fmt(q[b].cheat_rate,1)}%</td><td>$${q.cost_per_kept_usd[b].toFixed(2)}</td></tr>`).join("")}</table></div></section>`;
+}
+
+function scaling(){
+  const ns=[25,50,100,200,400];
+  const rows=["B","C","D"].map(b=>`<tr><td>${ARM[b]}</td>`+ns.map(n=>`<td>${fmt(D.scaling.arms[b].scores[n],1)}</td>`).join("")+`<td>${sgn(D.scaling.arms[b].n400_minus_n25,1)}</td><td>${fmt(D.scaling.arms[b].slope_per_doubling,2)}</td></tr>`).join("");
+  const tr=["B","C","D"].map(b=>`<tr><td>${ARM[b]}</td>`+["bird","ssb","bim","dab"].map(d=>`<td>${sgn(D.transfer[d][b],1)}</td>`).join("")+"</tr>").join("");
+  const cost=D.yield_cost;
+  return `<section class="card"><h2>Scaling, transfer and cost</h2>
+  <h3>BIRD scaling (accuracy %)</h3><div class="scroll"><table><tr><th>Builder</th><th>25</th><th>50</th><th>100</th><th>200</th><th>400</th><th>400 − 25</th><th>Slope/doubling</th></tr>${rows}</table></div>
+  <h3>Held-out generated-environment gain (pp)</h3><div class="scroll"><table><tr><th>Builder</th><th>BIRD</th><th>SpreadsheetBench</th><th>BIM-Edit</th><th>DABstep</th></tr>${tr}</table></div>
+  <p class="muted">Correlation between held-out gain and benchmark gain: r = ${D.transfer.pearson_r.toFixed(2)} over ${D.transfer.points} arm-domain points.</p>
+  <h3>Cost (USD)</h3><div class="scroll"><table><tr><th>Component</th><th>Cost</th></tr>
+  <tr><td>Premise</td><td>$${cost.premise.total_usd.toFixed(2)}</td></tr>
+  <tr><td>Main study</td><td>$${cost.main.total_usd.toFixed(2)}</td></tr>
+  <tr><td>Extra scaling</td><td>$${cost.scaling.total_usd.toFixed(2)}</td></tr>
+  <tr><td><b>Total</b></td><td><b>$${cost.study_total_usd.toFixed(2)}</b></td></tr></table></div></section>`;
+}
+
+const sections={premise,main:mainView,scaling};
+let current="premise";
+function render(){
+  $("#nav").innerHTML=Object.keys(sections).map(k=>`<button data-k="${k}" aria-pressed="${current===k}">${k==="main"?"Main study":k[0].toUpperCase()+k.slice(1)}</button>`).join("");
+  $("#view").innerHTML=sections[current]();
+  $("#foot").innerHTML=`Source: results/results.json · SHA-256 ${D.source_sha256.slice(0,16)}… · ${esc(D.author.name)}, ${esc(D.author.affiliation)}`;
+}
+$("#nav").addEventListener("click",e=>{const b=e.target.closest("button");if(b){current=b.dataset.k;render()}});
+render();
+</script>
+</body>
+</html>

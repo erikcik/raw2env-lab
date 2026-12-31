@@ -1,0 +1,23 @@
+{
+  "slot": "main-dab-E-s2",
+  "role": "student",
+  "base_model": "Qwen/Qwen3.5-9B",
+  "base_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "lora_r": 64,
+  "lora_alpha": 128,
+  "seed": 2,
+  "epochs": 2,
+  "optimizer": "AdamW",
+  "learning_rate": 0.0001,
+  "warmup_ratio": 0.03,
+  "max_length": 32768,
+  "training_examples": 961,
+  "assistant_tokens": 1920415,
+  "optimizer_steps": 712,
+  "final_loss": 0.795,
+  "started_at": "2026-12-26T16:04:39+00:00",
+  "finished_at": "2026-12-26T16:38:16+00:00",
+  "trained_at": "2026-12-26T16:38:16+00:00",
+  "status": "RELEASED",
+  "evaluated_at": "2026-12-26T16:52:32+00:00"
+}

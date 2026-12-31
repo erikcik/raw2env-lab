@@ -1,0 +1,17 @@
+{
+  "evidence_status": "MEASURED",
+  "slot": "main-bim-C-s3",
+  "run_id": "main-bim-C-s3-2026-12-26T11:08:41+00:00",
+  "base_model": "Qwen/Qwen3.5-9B",
+  "base_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "seed": 3,
+  "started_at": "2026-12-26T11:08:41+00:00",
+  "finished_at": "2026-12-26T11:37:55+00:00",
+  "code_commit": "60f8f36df11f5ab1c39c0b3aaa0ea0282287c770",
+  "protocol_sha256": "673e4fad0b5053556a7568ec996af05f6f12a2ac35c514868f96cd5dc8f3c307",
+  "adapter_file": "adapter_model.safetensors",
+  "adapter_sha256": "faeb6cd7f87315c0167cf2255b8ae2949eda1b3157c48b3195e343b118ec3b43",
+  "training_log_sha256": "727695771b5b859013f054338f701dc7df57c82db505555cfc7524dc95abb235",
+  "training_data_sha256": "cb63e2ef0862833e1996ea7937156061fe1df59c067b8d79958e284f3df8accb",
+  "trained_assistant_tokens": 1758932
+}

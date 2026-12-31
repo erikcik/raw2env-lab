@@ -1,0 +1,25 @@
+{
+  "evidence_status": "MEASURED",
+  "slot": "main-dab-A",
+  "run_id": "main-dab-A-2026-12-25T09:22:43+00:00",
+  "base_model": "Qwen/Qwen3.5-9B",
+  "base_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "seed": null,
+  "started_at": "2026-12-25T09:22:43+00:00",
+  "finished_at": "2026-12-25T09:36:41+00:00",
+  "code_commit": "60f8f36df11f5ab1c39c0b3aaa0ea0282287c770",
+  "protocol_sha256": "673e4fad0b5053556a7568ec996af05f6f12a2ac35c514868f96cd5dc8f3c307",
+  "adapter_file": null,
+  "adapter_sha256": null,
+  "training_log_sha256": null,
+  "training_data_sha256": null,
+  "trained_assistant_tokens": null,
+  "sets": {
+    "dab": {
+      "predictions_sha256": "04e92a942529cf86ed8b5323084b9c4d27bf05befc772dd6859d9c9c60bc910d",
+      "items_sha256": "c9155bed902d435f76b5f40cf0d35f25a360a00565a1dbae94aa65a5618ea3ef",
+      "grader_sha256": "7b11bac752e36d88c69705cfb1569e364b165c444a08af5f618ad65d15613d73",
+      "evaluated_at": "2026-12-25T09:36:41+00:00"
+    }
+  }
+}

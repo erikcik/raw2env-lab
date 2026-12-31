@@ -1,0 +1,17 @@
+{
+  "evidence_status": "MEASURED",
+  "slot": "scaling-bird-C-n400-s3",
+  "run_id": "scaling-bird-C-n400-s3-2026-12-27T01:34:53+00:00",
+  "base_model": "Qwen/Qwen3.5-9B",
+  "base_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "seed": 3,
+  "started_at": "2026-12-27T01:34:53+00:00",
+  "finished_at": "2026-12-27T03:41:47+00:00",
+  "code_commit": "60f8f36df11f5ab1c39c0b3aaa0ea0282287c770",
+  "protocol_sha256": "673e4fad0b5053556a7568ec996af05f6f12a2ac35c514868f96cd5dc8f3c307",
+  "adapter_file": "adapter_model.safetensors",
+  "adapter_sha256": "d2cd68b42a25a7e550df45aabc6dfb07e4d24e1c1bb896cd80c5b77f350505ee",
+  "training_log_sha256": "36597ef3ded05b3256aa63833c2ce1a14403b7150129280877e50cbae67accf5",
+  "training_data_sha256": "5462b1b17cda9ab5cd9ff039f8c8729fbc83eae581e45fa8ebd0e81be0208651",
+  "trained_assistant_tokens": 18413862
+}

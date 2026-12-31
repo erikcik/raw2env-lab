@@ -1,0 +1,23 @@
+{
+  "slot": "main-bim-C-s2",
+  "role": "student",
+  "base_model": "Qwen/Qwen3.5-9B",
+  "base_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "lora_r": 64,
+  "lora_alpha": 128,
+  "seed": 2,
+  "epochs": 2,
+  "optimizer": "AdamW",
+  "learning_rate": 0.0001,
+  "warmup_ratio": 0.03,
+  "max_length": 32768,
+  "training_examples": 801,
+  "assistant_tokens": 1758932,
+  "optimizer_steps": 627,
+  "final_loss": 0.794,
+  "started_at": "2026-12-26T11:07:15+00:00",
+  "finished_at": "2026-12-26T11:36:59+00:00",
+  "trained_at": "2026-12-26T11:36:59+00:00",
+  "status": "RELEASED",
+  "evaluated_at": "2026-12-26T11:49:40+00:00"
+}

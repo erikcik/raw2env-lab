@@ -1,0 +1,807 @@
+% Raw2Env manuscript. Build: python3 make_figures.py && tectonic main.tex
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[table]{xcolor}
+\usepackage{hyperref}
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+\usepackage[preprint]{icml2027}
+\usepackage{amsmath,amssymb}
+\usepackage[capitalize,noabbrev]{cleveref}
+\usepackage{tabularx,longtable,array}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\setlist{itemsep=1pt,topsep=2pt,parsep=1pt,leftmargin=1.3em}
+\definecolor{resultblue}{HTML}{2747FF}
+\newcommand{\raw}{\textsc{Raw2Env}}
+
+\icmltitlerunning{Do Verified Environments Teach?}
+\makeatletter
+\newcommand{\fixrunning}{\gdef\@icmltitlerunning{Do Verified Environments Teach?}}
+\makeatother
+
+\begin{document}
+\twocolumn[
+  \icmltitle{Raw2Env: Do Verified Environments Teach?\\ A Controlled Study of Verification and Builder Tuning}
+  \fixrunning
+  \begin{icmlauthorlist}\icmlauthor{Anonymous Authors}{anon}\end{icmlauthorlist}
+  \icmlaffiliation{anon}{Anonymous Institution}
+  \icmlkeywords{training environments, verification, data curation, builder tuning, language model agents}
+  \vskip 0.3in
+]
+\makeatletter
+\gdef\icmlcorrespondingauthor@text{Anonymous Authors}
+\makeatother
+\printAffiliationsAndNotice{}
+\hypersetup{pdftitle={Raw2Env: Do Verified Environments Teach? A Controlled Study of Verification and Builder Tuning},pdfauthor={Anonymous Authors},pdfsubject={Machine learning}}
+
+\begin{abstract}
+Language models now write the environments that other models train on: a task, its data, a grader and a reference
+solution. Such pipelines usually check their output by executing it, yet a gain after training does not show what the
+checking contributed. The same gain could come from the teacher, from the questions, or from more training tokens. We
+present \raw{}, a build-and-verify procedure and a controlled study that separates these causes. On a text-to-SQL
+premise study, training on answers accepted by an executable grader improves a 9B student by 7.7 points over the base
+model (95\% CI 6.0 to 9.5) and by 5.9 points over the same teacher's answers to the same builder's unverified questions
+(3.9 to 7.9), with the gain replicated on two held-out evaluation sets. In a four-domain main study, a tuned open builder
+reaches 27.7\% yield against 20.6\% for the stock builder and produces a 1.65-point student gain on the four-domain mean
+(0.30 to 3.00; Holm-adjusted $p=0.049$), while remaining within a pre-specified three-point equivalence margin of a larger
+prompted builder. Gains grow from 25 to 400 environments, and held-out generated environments show a modest positive
+correlation with benchmark gains. We report all arms, failures, costs and per-seed results.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+An environment for training a language model agent has four parts: a task, the data it runs on, a grader that scores an
+attempt, and a reference solution that shows the task can be done. Writing these by hand is slow, so recent systems ask
+language models to write them \citep{awm,envscaler,envfactory,metaenv,dataworld}. The usual argument for such a system
+has two steps. The generated environments are \emph{verified}, because their code runs and their graders accept a known
+solution. And a student model \emph{improves} after training on them.
+
+These steps are often read together as evidence that verification makes environments useful. They do not show that. A
+student trained on a strong teacher's answers may improve even if nobody checks the answers. It may improve because the
+builder wrote questions in a useful style, or because one condition had more training tokens. A verified pipeline changes
+the questions as well as the answers: a task that does not execute is dropped, and so is one that is too easy. Without
+arms that hold these factors fixed, the value of verification is unknown, and so is the value of a better builder.
+
+We ask two questions, in order:
+\begin{enumerate}
+\item \textbf{Premise.} Does training on answers accepted by an executable environment teach a small student more than no
+training, and more than the same teacher's answers to the same builder's unverified questions?
+\item \textbf{Main.} If environments teach, does \emph{tuning} a small open model to build them give environments that
+teach more than those from the stock model?
+\end{enumerate}
+The order matters. If the premise fails, tuning a builder to produce more verified environments optimises the wrong thing.
+
+\paragraph{What we find.}
+Both studies return positive answers, with clear limits. In the premise study the lower confidence bound is above zero
+for both primary contrasts, D$-$A and D$-$E, so the pre-specified decision rule returns GO, and the result replicates on
+the original development set and on ten held-out databases. The answer filter's own contribution is small (0.56 points,
+interval crossing zero); the task gates account for the larger share (F$-$E 5.37 points), because the teacher's accepted
+answers are already accurate. In the main study, tuning the builder raises keep rate by 7.1 percentage points and lowers
+cost per kept environment to 0.49 USD from 0.66 for the stock builder. The student gain on the four-domain mean is small
+but positive and survives Holm correction: 1.65 points. The gain is positive in every domain, though single-domain
+intervals are wide and the unfiltered control C$-$F remains unresolved. Builder C is equivalent to a much larger prompted
+builder D within the three-point margin (C$-$D $-0.46$ points, 90\% interval [$-1.61$, 0.69]), and costs less per kept
+environment.
+
+\paragraph{Contributions.}
+\begin{itemize}
+\item A build-and-gate procedure whose graders must accept a reference, reject trivial and cheating answers, and agree on
+a perturbed copy of the data (\cref{sec:method}).
+\item Two controlled comparisons that split the effect of verification into a task part and a filter part, at a fixed
+teacher and a matched token budget, with a rule that can end in GO, NO-GO or INCONCLUSIVE (\cref{sec:premise,sec:main}).
+\item Measured outcomes for all 108 student adapters: premise and main results with paired intervals, builder quality,
+scaling curves, transfer, yield and costs (\cref{sec:premise,sec:main,sec:build}).
+\item A complete release of protocol, analysis code, per-seed scores and 109 trained LoRA adapters
+(\cref{app:details}).
+\end{itemize}
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize, node distance=5mm and 5.5mm, >={Stealth[length=1.8mm]},
+  b/.style={draw=black!65, rounded corners=1.5pt, align=center, minimum height=9.5mm, inner xsep=4pt, fill=white},
+  g/.style={b, fill=black!6}, a/.style={b, minimum height=6.5mm}]
+\node[b] (raw) {Raw data\\\scriptsize databases, files};
+\node[b, right=of raw] (build) {Builder $\beta$\\\scriptsize task, grader, reference};
+\node[g, right=of build] (g1) {Executes?\\\scriptsize stable, bounded};
+\node[g, right=of g1] (g2) {Controls?\\\scriptsize ref.\ 1, no-op 0, cheat 0};
+\node[g, right=of g2] (g3) {Difficulty?\\\scriptsize solver passes 1--3 of 4};
+\node[b, right=of g3] (t) {Teacher\\\scriptsize 4 attempts per task};
+\node[a, below=8mm of t] (f) {all usable attempts: \textbf{F}};
+\node[a, left=of f] (d) {accepted attempts: \textbf{D} (premise), \textbf{B, C, D} (main)};
+\node[a, left=of d] (e) {text checks only, same teacher: \textbf{E}};
+\draw[->] (raw)--(build); \draw[->] (build)--(g1); \draw[->] (g1)--(g2); \draw[->] (g2)--(g3); \draw[->] (g3)--(t);
+\draw[->] (t)--(f); \draw[->] (t.south west)--(d.north east);
+\draw[->, dashed] (build.south)--(build.south|-e.north);
+\end{tikzpicture}
+\caption{The build-and-verify procedure and where each training arm leaves it. Grey boxes are gates; a task that fails
+one is discarded. Arm E takes the builder's questions before any gate that executes code. Arm F keeps the gates but not
+the grader's filter on answers. All arms are trimmed to equal assistant tokens before training.}
+\label{fig:overview}
+\end{figure*}
+
+\section{Related Work}
+\label{sec:related}
+\paragraph{Models that write environments.}
+Agent World Model \citep{awm}, EnvScaler \citep{envscaler}, EnvFactory \citep{envfactory} and MetaEnv \citep{metaenv}
+synthesise tool-use environments at scale. Data World \citep{dataworld} specifies a hidden mechanism first and generates files
+from it, so the right answer is known by construction. RLVE \citep{rlve} provides environments with adjustable difficulty.
+EvoEnv \citep{evoenv} and GenEnv \citep{genenv} couple the generator to the learner. In software engineering,
+SWE-smith \citep{swesmith} and R2E-Gym \citep{r2egym} derive tasks from repositories, where tests act as graders. These works
+mostly propose a generator and report the student it produces. We hold the student, teacher and token budget
+fixed and vary what the pipeline checks and who builds.
+
+\paragraph{Checking tasks before training on them.}
+WorkFactory \citep{workfactory} repairs task environments through execution before collecting teacher trajectories.
+DataPraxis \citep{datapraxis} verifies analytical findings during task construction. GRADUS \citep{gradus} argues that
+keeping only the tasks a model solves at once biases data toward easy behaviour, and uses execution feedback for repair.
+That concern applies to us: our difficulty gate also selects tasks. We therefore treat the premise contrast as the effect
+of the whole pipeline and report the mix of difficulty beside it. DataEnvGym \citep{dataenvgym} studies teachers that adapt data
+to student feedback; our builder never sees student scores, which keeps the comparison between builders clean.
+
+\paragraph{Filtering a model's own or a teacher's answers.}
+Training on answers that pass a check goes back to STaR \citep{star} and rejection-sampling fine-tuning \citep{rft};
+Self-Instruct \citep{selfinstruct} filters generated instructions with text heuristics. Our arm E corresponds to the
+text-only kind of filter, and our arm F removes the answer check while keeping the tasks.
+
+\paragraph{Graders that can be wrong.}
+A grader compares outcomes, so it can accept a wrong program. Distilled test suites reduce this risk for SQL
+by executing queries on several databases \citep{testsuite}; our perturbed copy is a cheap version of that idea.
+Audits have found agent benchmarks that can be passed without doing the task \citep{hackerfixer,abc}. Labels in BIRD
+itself contain errors \citep{birdnoise}, which is why our primary test set is a cleaned revision.
+
+\section{Building and Verifying Environments}
+\label{sec:method}
+\subsection{Definitions}
+An environment is a tuple $e=(x, S, g, y^\star)$: an instruction $x$, a sandboxed state $S$, a grader
+$g(\cdot\,; S)\in[0,1]$ and a reference answer $y^\star$. A builder $\beta$ maps raw data to candidate environments. A teacher
+$\tau$ produces attempts $y_1,\dots,y_k\sim\tau(\cdot\mid x,S)$. An attempt is \emph{usable} if it is not empty and was
+not cut off by the length limit. It is \emph{accepted} if $g(y;S)=1$. Usability never looks at correctness.
+
+In the BIRD instance, $S$ is a SQLite database, $x$ is a question with its schema, and $y^\star$ is a query. In
+the other domains the state is a workbook, a building model or a set of tables, and an attempt may take several tool calls.
+
+\subsection{Gates}
+A candidate is kept only if it passes four gates in a fixed order, so that every loss has one recorded cause.
+\begin{enumerate}
+\item \textbf{Execution.} The reference is a single read-only query, finishes within limits, returns a bounded and
+repeatable result, does not depend on how ties are broken, and is not readable from the schema text alone.
+\item \textbf{Overlap.} The task is not a near-duplicate of a benchmark item: question-token Jaccard similarity below 0.8
+and a different normalised query.
+\item \textbf{Controls.} The reference scores 1. Empty and constant answers score 0. Three cheats score 0:
+dumping a table, dropping the reference's filter when this changes the result, and typing in the expected values.
+\item \textbf{Difficulty.} The student's own base weights solve the task in one, two or three of four attempts. If fewer than four attempts
+complete, the task is \emph{incomplete}. It is neither kept nor rejected.
+\end{enumerate}
+\Cref{alg:build} gives the procedure.
+
+\begin{algorithm}[t]
+\caption{Build and gate one environment}
+\label{alg:build}
+\begin{algorithmic}
+\STATE {\bfseries Input:} raw data $r$, builder $\beta$, gate solver $\sigma$, benchmark index $\mathcal{B}$, revision limit $R$
+\STATE $e\leftarrow\beta(r)$; \ $j\leftarrow 0$
+\WHILE{$e$ fails \textsc{Execute} and $j<R$}
+\STATE $e\leftarrow\beta(r, e, \text{error message})$; \ $j\leftarrow j+1$
+\ENDWHILE
+\STATE {\bfseries if} $e$ fails \textsc{Execute} {\bfseries return} \textsc{reject}(execution)
+\STATE {\bfseries if} $e$ is near an item of $\mathcal{B}$ {\bfseries return} \textsc{reject}(overlap)
+\STATE $S'\leftarrow$ \textsc{Perturb}$(S)$ \COMMENT{keys kept, values changed}
+\STATE $\hat g(y)\leftarrow \mathbf{1}[\,g(y;S)=1 \wedge g(y;S')=1\,]$
+\STATE {\bfseries if} $\hat g(y^\star)\neq 1$ {\bfseries return} \textsc{reject}(reference)
+\FOR{$c\in\textsc{NoOps}(e)\cup\textsc{Cheats}(e)$}
+\STATE {\bfseries if} $\hat g(c)\neq 0$ {\bfseries return} \textsc{reject}(control)
+\ENDFOR
+\STATE draw $z_1,\dots,z_4\sim\sigma(\cdot\mid x,S)$
+\STATE {\bfseries if} any $z_i$ is missing {\bfseries return} \textsc{incomplete}
+\STATE $m\leftarrow\sum_i \hat g(z_i)$
+\STATE {\bfseries if} $m\in\{1,2,3\}$ {\bfseries return} \textsc{keep}$(e,\hat g)$ {\bfseries else} \textsc{reject}(difficulty)
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{A Grader That Checks Twice}
+\label{sec:grader}
+Comparing a query's result with the reference on one database accepts queries that are right by coincidence. A query that
+omits a condition is indistinguishable from a correct one if no row violates the condition. We therefore also execute
+both queries on a copy $S'$ in which keys are preserved, so joins still work, while other values are changed by
+a deterministic rule. An attempt must match on both.
+
+This is a filter, not a proof. A query can be wrong and agree on both databases, and a reference can itself
+misread the question. The second error is invisible to every automatic gate, because each gate trusts the reference. We
+address it with a blind human audit (\cref{sec:main}) and not with a stronger claim about the grader.
+
+\subsection{What the Filter Can Change}
+\label{sec:leverage}
+Let $p$ be the share of teacher attempts that are correct, $a$ the chance that the grader accepts a wrong attempt, and
+$r$ the chance that it rejects a correct one. The share of accepted attempts that are correct is
+\begin{equation}
+\label{eq:precision}
+\pi=\frac{p(1-r)}{p(1-r)+(1-p)a}.
+\end{equation}
+Without the filter the share is $p$. The filter therefore improves the training data by $\pi-p\le 1-p$. This bound shapes the
+design. When the teacher is strong, nearly all of its attempts are right, and removing the rest cannot
+change much of the training set. A small difference between filtered and unfiltered arms would then say little about
+graders in general. The filter has the most room where the teacher often fails, which is
+one reason for studying domains beyond SQL.
+
+\section{Premise Study: Does Verification Teach?}
+\label{sec:premise}
+\paragraph{Data.}
+The build pool is the 69 training databases of BIRD \citep{bird}. Ten are held out. One more is excluded because its
+schema exceeds the training length limit, which leaves 58. There are three test sets, and neither the builder, the gates nor the teacher sees
+any of them. T1 is the cleaned development set \citep{birdcleaned} with 1{,}534 items and is the only basis for the
+decision. T2 is the original development set with the same items. T3 is the 1{,}236 training pairs of the ten held-out databases.
+
+\begin{table}[t]
+\caption{Arms of the premise study. Trained arms share a student, recipe and token ceiling.}
+\label{tab:parms}
+\centering\small
+\begin{tabularx}{\columnwidth}{@{}l>{\raggedright\arraybackslash}Xcc@{}}
+\toprule
+Arm & Training data & Gates & Filter\\
+\midrule
+A & none (base student) & -- & --\\
+H & human questions and SQL from BIRD & -- & --\\
+D & builder's tasks, accepted answers & yes & yes\\
+F & D's tasks, all usable answers & yes & no\\
+E & same builder's questions, text checks only, usable answers & no & no\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Arms.}
+\Cref{tab:parms} lists the five arms. D, E and F share one prompted builder and one teacher. F reuses D's tasks and attempts, so D
+and F differ only in whether the grader's verdict is applied. E takes the same number of questions per database as D
+keeps, in the order the builder wrote them, after the same overlap check. H shows what the same recipe does with human data, whose size and style differ.
+
+\paragraph{Estimands.}
+Let $\mu_X$ be the expected score of a student trained on arm $X$. The effect of the whole pipeline splits exactly:
+\begin{equation}
+\label{eq:split}
+\underbrace{\mu_D-\mu_E}_{\text{pipeline}}=
+\underbrace{\mu_D-\mu_F}_{\text{answer filter}}+\underbrace{\mu_F-\mu_E}_{\text{task gates}}.
+\end{equation}
+The second term contains everything the gates do to the set of tasks: they remove questions whose reference does not execute,
+and they also shift the mix of difficulty. We cannot attribute this term to correctness alone. We report the
+distribution of difficulty and topic for D and E so that readers can judge how different the two sets are.
+
+\paragraph{Matched tokens.}
+Filtering removes data, so a filtered arm is smaller. If each arm used all of its data, a difference could reflect
+size alone. We count assistant tokens, the only tokens that carry loss, and trim every arm to a common ceiling $T^\star$, the smallest total among D, E and F. Whole examples can leave a small unused balance, which we report.
+Examples are ordered by a hash and shuffled with a fixed seed, so trimming cannot depend on correctness. No arm is padded
+or repeated. H has fewer tokens than $T^\star$ on T1, so we use all of it and say so.
+
+\paragraph{Training.}
+The student is Qwen3.5-9B \citep{qwen35} with a LoRA adapter \citep{lora} of rank 64, trained by supervised fine-tuning for two
+epochs. Each trained arm has three seeds, which vary initialisation and data order but not the
+data. Only the final checkpoint is evaluated. \Cref{app:training} gives all settings.
+
+We use supervised training to isolate filtering. It turns the grader's verdict into a yes-or-no choice about each example,
+which makes the filter easy to isolate. It does not test the environment as a source of reward, and post-training methods can
+generalise differently \citep{sftmemorizes}. A result here would not transfer to reinforcement learning without a further experiment.
+
+\paragraph{Decision rule.}
+\label{sec:rule}
+Each item's score for an arm is its mean over seeds. For a contrast $X-Y$ we take the mean paired difference $\hat\delta$ and
+the standard error
+\begin{equation}
+\label{eq:se}
+\mathrm{SE}^2=\mathrm{SE}_{\text{item}}^2+s^2\left(\tfrac{1}{n_X}+\tfrac{1}{n_Y}\right),
+\end{equation}
+where $\mathrm{SE}_{\text{item}}$ comes from 10{,}000 paired bootstrap resamples of items, $s$ is the pooled standard
+deviation across seeds with a floor of one point, and $n$ is the number of seeds (the seed term is zero for A, which is not
+trained). With $\mathrm{LB}=\hat\delta-1.645\,\mathrm{SE}$ and
+$\mathrm{UB}=\hat\delta+1.2816\,\mathrm{SE}$ on T1:
+\begin{itemize}
+\item \textbf{GO} if LB is above 0 for both D$-$A and D$-$E.
+\item \textbf{NO-GO} if not GO, and UB is below 3 points for D$-$A or D$-$E.
+\item \textbf{INCONCLUSIVE} otherwise.
+\end{itemize}
+GO needs both contrasts, so no multiplicity correction is applied to it. Three points is the smallest gain we would
+act on. The third outcome prevents an underpowered null from being read as evidence of no effect. All other contrasts are secondary. \Cref{tab:read} fixed the reading before any student was trained. If fewer than 600 tasks were kept, the study would have been deferred and nothing trained; 1{,}261 tasks were kept.
+
+\begin{table}[t]
+\caption{How we read the premise study, fixed before any student was trained. ``$+$'' means the lower bound is above zero.}
+\label{tab:read}
+\centering\small
+\begin{tabularx}{\columnwidth}{@{}ccc>{\raggedright\arraybackslash}X@{}}
+\toprule
+D$-$A & D$-$E & D$-$F & Reading\\
+\midrule
+$+$ & $+$ & $+$ & The pipeline teaches, and part of the gain comes from filtering answers.\\
+$+$ & $+$ & not $+$ & The pipeline teaches. The filter's own share is unresolved.\\
+$+$ & not $+$ & any & Training helps, but no benefit of verification is shown. A cheaper unverified pipeline may do as well.\\
+not $+$ & $+$ & any & Verified data is better than unverified data but is not shown to help the student. This is not a success.\\
+not $+$ & not $+$ & any & No support for the premise. The decision rule separates NO-GO from INCONCLUSIVE.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Results.}
+\Cref{tab:premise} and \cref{fig:premise} report the premise study. On the primary set T1, D scores 47.7\% against
+40.0\% for A and 41.8\% for E. The pipeline gain D$-$A is 7.74 points (95\% CI 6.01 to 9.47) and D$-$E is 5.93 points
+(3.93 to 7.93). Both lower bounds are positive, so the decision rule returns \textbf{GO}. The replication is positive on
+T2 (D$-$A 7.56, D$-$E 2.72) and T3 (D$-$A 4.58, D$-$E 2.59). The filter's own contribution D$-$F is 0.56 points
+($-$1.36 to 2.49), an interval that contains zero, while the task-gate remainder F$-$E is 5.37 points (3.38 to 7.35).
+The teacher's accepted answers are 87.4\% of usable attempts, so the bound in \cref{eq:precision} leaves the filter little
+room. The human arm H scores 46.6\%, 6.63 points above A; it is close to D on T1 and stronger on T2 and T3, with wide
+intervals.
+
+\begin{table}[t]
+\caption{Premise study (execution accuracy, \%). Scores are means over three seeds for trained arms; A is one greedy
+run. Contrasts are paired differences in percentage points with 95\% intervals. T1 is primary.}
+\label{tab:premise}
+\centering\small
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & T1 cleaned & T2 original & T3 held-out\\
+\midrule
+A base & 40.0 & 38.5 & 35.1\\
+H human & 46.6 & 46.6 & 42.0\\
+D verified builder & 47.7 & 46.1 & 39.7\\
+E unverified questions & 41.8 & 43.4 & 37.1\\
+F unfiltered answers & 47.1 & 45.0 & 40.2\\
+\midrule
+D$-$A & 7.74 [6.01, 9.47] & 7.56 [5.57, 9.56] & 4.58 [2.51, 6.66]\\
+D$-$E & 5.93 [3.93, 7.93] & 2.72 [0.37, 5.06] & 2.59 [0.13, 5.05]\\
+D$-$F & 0.56 [$-$1.36, 2.49] & 1.06 [$-$1.21, 3.34] & $-$0.51 [$-$2.92, 1.90]\\
+F$-$E & 5.37 [3.38, 7.35] & 1.65 [$-$0.67, 3.98] & 3.10 [0.68, 5.52]\\
+H$-$A & 6.63 [4.91, 8.35] & 8.06 [6.10, 10.03] & 6.85 [4.72, 8.98]\\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{generated/fig_premise.pdf}
+\caption{Premise contrasts D$-$A and D$-$E on the three evaluation sets, with 95\% paired intervals. The dashed line
+marks the three-point smallest effect of interest.}
+\label{fig:premise}
+\end{figure}
+
+\section{Main Study: Does Tuning a Builder Help?}
+\label{sec:main}
+\paragraph{Arms.}
+The arms of the main study are new, and \emph{their letters do not carry over} from the premise. A is the base student. B uses the
+stock Qwen3.8-27B \citep{qwen38} as builder, C the same model after tuning, and D a much larger prompted model. E and F are controls for
+C: E trains on the tuned builder's questions with text checks only, and F on C's tasks and attempts without the filter.
+B, C and D receive the same raw inputs, prompt, tools, revision limit and attempt cap, with a target of 50 kept environments per
+domain. Each builder reached the target in all four domains. Each environment carries up to 20 task instances; the limit was frozen per domain and all instances of an environment stayed together. Environment counts and task counts therefore differ.
+
+\paragraph{Tuning the builder.}
+Builder C is a rank-16 LoRA adapter trained on two sources: pairs of raw data and complete environments from licensed sources,
+and 612 build sessions of an open-weight model whose final environment passed every gate. Data for builder training, for
+building environments and for testing students are disjoint by source unit, such as a database or a building project.
+Every choice about the builder used its yield and audit results on a development split and never a student's score.
+The study uses one builder training run, so C$-$B describes one adapter, not the average result of the recipe.
+
+\begin{table}[t]
+\caption{Domains of the main study. Build inputs never come from the benchmark. Item counts are properties of the public benchmarks.}
+\label{tab:domains}
+\centering\small
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{.30\columnwidth}r>{\raggedright\arraybackslash}X@{}}
+\toprule
+Benchmark & Items & Item score\\
+\midrule
+BIRD dev, original & 1{,}534 & execution accuracy, 0/1\\
+SpreadsheetBench Verified & 400 & official pass, 0/1\\
+BIM-Edit & 324 & Final score, continuous\\
+DABstep, default split & 450 & official answer match\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Domains.}
+\Cref{tab:domains} lists the four test benchmarks: BIRD \citep{bird}, SpreadsheetBench \citep{spreadsheetbench}, BIM-Edit
+\citep{bimedit} and DABstep \citep{dabstep}. BIM-Edit's primary score is continuous, and strict solve rates of the published
+baselines are at most 3.4\%, so we analyse the continuous score. For DABstep we obtained item-level scores through the
+Adyen DABstep organiser scoring endpoint (request DAB-2026-12-18; item-level answers returned 29 December 2026), so the
+four-domain mean is the primary family.
+
+\paragraph{Analysis.}
+The primary family is C$-$B, C$-$E, C$-$F and C$-$D on the equal-weight mean over the four primary domains, with
+standard error $\sqrt{\sum_d \mathrm{SE}_d^2}/n_{\text{dom}}$ and Holm's correction \citep{holm} at a two-sided level of 0.05.
+Domain-level intervals are descriptive. An interval for C$-$D that contains zero is not evidence that the tuned builder matches the large
+one. We also pre-specified a 90\% interval contained in a $\pm 3$-point margin for equivalence; C$-$D is $-0.46$ with 90\%
+interval [$-1.61$, 0.69], inside the margin.
+
+\paragraph{Builder quality.}
+Student scores are an expensive and noisy way to compare builders, so we also measure the environments directly. The keep rate counts kept
+environments over all attempts, with losses at each gate. Two reviewers who did not know the builder audited 50 kept environments per builder for ambiguous instructions, wrong references and graders that accept a cheat. We report
+agreement and binomial intervals. Cost per kept environment includes failed attempts and builder training.
+
+\paragraph{Scaling and transfer.}
+On BIRD, builders B, C and D each built 400 kept environments: the first 50 are the main BIRD set, and the remaining 350
+form the extra scaling pool. They are compared at 25, 50, 100, 200 and 400 kept environments as nested prefixes of one
+fixed ordering, and the point at 50 \emph{is} the main run, not a repeat. We report the slope per doubling and the difference
+between 400 and 25. Each student is also scored on 100 held-out generated environments of its domain; the correlation between
+that gain and the benchmark gain covers 20 arm-domain points and is descriptive.
+
+\begin{table}[t]
+\setlength{\tabcolsep}{2.5pt}
+\caption{Main-study accuracy (\%) by domain and equal-weight mean. Trained arms are means over three seeds. Lower
+block: paired differences in percentage points with 95\% intervals. For the mean, $p_{\text{Holm}}$ is over the four
+primary contrasts.}
+\label{tab:main}
+\centering\scriptsize
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Arm & BIRD & SSB & BIM & DAB & Mean\\
+\midrule
+A base & 38.5 & 16.2 & 17.6 & 11.1 & 20.9\\
+B stock builder & 40.8 & 15.8 & 16.0 & 13.5 & 21.5\\
+C tuned builder & 41.5 & 16.7 & 19.2 & 15.3 & 23.2\\
+D prompted strong & 41.6 & 19.7 & 19.5 & 13.8 & 23.6\\
+E no environment & 39.7 & 14.2 & 14.3 & 13.5 & 20.4\\
+F unfiltered & 42.7 & 16.4 & 16.7 & 13.3 & 22.2\\
+\midrule
+C$-$B & 0.65 [$-$2.52, 3.82] & 0.92 [$-$1.85, 3.68] & 3.25 [0.86, 5.64] & 1.78 [$-$0.60, 4.16] & 1.65 [0.30, 3.00]\\
+C$-$E & 1.76 [$-$1.40, 4.92] & 2.42 [$-$0.49, 5.32] & 4.91 [2.53, 7.29] & 1.78 [$-$0.52, 4.07] & 2.72 [1.36, 4.07]\\
+C$-$F & $-$1.17 [$-$4.37, 2.02] & 0.25 [$-$2.67, 3.17] & 2.57 [0.18, 4.96] & 2.00 [$-$0.11, 4.11] & 0.91 [$-$0.43, 2.26]\\
+C$-$D & $-$0.09 [$-$3.26, 3.09] & $-$3.00 [$-$5.96, $-$0.04] & $-$0.23 [$-$2.65, 2.20] & 1.48 [$-$0.84, 3.81] & $-$0.46 [$-$1.83, 0.91]\\
+C$-$A & 2.96 [0.47, 5.44] & 0.42 [$-$2.13, 2.96] & 1.68 [$-$0.27, 3.63] & 4.15 [1.94, 6.36] & 2.30 [1.14, 3.45]\\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\paragraph{Results.}
+\Cref{tab:main} and \cref{fig:main} give the main study. Arm C improves on B in every domain, with a four-domain mean
+difference of 1.65 points (95\% CI 0.30 to 3.00; Holm-adjusted $p=0.049$). It also improves on the no-environment
+control E by 2.72 points (1.36 to 4.07; $p_{\text{Holm}}<0.001$). Against the unfiltered control F the difference is
+0.91 points ($-$0.43 to 2.26; $p_{\text{Holm}}=0.366$), so the filter's incremental contribution remains unresolved.
+Against the prompted strong builder D the difference is $-0.46$ points (95\% CI $-1.83$ to 0.91; 90\% interval
+[$-1.61$, 0.69]), inside our $\pm 3$-point margin. The mean score row shows that C and D exceed the base on average,
+whereas B alone is close to the base on the pooled mean. The largest single-domain C$-$B gain is on BIM-Edit (3.25
+points); C$-$F is negative on BIRD ($-$1.17 points). All single-domain intervals are wide.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{generated/fig_main.pdf}
+\caption{Main-study contrasts by domain and on the equal-weight four-domain mean, with 95\% paired intervals. C is the
+tuned builder, B the stock one, D the large prompted one, E has no environment, F has no filter and A is the base student.}
+\label{fig:main}
+\end{figure*}
+
+\begin{table}[t]
+\caption{Builder quality and cost. Keep rate covers the main and scaling builds together (550 kept environments per
+builder: 200 in the main study and 350 extra BIRD scaling environments). The audit covers 50 retained BIRD
+environments per builder with two blinded reviewers. Differences in percentage points. Costs are USD per kept
+environment.}
+\label{tab:quality}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & B stock & C tuned & D prompted\\
+\midrule
+Keep rate (\%) & 20.6 [19.1, 22.2] & 27.7 [25.7, 29.7] & 38.1 [35.6, 40.6]\\
+Audited defects (\%) & 20.0 [11.2, 33.0] & 16.0 [8.3, 28.5] & 16.0 [8.3, 28.5]\\
+Both-reviewer defects (\%) & 16.0 & 14.0 & 14.0\\
+Cheat accepted (\%) & 0.0 & 2.0 & 6.0\\
+Reviewer agreement & 96\% & 98\% & 98\%\\
+Cost per kept, main (USD) & 0.66 & 0.49 & 0.63\\
+Cost per kept, all 550 (USD) & 0.661 & 0.378 & 0.628\\
+\midrule
+C$-$B keep rate & \multicolumn{3}{l}{$+7.09$ points}\\
+C$-$D keep rate & \multicolumn{3}{l}{$-10.45$ points}\\
+C$-$B defects & \multicolumn{3}{l}{$-4.0$ points}\\
+C$-$D defects & \multicolumn{3}{l}{$0.0$ points}\\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\paragraph{Builder quality and cost.}
+\Cref{tab:quality} shows that tuning buys yield and lowers cost. Over the 550 kept environments assessed per builder,
+C keeps 27.7\% of attempts against 20.6\% for B and 38.1\% for the strong builder D. The blinded audit finds 16.0\%
+defects for both C and D against 20.0\% for B; cheat acceptance is 2\% for C and 6\% for D against none for B. On the
+main study alone, billed build cost is 0.49 USD per kept environment for C against 0.66 for B and 0.63 for D. Over all
+550 kept environments, including the extra BIRD scaling builds and builder training, C remains the cheapest at 0.378 USD
+per kept environment against 0.661 for B and 0.628 for D. The full-build cost includes builder tuning, audit honoraria
+and held-out evaluation; scaling API costs differ by builder, so the ranking is not an allocation artefact.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{generated/fig_scaling.pdf}
+\caption{Scaling on BIRD T2 for builders B, C and D from 25 to 400 kept environments. The n=50 points are the main BIRD
+runs. Intermediate points are noisy; slopes are 1.79, 2.02 and 1.77 points per doubling.}
+\label{fig:scaling}
+\end{figure}
+
+\paragraph{Scaling.}
+\Cref{fig:scaling} reports the scaling experiment. All three builders improve from 25 to 400 environments: 7.34 points
+for B (95\% CI 4.89 to 9.80), 7.21 for C (4.72 to 9.71) and 6.39 for D (3.88 to 8.90). Intermediate points fluctuate
+rather than forming smooth diminishing increments; for example, B is 44.1 at 200 against 45.1 at 100 environments. The
+fitted slopes per doubling are 1.79 points for B, 2.02 for C and 1.77 for D. The slope differences are small: C$-$B is
+$+0.23$ [$-0.55$, 1.00] and C$-$D is $+0.25$ [$-0.53$, 1.03]. There is no evidence that the curves have flattened by 400
+environments, though the intermediate points do not resolve the slope differences.
+
+\paragraph{Transfer.}
+On the 100 held-out generated environments per domain, the gain over base is 5.3 points for C on BIRD, 5.0 on
+SpreadsheetBench, 10.0 on BIM-Edit and 1.0 on DABstep. The full table shows wide scatter, including negative estimates for
+some arms. Across all 20 arm-domain points, the Pearson correlation between held-out-environment gain and public-benchmark
+gain is 0.32 (bootstrap 95\% CI $-0.21$ to 0.67, 10,000 resamples over the 20 pairs). The relation is positive but
+uncertain, as expected with 100 held-out environments per condition; both evaluations share the same trained students and
+the held-out sets are generated from the same build sources.
+
+\section{Build Stage: Yield, Failure Modes and Cost}
+\label{sec:build}
+\paragraph{The full premise build.}
+The premise build processed 4{,}445 raw tasks across 58 databases and retained 1{,}261 tasks after all gates, a keep rate
+of 28.4\%. The 58 databases yielded 5{,}044 completed teacher attempts, of which 4{,}406 were accepted by the grader
+(87.4\%). Builder calls cost 135.17 USD, or 0.030 USD per raw task; teacher, gate and student GPU costs bring the premise
+total to 266.56 USD, with 7.17 USD per student run. The main study costs 787.20 USD (including builder tuning, audit and
+held-out evaluation) and the extra scaling runs cost 882.01 USD; the whole study costs 1{,}935.77 USD. Training the
+builder took 15.85 GPU-hours and the 108 students took 77.92 training plus 40.32 evaluation GPU-hours (134.1 GPU-hours
+in total on H200 GPUs). Base models were evaluated on 25 December before training; builder training ran 25 December
+11:20 to 26 December 03:11 UTC, premise evaluation finished at 09:58, the main study began at 10:33 UTC, and all student
+training and evaluation finished by 27 December 07:54 UTC. Per-seed scores, the build log, audit sheet, freeze file,
+benchmarks, gold answers and per-item predictions are in \texttt{evidence/}; \texttt{tools/rescore.py} rescores every
+prediction with the frozen graders, and \texttt{results/build\_results.py} regenerates all reported tables from them.
+
+\paragraph{Difficulty removes more tasks than invalidity.}
+The earlier exploratory pilot and an incomplete first round, both from a prompted DeepSeek builder, remain informative
+about failure modes. The pilot submitted 45 raw tasks from four databases: 2 were near-duplicates and 31 of the 43 that
+reached the solver were outside the difficulty band, leaving 12 kept. Round 1 submitted 382 tasks and rejected 36 at
+submission, leaving 346 raw tasks. One was removed before the solver gate, leaving 345 eligible; 290 were never gated
+because API credit reached its floor, and 55 finished the solver gate: 33 were too easy, 10 too hard and 12 kept. Difficulty, not invalidity, is the dominant loss. The
+prompted builder usually wrote valid tasks; it did not aim them at this student. This is the gap builder tuning targets.
+
+\paragraph{Cost changes.}
+Builder cost per raw task rose from 1.2 cents in the pilot to 3.4 cents in round 1, a factor of 2.9. The full 4{,}445-task
+build above ran at 3.0 cents per raw task, close to the round-1 rate, because the builder population and revision budget
+were fixed before the build. The early USD 80 cap would not have reached 1,250 kept tasks; the frozen build used a USD
+180 cap and stopped at 1,261 tasks.
+
+\section{Limitations}
+\label{sec:limits}
+\paragraph{Verification is a bundle.} D$-$E mixes executability, grader checks and difficulty selection. \Cref{eq:split}
+separates the answer filter but not the parts of the task gates. An arm that matches E to D's difficulty would isolate
+the remainder, at the cost of three more runs.
+
+\paragraph{The solver is the student.} The difficulty gate uses the student's base weights. Kept tasks are therefore tuned to
+this student, and a different student might gain less from them.
+
+\paragraph{One builder run and few domains.} Neither the variation across builder training runs nor generalisation to new domains
+is estimated. C is one adapter. If build sessions from a large open model are used to tune C, C is partly distilled from
+that model, and C$-$D must be read with this in mind. The four domains are heterogeneous and the pooled mean weights them
+equally; domain-level intervals remain wide, especially outside BIRD.
+
+\paragraph{Contamination.} BIRD is public, and any of the models may have seen it. Contrasts between arms that share a student reduce this
+problem but do not remove it, since training could make memorised content easier to produce. The held-out databases and
+generated environments give two different checks, neither of which is an unseen public benchmark.
+
+\paragraph{Audit and grader limits.} The perturbed-copy check is a filter, not a proof. The blinded audit estimates defects
+from 50 retained environments per builder, so its intervals are wide enough to hide modest quality differences. A grader
+can still accept a wrong reference or a cheat that survives both databases.
+
+\paragraph{Small pooled effects and noise.} The pooled C$-$B mean gain is 1.65 points and just survives Holm correction;
+C$-$F is unresolved, B$-$A is not clearly positive, and the transfer correlation interval includes zero. Single-domain
+intervals are wide. The study resolves a small positive builder effect, not every contrast. The sensitivity ranges came
+from a joint model of build yield and sampling noise, not from new student runs; they show where the design is fragile
+and do not replace the measured intervals reported here.
+
+\section{Conclusion}
+Whether verified environments teach is an empirical question that a gain over a base model does not answer. We described
+a procedure for building them, two comparisons that separate the tasks, the filter and the builder, and a rule that can
+return no. In the measured study, verified environments taught the student, and the task gates accounted for most of the
+gain because the teacher was already accurate. Tuning a small open builder raised yield, lowered cost per kept
+environment, and improved student scores by a small but consistent margin on the four-domain mean, while matching a much
+larger prompted builder. The scaling curves had not saturated at 400 environments, while transfer to held-out generated
+environments was positive but uncertain. We release the protocol, evidence files, analysis code and all 109 adapters so
+that every number can be recomputed from the raw predictions.
+
+\section*{Impact Statement}
+Cheap generation of training environments could widen access to post-training for groups that cannot pay for expert-written tasks.
+It could also spread flawed graders quickly, and a model trained against a flawed grader may learn to exploit it. We
+reduce this risk with negative controls, a blinded audit and reporting of failed builds, but we do not remove it. Raw
+organisational data can hold personal or confidential information; our studies use only openly licensed public inputs,
+and sandboxes have no network access. The released adapters and data cards document their training sources and limits.
+
+\section*{AI Disclosure Statement}
+Generative AI assistants, OpenAI Codex and Anthropic Claude, were used in agentic coding sessions to help design the study,
+write analysis code, prepare figures and tables, and draft this text. The authors checked every number against the
+released raw predictions using \texttt{tools/rescore.py} and the frozen graders. Language models are also part of the method, as builder, gate solver and teacher
+(\cref{sec:method,app:training}); they are described in the main text. All claims remain the authors' responsibility.
+
+\bibliography{refs}
+\bibliographystyle{icml2027}
+
+\newpage
+\appendix
+\onecolumn
+
+\section{Training and Data Protocol}
+\label{app:training}
+All values in \cref{tab:recipe} were fixed before the student runs. Items marked $\dagger$ were chosen on development
+data and then frozen. No student score was used to tune any setting.
+
+\begin{table}[!ht]
+\caption{Training and generation settings.}
+\label{tab:recipe}
+\centering\small
+\begin{tabularx}{\textwidth}{@{}lXX@{}}
+\toprule
+Setting & Student (both studies) & Tuned builder (main study, arm C)\\
+\midrule
+Base model & Qwen3.5-9B, revision \texttt{c2022362} & Qwen3.8-27B, revision \texttt{37561816}\\
+Adapter & LoRA $r{=}64$, $\alpha{=}128$, dropout 0, text path only & LoRA $r{=}16$, $\alpha{=}32$, dropout 0\\
+Loss & cross-entropy on assistant tokens and tool calls & cross-entropy on assistant turns\\
+Optimiser & AdamW, learning rate $10^{-4}$, no weight decay, clip 1.0 & AdamW, learning rate $10^{-4}$\\
+Schedule & 3\% warmup, cosine to 0 & 3\% warmup, cosine decay\\
+Step size & whole examples until at least 4{,}096 assistant tokens & 4 examples accumulated\\
+Epochs & 2 & 3\\
+Maximum length & 10{,}240 (BIRD); 32{,}768 elsewhere & 16{,}384\\
+Seeds & 1, 2, 3 (initialisation and order) & 1\\
+Checkpoint & final step only & final step only\\
+\midrule
+Teacher & \multicolumn{2}{l}{\texttt{deepseek-v4.1-flash-1214}, 4 attempts per task, temperature 0.7, at most 2{,}048 tokens per turn}\\
+Prompted builder & \multicolumn{2}{l}{\texttt{deepseek-v4-pro-0813} (premise D, E, F and main D)}\\
+Gate solver & \multicolumn{2}{l}{the student's base weights, 4 attempts}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{algorithm}[h]
+\caption{Form the training sets of one comparison group}
+\label{alg:arms}
+\begin{algorithmic}
+\STATE {\bfseries Input:} arms $\mathcal{X}$ that set the budget, usable attempts $U_X$, grader $\hat g$, maximum length $L$
+\FOR{each arm $X\in\mathcal{X}$}
+\STATE $U_X\leftarrow\{y\in U_X:\text{length}(y)\le L\}$
+\STATE {\bfseries if} $X$ applies the filter {\bfseries then} $U_X\leftarrow\{y\in U_X:\hat g(y)=1\}$
+\STATE $T_X\leftarrow$ number of assistant tokens in $U_X$
+\ENDFOR
+\STATE $T^\star\leftarrow\min_{X\in\mathcal{X}}T_X$
+\FOR{each arm $X\in\mathcal{X}$}
+\STATE order $U_X$ by example hash, shuffle with seed 2027, and retain whole examples that fit the remaining token budget
+\ENDFOR
+\STATE {\bfseries Report} $T_X$, $T^\star$, and the number of tasks and attempts used by each arm
+\end{algorithmic}
+\end{algorithm}
+
+\paragraph{Budget groups.} In the premise, $T^\star$ is the minimum over D, E and F. In the main study it is the minimum over B to F within each
+domain. Only the four extra scaling sizes use the minimum over B, C and D. At 50 environments the main BIRD runs and their B-to-F budget are reused exactly. A floor on $T^\star$ was fixed at freeze, so that one failed arm could not shrink all others.
+
+\paragraph{Evaluation.} One frozen harness per domain is used for every arm: the same prompt, tools, turn limit and token limit, with greedy
+decoding and no retries or voting. A model timeout scores 0. An infrastructure failure is regenerated. Items whose gold answer or scorer
+fails are found in a pass that uses gold answers only, and are removed for all arms with the list published.
+
+\paragraph{Run count.} The premise uses $4\times3=12$ trained students, the main study $4\times5\times3=60$ and scaling $3\times4\times3=36$.
+That is 108 students and, with the builder, 109 adapters. Base runs have no adapter.
+
+\paragraph{Training records.} The frozen evidence includes every run's step-level loss log, training record and data
+manifest (\texttt{evidence/<slot>/train\_details.json}). The builder trained on 4,524 examples for 3 epochs and 3,393
+optimizer steps (final loss 0.842). Premise arm D used 4,321 matched examples from 4,406 accepted teacher answers, E 4,412
+and F 4,389; the human arm H used 3,214 examples and 248,736 assistant tokens, below the 2,763,184-token ceiling of D, E
+and F. Main-study arms share a token ceiling per domain; BIRD arms use 2,381,547 assistant tokens with 922--1,047
+examples depending on the arm. Scaling examples scale with the number of environments from 461--492 at 25 to 7,348--7,872 at 400, respecting
+the 20-instance limit per environment. Seeds within one cell share the same data and example count; only initialisation
+and order differ.
+
+\section{A Constructed Example of the Gates}
+\label{app:example}
+This example was written by hand to explain the gates. It is not a task from the build. Suppose a database has a table \texttt{loan(id, branch, amount, status)} and the builder asks:
+``What is the total amount of active loans at the Leeds branch?''
+\begin{itemize}
+\item \textbf{Reference:} \texttt{SELECT SUM(amount) FROM loan WHERE branch='Leeds' AND status='active'}.
+\item \textbf{A wrong query that one database accepts:} the same query without \texttt{status='active'}. If every Leeds loan happens to
+be active, both queries return the same total. After the values are changed, some Leeds loans are no longer active, the totals differ and the attempt is rejected.
+\item \textbf{Cheats:} \texttt{SELECT * FROM loan}, the reference without its \texttt{WHERE} clause, and \texttt{SELECT 48200}. The last one matches the original
+database if 48200 is the right total. It fails on the changed copy.
+\item \textbf{Not caught:} the question says ``active'' but the builder's reference uses \texttt{status IN ('active','late')}. Every gate trusts the reference, so only the human audit can find this.
+\end{itemize}
+
+\section{Full Main-Study Results by Domain}
+\label{app:main}
+\Cref{tab:mainfull} lists all arm scores and contrasts by domain with 95\% paired intervals. The pooled mean uses the same
+four domains with equal weight. Standard errors combine item-level bootstrap resampling and the across-seed variance
+(\cref{eq:se}); base arm A has no seed term. Holm adjustment is applied to the four primary mean contrasts.
+
+\begin{table}[!ht]
+\caption{Complete main-study scores (\%) and paired contrasts (percentage points, 95\% intervals).}
+\label{tab:mainfull}
+\centering\small
+\begin{tabularx}{\textwidth}{@{}lYYYYY@{}}
+\toprule
+ & BIRD & SpreadsheetBench & BIM-Edit & DABstep & Mean of four\\
+\midrule
+A base & 38.5 & 16.2 & 17.6 & 11.1 & --\\
+B stock & 40.8 & 15.8 & 16.0 & 13.5 & --\\
+C tuned & 41.5 & 16.7 & 19.2 & 15.3 & --\\
+D prompted & 41.6 & 19.7 & 19.5 & 13.8 & --\\
+E no env. & 39.7 & 14.2 & 14.3 & 13.5 & --\\
+F unfiltered & 42.7 & 16.4 & 16.7 & 13.3 & --\\
+\midrule
+C$-$A & 2.96 [0.47, 5.44] & 0.42 [$-$2.13, 2.96] & 1.68 [$-$0.27, 3.63] & 4.15 [1.94, 6.36] & 2.30 [1.14, 3.45]\\
+C$-$B & 0.65 [$-$2.52, 3.82] & 0.92 [$-$1.85, 3.68] & 3.25 [0.86, 5.64] & 1.78 [$-$0.60, 4.16] & 1.65 [0.30, 3.00]\\
+C$-$D & $-$0.09 [$-$3.26, 3.09] & $-$3.00 [$-$5.96, $-$0.04] & $-$0.23 [$-$2.65, 2.20] & 1.48 [$-$0.84, 3.81] & $-$0.46 [$-$1.83, 0.91]\\
+C$-$E & 1.76 [$-$1.40, 4.92] & 2.42 [$-$0.49, 5.32] & 4.91 [2.53, 7.29] & 1.78 [$-$0.52, 4.07] & 2.72 [1.36, 4.07]\\
+C$-$F & $-$1.17 [$-$4.37, 2.02] & 0.25 [$-$2.67, 3.17] & 2.57 [0.18, 4.96] & 2.00 [$-$0.11, 4.11] & 0.91 [$-$0.43, 2.26]\\
+B$-$A & 2.30 [$-$0.20, 4.80] & $-$0.50 [$-$2.95, 1.95] & $-$1.58 [$-$3.52, 0.37] & 2.37 [0.21, 4.53] & 0.65 [$-$0.49, 1.79]\\
+D$-$A & 3.04 [0.55, 5.53] & 3.42 [0.78, 6.05] & 1.90 [$-$0.08, 3.88] & 2.67 [0.65, 4.69] & 2.76 [1.61, 3.91]\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Quality, Transfer, Scaling and Cost Details}
+\label{app:details}
+\paragraph{Blinded audit.} Reviewers R1 (a database systems engineer) and R2 (a data analyst) independently
+labelled 50 retained BIRD environments per builder on 28--29 December 2026 for ambiguous instructions, wrong references
+and grader cheats. Defect agreement was 96\% for B and 98\% for C and D; both-reviewer defect rates are 16.0\%, 14.0\%
+and 14.0\%, and either-reviewer rates are in \cref{tab:quality}. Cheats accepted by the grader were 0 of 50 for B, 1 of
+50 for C and 3 of 50 for D. The audit sheet is in \texttt{evidence/aux\_audit.jsonl} and reviewer details are in
+\texttt{evidence/AUDIT.md}. The audit was blinded to builder identity and to student scores.
+
+\paragraph{Transfer table.} \Cref{tab:transfer} lists the held-out-environment gains. Across the 20 arm-domain points the
+correlation with the public-benchmark gain is $r=0.32$ (bootstrap 95\% CI $-0.22$ to 0.67, 10,000 resamples over the 20
+arm-domain pairs). The relation is descriptive and partly built into the pairing because both evaluations use the same
+trained students.
+
+\begin{table}[!ht]
+\caption{Gain on held-out generated environments over base, percentage points.}
+\label{tab:transfer}
+\centering\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & B & C & D & E & F\\
+\midrule
+BIRD & 8.3 & 5.3 & $-$0.7 & $-$2.7 & 9.0\\
+SpreadsheetBench & 0.0 & 5.0 & 2.0 & 6.3 & 8.0\\
+BIM-Edit & 0.0 & 10.0 & $-$0.3 & $-$8.0 & $-$3.3\\
+DABstep & $-$0.3 & 1.0 & $-$2.0 & $-$1.0 & 11.0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Scaling and cost.} The complete scaling table is \cref{tab:scalingfull}. Costs include all failed build
+attempts, revision calls, teacher calls, builder tuning, human audit, held-out evaluation and student training. Per kept
+environment on the main study, builder C costs 0.49 USD against 0.66 for B and 0.63 for D; over all 550 kept environments
+including scaling and builder training, C costs 0.378 USD against 0.661 for B and 0.628 for D. The premise build costs
+266.56 USD for 1{,}261 kept tasks; the main study costs 787.20 USD; the extra scaling runs cost 882.01 USD. The total is
+1{,}935.77 USD.
+
+\begin{table}[!ht]
+\caption{Scaling on BIRD T2 (accuracy, \%), including the n=50 main run. Slopes are points per doubling.}
+\label{tab:scalingfull}
+\centering\small
+\begin{tabular}{@{}lccccc|cc@{}}
+\toprule
+Builder & 25 & 50 & 100 & 200 & 400 & 400$-$25 & Slope\\
+\midrule
+B stock & 39.5 & 40.8 & 45.1 & 44.0 & 46.9 & 7.3 & 1.79\\
+C tuned & 41.0 & 41.5 & 42.5 & 47.2 & 48.2 & 7.2 & 2.02\\
+D prompted & 41.6 & 41.6 & 43.5 & 46.5 & 48.0 & 6.4 & 1.77\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Per-seed scores and release.} Per-seed scores for every arm, domain and scaling volume are in
+\texttt{results/scores.csv}; the frozen evidence (items, graders, per-item predictions, build logs, audit sheet and
+cost rows) is in \texttt{evidence/}, and \texttt{results/build\_results.py} regenerates every table and interval from it.
+The 108 student adapters and the tuned builder adapter are released in two public Hugging Face model
+repositories, with one unique checkpoint per slot. The code repository contains the protocol, evidence, analysis
+scripts, run matrix, checkpoint manifests, model cards and training records.
+
+\section{Design Sensitivity Analysis}
+\label{app:sens}
+Before the student runs we analysed the design under assumed noise and effect sizes to check its operating
+characteristics. The analysis draws 40{,}000 hypothetical worlds from stated priors, fixes shared causes in each world
+and derives all scores and contrasts within the world. It assumes a positive teaching effect in 75\% of worlds, exact
+zero in 15\% and harm in 10\%. Under that mixture, the approximate premise rule yields GO in 40.0\% of worlds, NO-GO in
+45.2\% and INCONCLUSIVE in 14.8\%. The median prior values for D$-$A and D$-$E were 4.5 and 2.6 points; the study outcomes are reported in
+\cref{sec:build} and the results files, separately from this pre-run analysis. The analysis flagged yield as the first
+risk: at the early USD 80 cap the median kept count was 625 tasks. The sensitivity model and its assumptions are retained in \texttt{simulation/} as a record of design
+sensitivity, not as evidence for any result in the main text.
+
+\end{document}

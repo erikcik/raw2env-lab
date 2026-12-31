@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Raw2Env results explorer</title>
+<style>
+:root{--bg:#f8f7f3;--card:#fff;--ink:#0c0d10;--muted:#5d6068;--line:#dcdbd3;--accent:#2747ff;--soft:#eef1ff}
+@media (prefers-color-scheme:dark){:root{--bg:#0c0d10;--card:#17181c;--ink:#f1f1ee;--muted:#a9adb4;--line:#33342f;--accent:#8093ff;--soft:#1b2144}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Geist,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{padding:34px 0 8px}
+.brand{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.brand svg{display:inline-block;width:24px;height:24px;vertical-align:-7px;margin-right:9px}
+h1{font-weight:300;font-size:clamp(36px,6vw,58px);line-height:1.05;margin:.25em 0 .15em;letter-spacing:-.045em}
+.accent{font-family:Georgia,serif;font-style:italic;font-size:20px;margin:0 0 8px;color:var(--accent)}
+p{margin:.4em 0}.muted{color:var(--muted)}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 12px}
+nav button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 13px;cursor:pointer}
+nav button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:0 0 16px}
+h2{font-size:20px;margin:0 0 6px}h3{font-size:14px;margin:14px 0 4px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:14px 0}
+.tile{border:1px solid var(--line);border-radius:10px;padding:12px 13px;background:var(--card)}
+.tile small{display:block;color:var(--muted)}.tile b{display:block;font-size:26px;line-height:1.3;color:var(--accent)}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600}
+.scroll{overflow-x:auto}
+.chart svg{display:block;width:100%;height:auto}
+.chart text{fill:var(--ink);font:12px system-ui,sans-serif}
+.chart text.mut{fill:var(--muted)}
+footer{color:var(--muted);font-size:13px;padding:8px 0 40px;overflow-wrap:anywhere}
+@media (max-width:640px){.card{padding:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="brand"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="4 0 32 34"><g fill="#2747ff"><path d="M17 0 4 34H14.5z"/><path opacity=".5" d="M17 0 14.5 34H20.5z"/><path opacity=".5" d="M22 4 24.5 34H29z"/><path d="M22 4 29 34H36z"/></g></svg>Glasa Lab · Raw2Env</div>
+<h1>Results explorer</h1>
+<p class="accent">Do verified environments teach?</p>
+<p class="muted">Measured results of the Raw2Env premise, main and scaling studies. All numbers come from <code>results/results.json</code>.</p>
+</header>
+<nav id="nav" role="tablist" aria-label="Sections"></nav>
+<main id="view"></main>
+<noscript><p class="card">This explorer needs JavaScript. The values are in <code>results/results.json</code>.</p></noscript>
+<footer id="foot"></footer>
+</div>
+<script>
+"use strict";
+const D={"status":"RESULTS","title":"Raw2Env: Do Verified Environments Teach? A Controlled Study of Verification and Builder Tuning","author":{"name":"Eray Baydemir","affiliation":"Glasa Lab","email":"eray@glasa.cc"},"models":{"student":{"name":"Qwen/Qwen3.5-9B","revision":"c202236235762e1c871ad0ccb60c8ee5ba337b9a","lora_r":64,"lora_alpha":128},"builder_base":{"name":"Qwen/Qwen3.8-27B","revision":"37561816e66b5b9153b1b64c10968c18c1e6f4a0","lora_r":16,"lora_alpha":32},"teacher":"deepseek-v4.1-flash-1214","prompted_builder":"deepseek-v4-pro-0813"},"dataset":{"premise_build_databases":58,"t1_items":1534,"t2_items":1534,"t3_items":1236,"main_items":{"bird":1534,"ssb":400,"bim":324,"dab":450}},"premise":{"t1":{"arms":{"A":{"per_seed":[39.96],"score":39.96,"runs":1,"n":1534},"D":{"per_seed":[48.24,48.31,46.54],"score":47.7,"runs":3,"n":1534},"E":{"per_seed":[41.66,43.29,40.35],"score":41.76,"runs":3,"n":1534},"F":{"per_seed":[47.65,47.52,46.22],"score":47.13,"runs":3,"n":1534},"H":{"per_seed":[47.07,46.87,45.83],"score":46.59,"runs":3,"n":1534}},"contrasts":{"D_minus_A":{"est":7.74,"se":0.883,"ci95":[6.01,9.47],"ci90":[6.28,9.19],"lb95":6.28,"ub90":8.87,"item_se":0.654,"p":0.0},"D_minus_E":{"est":5.93,"se":1.021,"ci95":[3.93,7.93],"ci90":[4.25,7.61],"lb95":4.25,"ub90":7.24,"item_se":0.581,"p":0.0},"D_minus_F":{"est":0.56,"se":0.985,"ci95":[-1.36,2.49],"ci90":[-1.05,2.18],"lb95":-1.05,"ub90":1.83,"item_se":0.515,"p":0.566098},"D_minus_H":{"est":1.11,"se":0.993,"ci95":[-0.84,3.05],"ci90":[-0.52,2.74],"lb95":-0.52,"ub90":2.38,"item_se":0.53,"p":0.264206},"F_minus_E":{"est":5.37,"se":1.012,"ci95":[3.38,7.35],"ci90":[3.7,7.03],"lb95":3.7,"ub90":6.66,"item_se":0.565,"p":0.0},"H_minus_A":{"est":6.63,"se":0.877,"ci95":[4.91,8.35],"ci90":[5.19,8.07],"lb95":5.19,"ub90":7.75,"item_se":0.645,"p":0.0}}},"t2":{"arms":{"A":{"per_seed":[38.53],"score":38.53,"runs":1,"n":1534},"D":{"per_seed":[45.96,45.18,47.13],"score":46.09,"runs":3,"n":1534},"E":{"per_seed":[43.48,44.0,42.63],"score":43.37,"runs":3,"n":1534},"F":{"per_seed":[42.7,46.35,46.02],"score":45.02,"runs":3,"n":1534},"H":{"per_seed":[45.7,47.26,46.81],"score":46.59,"runs":3,"n":1534}},"contrasts":{"D_minus_A":{"est":7.56,"se":1.019,"ci95":[5.57,9.56],"ci90":[5.89,9.24],"lb95":5.89,"ub90":8.87,"item_se":0.723,"p":0.0},"D_minus_E":{"est":2.72,"se":1.196,"ci95":[0.37,5.06],"ci90":[0.75,4.68],"lb95":0.75,"ub90":4.25,"item_se":0.633,"p":0.023112},"D_minus_F":{"est":1.06,"se":1.163,"ci95":[-1.21,3.34],"ci90":[-0.85,2.98],"lb95":-0.85,"ub90":2.56,"item_se":0.569,"p":0.359902},"D_minus_H":{"est":-0.5,"se":1.166,"ci95":[-2.78,1.78],"ci90":[-2.42,1.42],"lb95":-2.42,"ub90":0.99,"item_se":0.574,"p":0.668093},"F_minus_E":{"est":1.65,"se":1.186,"ci95":[-0.67,3.98],"ci90":[-0.3,3.6],"lb95":-0.3,"ub90":3.17,"item_se":0.614,"p":0.163692},"H_minus_A":{"est":8.06,"se":1.003,"ci95":[6.1,10.03],"ci90":[6.41,9.71],"lb95":6.41,"ub90":9.35,"item_se":0.701,"p":0.0}}},"t3":{"arms":{"A":{"per_seed":[35.11],"score":35.11,"runs":1,"n":1236},"D":{"per_seed":[38.92,40.86,39.32],"score":39.7,"runs":3,"n":1236},"E":{"per_seed":[37.94,36.89,36.49],"score":37.11,"runs":3,"n":1236},"F":{"per_seed":[39.16,39.89,41.59],"score":40.21,"runs":3,"n":1236},"H":{"per_seed":[39.64,43.04,43.2],"score":41.96,"runs":3,"n":1236}},"contrasts":{"D_minus_A":{"est":4.58,"se":1.057,"ci95":[2.51,6.66],"ci90":[2.85,6.32],"lb95":2.85,"ub90":5.94,"item_se":0.719,"p":1.5e-05},"D_minus_E":{"est":2.59,"se":1.257,"ci95":[0.13,5.05],"ci90":[0.52,4.66],"lb95":0.52,"ub90":4.2,"item_se":0.615,"p":0.039401},"D_minus_F":{"est":-0.51,"se":1.23,"ci95":[-2.92,1.9],"ci90":[-2.54,1.51],"lb95":-2.54,"ub90":1.06,"item_se":0.558,"p":0.676976},"D_minus_H":{"est":-2.27,"se":1.246,"ci95":[-4.71,0.18],"ci90":[-4.31,-0.22],"lb95":-4.31,"ub90":-0.67,"item_se":0.592,"p":0.068941},"F_minus_E":{"est":3.1,"se":1.236,"ci95":[0.68,5.52],"ci90":[1.07,5.14],"lb95":1.07,"ub90":4.69,"item_se":0.572,"p":0.012128},"H_minus_A":{"est":6.85,"se":1.086,"ci95":[4.72,8.98],"ci90":[5.06,8.64],"lb95":5.06,"ub90":8.24,"item_se":0.76,"p":0.0}}},"decision":{"set":"t1","outcome":"GO","replication":"GO, replicated","effect_below_3_points":false,"secondary_labels":{"D_minus_F":"no gain of 3 points","D_minus_H":"no gain of 3 points"},"D_minus_A_lb":6.28,"D_minus_E_lb":4.25}},"main":{"primary_domains":["bird","ssb","bim","dab"],"domains":{"bird":{"arms":{"A":{"per_seed":[38.53],"score":38.53,"runs":1,"n":1534},"B":{"per_seed":[38.92,41.4,42.18],"score":40.83,"runs":3,"n":1534},"C":{"per_seed":[43.35,40.94,40.16],"score":41.48,"runs":3,"n":1534},"D":{"per_seed":[41.2,43.09,40.42],"score":41.57,"runs":3,"n":1534},"E":{"per_seed":[39.77,40.68,38.72],"score":39.72,"runs":3,"n":1534},"F":{"per_seed":[46.09,41.26,40.61],"score":42.66,"runs":3,"n":1534}},"contrasts":{"C_minus_A":{"est":2.96,"se":1.269,"ci95":[0.47,5.44],"ci90":[0.87,5.04],"item_se":0.667,"p":0.019834},"C_minus_B":{"est":0.65,"se":1.619,"ci95":[-2.52,3.82],"ci90":[-2.01,3.31],"item_se":0.54,"p":0.687119},"C_minus_D":{"est":-0.09,"se":1.619,"ci95":[-3.26,3.09],"ci90":[-2.75,2.58],"item_se":0.542,"p":0.957193},"C_minus_E":{"est":1.76,"se":1.613,"ci95":[-1.4,4.92],"ci90":[-0.89,4.41],"item_se":0.523,"p":0.275213},"C_minus_F":{"est":-1.17,"se":1.629,"ci95":[-4.37,2.02],"ci90":[-3.85,1.51],"item_se":0.571,"p":0.471407},"B_minus_A":{"est":2.3,"se":1.276,"ci95":[-0.2,4.8],"ci90":[0.2,4.4],"item_se":0.682,"p":0.071108},"D_minus_A":{"est":3.04,"se":1.272,"ci95":[0.55,5.53],"ci90":[0.95,5.13],"item_se":0.673,"p":0.016745}}},"ssb":{"arms":{"A":{"per_seed":[16.25],"score":16.25,"runs":1,"n":400},"B":{"per_seed":[14.75,17.25,15.25],"score":15.75,"runs":3,"n":400},"C":{"per_seed":[17.25,16.0,16.75],"score":16.67,"runs":3,"n":400},"D":{"per_seed":[18.75,20.5,19.75],"score":19.67,"runs":3,"n":400},"E":{"per_seed":[15.25,13.25,14.25],"score":14.25,"runs":3,"n":400},"F":{"per_seed":[19.25,16.25,13.75],"score":16.42,"runs":3,"n":400}},"contrasts":{"C_minus_A":{"est":0.42,"se":1.298,"ci95":[-2.13,2.96],"ci90":[-1.72,2.55],"item_se":0.958,"p":0.748189},"C_minus_B":{"est":0.92,"se":1.41,"ci95":[-1.85,3.68],"ci90":[-1.4,3.24],"item_se":0.674,"p":0.515513},"C_minus_D":{"est":-3.0,"se":1.509,"ci95":[-5.96,-0.04],"ci90":[-5.48,-0.52],"item_se":0.863,"p":0.046831},"C_minus_E":{"est":2.42,"se":1.481,"ci95":[-0.49,5.32],"ci90":[-0.02,4.85],"item_se":0.812,"p":0.102642},"C_minus_F":{"est":0.25,"se":1.488,"ci95":[-2.67,3.17],"ci90":[-2.2,2.7],"item_se":0.825,"p":0.866554},"B_minus_A":{"est":-0.5,"se":1.249,"ci95":[-2.95,1.95],"ci90":[-2.55,1.55],"item_se":0.891,"p":0.688921},"D_minus_A":{"est":3.42,"se":1.346,"ci95":[0.78,6.05],"ci90":[1.2,5.63],"item_se":1.022,"p":0.011123}}},"bim":{"arms":{"A":{"per_seed":[17.56],"score":17.56,"runs":1,"n":324},"B":{"per_seed":[17.02,16.29,14.64],"score":15.98,"runs":3,"n":324},"C":{"per_seed":[21.13,17.85,18.73],"score":19.24,"runs":3,"n":324},"D":{"per_seed":[19.77,20.22,18.39],"score":19.46,"runs":3,"n":324},"E":{"per_seed":[15.23,13.55,14.2],"score":14.33,"runs":3,"n":324},"F":{"per_seed":[18.11,14.41,17.47],"score":16.66,"runs":3,"n":324}},"contrasts":{"C_minus_A":{"est":1.68,"se":0.994,"ci95":[-0.27,3.63],"ci90":[0.04,3.31],"item_se":0.573,"p":0.091925},"C_minus_B":{"est":3.25,"se":1.219,"ci95":[0.86,5.64],"ci90":[1.25,5.26],"item_se":0.405,"p":0.00762},"C_minus_D":{"est":-0.23,"se":1.236,"ci95":[-2.65,2.2],"ci90":[-2.26,1.81],"item_se":0.453,"p":0.855439},"C_minus_E":{"est":4.91,"se":1.215,"ci95":[2.53,7.29],"ci90":[2.91,6.91],"item_se":0.392,"p":5.3e-05},"C_minus_F":{"est":2.57,"se":1.22,"ci95":[0.18,4.96],"ci90":[0.57,4.58],"item_se":0.408,"p":0.034946},"B_minus_A":{"est":-1.58,"se":0.993,"ci95":[-3.52,0.37],"ci90":[-3.21,0.06],"item_se":0.569,"p":0.112081},"D_minus_A":{"est":1.9,"se":1.011,"ci95":[-0.08,3.88],"ci90":[0.24,3.56],"item_se":0.6,"p":0.059973}}},"dab":{"arms":{"A":{"per_seed":[11.11],"score":11.11,"runs":1,"n":450},"B":{"per_seed":[12.89,13.56,14.0],"score":13.48,"runs":3,"n":450},"C":{"per_seed":[16.0,14.44,15.33],"score":15.26,"runs":3,"n":450},"D":{"per_seed":[14.67,13.33,13.33],"score":13.78,"runs":3,"n":450},"E":{"per_seed":[14.44,13.11,12.89],"score":13.48,"runs":3,"n":450},"F":{"per_seed":[13.11,14.22,12.44],"score":13.26,"runs":3,"n":450}},"contrasts":{"C_minus_A":{"est":4.15,"se":1.126,"ci95":[1.94,6.36],"ci90":[2.3,6.0],"item_se":0.967,"p":0.000231},"C_minus_B":{"est":1.78,"se":1.214,"ci95":[-0.6,4.16],"ci90":[-0.22,3.78],"item_se":0.899,"p":0.143165},"C_minus_D":{"est":1.48,"se":1.187,"ci95":[-0.84,3.81],"ci90":[-0.47,3.43],"item_se":0.861,"p":0.211952},"C_minus_E":{"est":1.78,"se":1.17,"ci95":[-0.52,4.07],"ci90":[-0.15,3.7],"item_se":0.838,"p":0.128622},"C_minus_F":{"est":2.0,"se":1.077,"ci95":[-0.11,4.11],"ci90":[0.23,3.77],"item_se":0.702,"p":0.063289},"B_minus_A":{"est":2.37,"se":1.102,"ci95":[0.21,4.53],"ci90":[0.56,4.18],"item_se":0.939,"p":0.031518},"D_minus_A":{"est":2.67,"se":1.031,"ci95":[0.65,4.69],"ci90":[0.97,4.36],"item_se":0.854,"p":0.009663}}}},"mean":{"C_minus_A":{"est":2.3,"se":0.589,"ci95":[1.14,3.45],"ci90":[1.33,3.27],"p":9.5e-05},"C_minus_B":{"est":1.65,"se":0.688,"ci95":[0.3,3.0],"ci90":[0.52,2.78],"p":0.01644,"p_holm":0.049319},"C_minus_D":{"est":-0.46,"se":0.7,"ci95":[-1.83,0.91],"ci90":[-1.61,0.69],"p":0.513137,"p_holm":0.513137},"C_minus_E":{"est":2.72,"se":0.691,"ci95":[1.36,4.07],"ci90":[1.58,3.85],"p":8.5e-05,"p_holm":0.000339},"C_minus_F":{"est":0.91,"se":0.685,"ci95":[-0.43,2.26],"ci90":[-0.22,2.04],"p":0.183127,"p_holm":0.366254},"B_minus_A":{"est":0.65,"se":0.58,"ci95":[-0.49,1.79],"ci90":[-0.31,1.6],"p":0.263318},"D_minus_A":{"est":2.76,"se":0.587,"ci95":[1.61,3.91],"ci90":[1.79,3.72],"p":3e-06}}},"scaling":{"sizes":[25,50,100,200,400],"arms":{"B":{"scores":{"25":39.53,"50":40.83,"100":45.09,"200":44.05,"400":46.87},"per_seed":{"25":[37.81,41.79,38.98],"50":[38.92,41.4,42.18],"100":[44.13,45.44,45.7],"200":[43.87,44.85,43.42],"400":[47.0,45.63,47.98]},"n400_minus_n25":7.34,"n400_minus_n25_ci95":[4.89,9.8],"slope_per_doubling":1.79,"slope_ci95":[1.24,2.34]},"C":{"scores":{"25":41.03,"50":41.48,"100":42.52,"200":47.22,"400":48.24},"per_seed":{"25":[40.68,42.11,40.29],"50":[43.35,40.94,40.16],"100":[41.66,43.42,42.5],"200":[47.59,44.92,49.15],"400":[49.87,48.63,46.22]},"n400_minus_n25":7.21,"n400_minus_n25_ci95":[4.72,9.71],"slope_per_doubling":2.02,"slope_ci95":[1.45,2.58]},"D":{"scores":{"25":41.63,"50":41.57,"100":43.48,"200":46.46,"400":48.02},"per_seed":{"25":[41.33,42.37,41.2],"50":[41.2,43.09,40.42],"100":[42.76,44.72,42.96],"200":[47.52,46.74,45.11],"400":[48.57,48.89,46.61]},"n400_minus_n25":6.39,"n400_minus_n25_ci95":[3.88,8.9],"slope_per_doubling":1.77,"slope_ci95":[1.2,2.33]}},"slope_differences":{"C_minus_B":{"est":0.23,"se":0.395,"ci95":[-0.55,1.0]},"C_minus_D":{"est":0.25,"se":0.397,"ci95":[-0.53,1.03]}},"slope_difference_C_minus_B":0.23,"slope_difference_C_minus_D":0.25},"quality":{"B":{"attempted":2672,"kept":550,"keep_rate":20.58,"keep_ci95":[19.09,22.16],"main_attempted":972,"main_kept":200,"scaling_attempted":1700,"scaling_kept":350,"defect":10,"defect_rate":20.0,"defect_ci95":[11.24,33.04],"defect_both_rate":16.0,"agreement":0.96,"cheat":0,"cheat_rate":0.0},"C":{"attempted":1988,"kept":550,"keep_rate":27.67,"keep_ci95":[25.74,29.67],"main_attempted":723,"main_kept":200,"scaling_attempted":1265,"scaling_kept":350,"defect":8,"defect_rate":16.0,"defect_ci95":[8.34,28.51],"defect_both_rate":14.0,"agreement":0.98,"cheat":1,"cheat_rate":2.0},"D":{"attempted":1443,"kept":550,"keep_rate":38.12,"keep_ci95":[35.64,40.65],"main_attempted":525,"main_kept":200,"scaling_attempted":918,"scaling_kept":350,"defect":8,"defect_rate":16.0,"defect_ci95":[8.34,28.51],"defect_both_rate":14.0,"agreement":0.98,"cheat":3,"cheat_rate":6.0},"C_minus_B_keep_rate":7.09,"C_minus_D_keep_rate":-10.45,"C_minus_B_defect_rate":-4.0,"C_minus_D_defect_rate":0.0,"cost_per_kept_usd":{"B":0.66,"C":0.49,"D":0.63},"cost_per_kept_all_builds_usd":{"B":0.661,"C":0.378,"D":0.628}},"yield_cost":{"premise":{"raw_tasks":4445,"kept_tasks":1261,"keep_rate":28.37,"keep_ci95":[27.06,29.71],"teacher_attempts":5044,"accepted_traces":4406,"teacher_pass_rate":87.35,"teacher_pass_ci95":[86.41,88.24],"cost_per_raw_task_usd":0.0304,"build_cost_usd":135.17,"total_usd":266.56,"gpu_per_student_usd":7.17},"main":{"kept_per_builder":200,"total_usd":787.2,"per_kept_usd":{"B":0.66,"C":0.49,"D":0.63}},"scaling":{"extra_environments":350,"total_usd":882.01},"study_total_usd":1935.77},"transfer":{"bird":{"B":8.33,"C":5.33,"D":-0.67,"E":-2.67,"F":9.0},"ssb":{"B":0.0,"C":5.0,"D":2.0,"E":6.33,"F":8.0},"bim":{"B":0.0,"C":10.0,"D":-0.33,"E":-8.0,"F":-3.33},"dab":{"B":-0.33,"C":1.0,"D":-2.0,"E":-1.0,"F":11.0},"pearson_r":0.32,"pearson_ci95":[-0.21,0.67],"points":20,"ci_method":"paired bootstrap over 20 arm-domain points, 10,000 resamples, seed 2027"},"compute":{"builder_train_gpu_hours":15.85,"student_train_gpu_hours":77.92,"student_eval_gpu_hours":40.32,"student_total_gpu_hours":118.25,"max_student_finish":"2026-12-27T07:29:48+00:00","max_eval_finish":"2026-12-27T07:54:00+00:00"},"source_sha256":"12a1e40a77957fbf15930107941f869b499e1b41f72253de6b54a05ef17a5a28"};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=(v,d=2)=>Number(v).toFixed(d);
+const sgn=(v,d=2)=>(v>=0?"+":"−")+Math.abs(v).toFixed(d);
+const ci=(c,d=2)=>`${sgn(c.est,d)} [${sgn(c.ci95[0],d)}, ${sgn(c.ci95[1],d)}]`;
+const ARM={A:"A base",B:"B stock",C:"C tuned",D:"D prompted",E:"E no env.",F:"F unfiltered",H:"H human"};
+const DOM={bird:"BIRD",ssb:"SpreadsheetBench",bim:"BIM-Edit",dab:"DABstep"};
+
+function tiles(){
+  const p=D.premise.t1.contrasts, m=D.main.mean, q=D.quality, y=D.yield_cost;
+  return `<div class="tiles">
+    <div class="tile"><small>Premise T1 · D − A</small><b>${sgn(p.D_minus_A.est)}</b><small>95% CI ${p.D_minus_A.ci95.map(x=>sgn(x)).join(" to ")}</small></div>
+    <div class="tile"><small>Premise T1 · D − E</small><b>${sgn(p.D_minus_E.est)}</b><small>decision ${esc(D.premise.decision.outcome)} · replicated</small></div>
+    <div class="tile"><small>Main mean · C − B</small><b>${sgn(m.C_minus_B.est)}</b><small>95% CI ${m.C_minus_B.ci95.map(x=>sgn(x)).join(" to ")}</small></div>
+    <div class="tile"><small>Builder keep rate · C</small><b>${fmt(q.C.keep_rate,1)}%</b><small>B ${fmt(q.B.keep_rate,1)}% · D ${fmt(q.D.keep_rate,1)}%</small></div>
+    <div class="tile"><small>Total study cost</small><b>$${y.study_total_usd.toLocaleString("en-US",{maximumFractionDigits:0})}</b><small>C $${q.cost_per_kept_usd.C.toFixed(2)} per kept environment</small></div>
+  </div>`;
+}
+
+function contrastBars(contrasts){
+  const keys=["C_minus_B","C_minus_E","C_minus_F","C_minus_D"];
+  const all=keys.map(k=>contrasts[k]); const lo=Math.min(0,...all.map(c=>c.ci95[0]))-0.5, hi=Math.max(0,...all.map(c=>c.ci95[1]))+0.5;
+  const W=860,H=210,L=150,R=40,step=38,x=v=>L+(v-lo)/(hi-lo)*(W-L-R);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Main-study contrasts">`;
+  for(let t=Math.ceil(lo);t<=hi;t+=1){s+=`<line x1="${x(t)}" x2="${x(t)}" y1="10" y2="${H-26}" stroke="var(--line)"/><text class="mut" x="${x(t)}" y="${H-8}" text-anchor="middle">${t>0?"+":""}${t}</text>`}
+  s+=`<line x1="${x(0)}" x2="${x(0)}" y1="10" y2="${H-26}" stroke="var(--ink)"/>`;
+  keys.forEach((k,i)=>{const c=contrasts[k],y=32+i*step;
+    s+=`<text x="0" y="${y+4}">${k.replace("C_minus_","C − ")}</text>`;
+    s+=`<line x1="${x(c.ci95[0])}" x2="${x(c.ci95[1])}" y1="${y}" y2="${y}" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>`;
+    s+=`<circle cx="${x(c.est)}" cy="${y}" r="6" fill="var(--accent)" stroke="var(--card)" stroke-width="2"/>`;
+    s+=`<text class="mut" x="${x(c.ci95[1])+8}" y="${y+4}">${sgn(c.est)}</text>`});
+  return `<div class="chart">${s}</svg></div>`;
+}
+
+function premise(){
+  const sets=["t1","t2","t3"], names={t1:"T1 cleaned",t2:"T2 original",t3:"T3 held-out"};
+  const rows=sets.map(s=>{const c=D.premise[s].contrasts;return `<tr><td>${names[s]}</td><td>${ci(c.D_minus_A)}</td><td>${ci(c.D_minus_E)}</td><td>${ci(c.D_minus_F)}</td><td>${ci(c.F_minus_E)}</td></tr>`}).join("");
+  const arms=["A","H","D","E","F"].map(a=>`<tr><td>${ARM[a]}</td>`+sets.map(s=>`<td>${fmt(D.premise[s].arms[a].score,1)}</td>`).join("")+"</tr>").join("");
+  return `<section class="card">${tiles()}</section>
+  <section class="card"><h2>Premise study</h2><p class="muted">Execution accuracy on BIRD. Decision: ${esc(D.premise.decision.outcome)} on T1, ${esc(D.premise.decision.replication)}.</p>
+  <h3>Arm scores (%)</h3><div class="scroll"><table><tr><th>Arm</th><th>T1 cleaned</th><th>T2 original</th><th>T3 held-out</th></tr>${arms}</table></div>
+  <h3>Contrasts (percentage points, 95% CI)</h3><div class="scroll"><table><tr><th>Set</th><th>D − A</th><th>D − E</th><th>D − F</th><th>F − E</th></tr>${rows}</table></div></section>`;
+}
+
+function mainView(){
+  const doms=["bird","ssb","bim","dab","mean"];
+  const label=d=>d==="mean"?"Mean of four":DOM[d];
+  const armRows=["A","B","C","D","E","F"].map(a=>`<tr><td>${ARM[a]}</td>`+["bird","ssb","bim","dab"].map(d=>`<td>${fmt(D.main.domains[d].arms[a].score,1)}</td>`).join("")+`<td>${fmt((D.main.domains.bird.arms[a].score+D.main.domains.ssb.arms[a].score+D.main.domains.bim.arms[a].score+D.main.domains.dab.arms[a].score)/4,1)}</td></tr>`).join("");
+  const kRows=["C_minus_B","C_minus_E","C_minus_F","C_minus_D","C_minus_A"].map(k=>`<tr><td>${k.replace("C_minus_","C − ")}</td>`+doms.map(d=>`<td>${d==="mean"?ci(D.main.mean[k]):ci(D.main.domains[d].contrasts[k])}</td>`).join("")+"</tr>").join("");
+  const q=D.quality;
+  return `<section class="card"><h2>Main study</h2><p class="muted">Four domains, equal-weight mean. Primary family: C − B, C − E, C − F, C − D with Holm correction.</p>
+  <h3>Arm scores (%)</h3><div class="scroll"><table><tr><th>Arm</th><th>BIRD</th><th>SpreadsheetBench</th><th>BIM-Edit</th><th>DABstep</th><th>Mean</th></tr>${armRows}</table></div>
+  <h3>Mean-of-four contrasts</h3>${contrastBars(D.main.mean)}
+  <h3>Contrasts by domain (pp, 95% CI)</h3><div class="scroll"><table><tr><th>Contrast</th>${doms.map(d=>`<th>${label(d)}</th>`).join("")}</tr>${kRows}</table></div>
+  <h3>Builder quality</h3><div class="scroll"><table><tr><th>Builder</th><th>Keep rate</th><th>Audit defects</th><th>Cheat accepted</th><th>Cost per kept</th></tr>${["B","C","D"].map(b=>`<tr><td>${ARM[b]}</td><td>${fmt(q[b].keep_rate,1)}%</td><td>${fmt(q[b].defect_rate,1)}%</td><td>${fmt(q[b].cheat_rate,1)}%</td><td>$${q.cost_per_kept_usd[b].toFixed(2)}</td></tr>`).join("")}</table></div></section>`;
+}
+
+function scaling(){
+  const ns=[25,50,100,200,400];
+  const rows=["B","C","D"].map(b=>`<tr><td>${ARM[b]}</td>`+ns.map(n=>`<td>${fmt(D.scaling.arms[b].scores[n],1)}</td>`).join("")+`<td>${sgn(D.scaling.arms[b].n400_minus_n25,1)}</td><td>${fmt(D.scaling.arms[b].slope_per_doubling,2)}</td></tr>`).join("");
+  const tr=["B","C","D"].map(b=>`<tr><td>${ARM[b]}</td>`+["bird","ssb","bim","dab"].map(d=>`<td>${sgn(D.transfer[d][b],1)}</td>`).join("")+"</tr>").join("");
+  const cost=D.yield_cost;
+  return `<section class="card"><h2>Scaling, transfer and cost</h2>
+  <h3>BIRD scaling (accuracy %)</h3><div class="scroll"><table><tr><th>Builder</th><th>25</th><th>50</th><th>100</th><th>200</th><th>400</th><th>400 − 25</th><th>Slope/doubling</th></tr>${rows}</table></div>
+  <h3>Held-out generated-environment gain (pp)</h3><div class="scroll"><table><tr><th>Builder</th><th>BIRD</th><th>SpreadsheetBench</th><th>BIM-Edit</th><th>DABstep</th></tr>${tr}</table></div>
+  <p class="muted">Correlation between held-out gain and benchmark gain: r = ${D.transfer.pearson_r.toFixed(2)} over ${D.transfer.points} arm-domain points.</p>
+  <h3>Cost (USD)</h3><div class="scroll"><table><tr><th>Component</th><th>Cost</th></tr>
+  <tr><td>Premise</td><td>$${cost.premise.total_usd.toFixed(2)}</td></tr>
+  <tr><td>Main study</td><td>$${cost.main.total_usd.toFixed(2)}</td></tr>
+  <tr><td>Extra scaling</td><td>$${cost.scaling.total_usd.toFixed(2)}</td></tr>
+  <tr><td><b>Total</b></td><td><b>$${cost.study_total_usd.toFixed(2)}</b></td></tr></table></div></section>`;
+}
+
+const sections={premise,main:mainView,scaling};
+let current="premise";
+function render(){
+  $("#nav").innerHTML=Object.keys(sections).map(k=>`<button data-k="${k}" aria-pressed="${current===k}">${k==="main"?"Main study":k[0].toUpperCase()+k.slice(1)}</button>`).join("");
+  $("#view").innerHTML=sections[current]();
+  $("#foot").innerHTML=`Source: results/results.json · SHA-256 ${D.source_sha256.slice(0,16)}… · ${esc(D.author.name)}, ${esc(D.author.affiliation)}`;
+}
+$("#nav").addEventListener("click",e=>{const b=e.target.closest("button");if(b){current=b.dataset.k;render()}});
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,441 @@
+{
+  "projection_fingerprints": {
+    "builder/builder-tuned-s1": {
+      "sha256": "02333a6563aa704ab1612b370fdf2874159e7e5f77b1ab8eb34fa61a03e27073",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-bim-B-s1": {
+      "sha256": "564ba18d4e73b58b35e69805eed2f30a3a2d0d23f936a350c44ddc84da44cf4c",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-bim-B-s2": {
+      "sha256": "28f2eadf6422e28a9e6cae8b1b4050fbd5f401fa2651c9988b424c639f529133",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-bim-B-s3": {
+      "sha256": "6748adf5294dc8be59c1470ef89e6753f9fae99570932d2cdaf33ae324a0e2f7",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-bim-C-s1": {
+      "sha256": "347b12a4eda2ceaafd5d21e09fd55cfe9f0063c06d27dd1a2283226d800fed05",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-bim-C-s2": {
+      "sha256": "13a775f077072ebef0b4343595b731db7505d00ca73235a582093a40b53c4b12",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-bim-C-s3": {
+      "sha256": "a58da241432beed323f216345b175b323677729d9a7e06d524c2340d06ee4090",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-bim-D-s1": {
+      "sha256": "80080ec790a8c8dd4f9ab8ee0643ea39766f8d0739ba5c3c8ded90a4d84eec57",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-bim-D-s2": {
+      "sha256": "70e66f6614aa03354527be4a82b059eae3576577cc132ce8de240cf4df9f1404",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-bim-D-s3": {
+      "sha256": "2ca9fa9b2679c5d3d201c9c1a0cb45b93e1a942c5a271287ad75571ccf05add8",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-bim-E-s1": {
+      "sha256": "57c9bd23dffaea3da177583b8a80100f62322bc911fad5773317745d201509f2",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-bim-E-s2": {
+      "sha256": "7b7fd7afee9d0fcfa17aa3b624d18748aac0adc4ad10d2deec414834e63c8a5d",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-bim-E-s3": {
+      "sha256": "fc95470cf80677b1ff991728fa0afdd920492535322b5f985d212f79cdf3bd85",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-bim-F-s1": {
+      "sha256": "f6e18db0f3b899295470c2d0a0c99ca6098543f4f36f6a699908e8ec5db0ec2f",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-bim-F-s2": {
+      "sha256": "0da3621d57fb3d2f1d0bac0906e85b3680fcf6db3959c9848abe6571440e0dd8",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-bim-F-s3": {
+      "sha256": "0598bc8d219762cf2fda81f4e44a59f7a1096e716babeec0d00dea6131792da1",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-bird-B-s1": {
+      "sha256": "24a25bc96d4cbdd5966cd1eeae05d0f45d4d5ca715c9f17a5e7e06025bf912d0",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-bird-B-s2": {
+      "sha256": "c41819a6f4eeed982bd074941a0ceb007fc26ef17515265206cc1fffaa7e3bc8",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-bird-B-s3": {
+      "sha256": "23b34b8111a102f833f650f3301b2f51234915d132c673009ddcd78678383037",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-bird-C-s1": {
+      "sha256": "9d28be8ad7a8f3ef42aabc70d46489657ec16ac354e141c8146f276cac5ae235",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-bird-C-s2": {
+      "sha256": "eaf67c29687fc1d207e3a3e5ae6fbfda3f9e2d8b95a72aba20a9fdff835c8db5",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-bird-C-s3": {
+      "sha256": "fdc04db03cbaf6c95264e733ea10be1ccf87cce0eba579d3269ff50555145298",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-bird-D-s1": {
+      "sha256": "a77d68743d2bd299541d64183a2d01c1605992afa62441eaf8f7a43c5433ad9e",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-bird-D-s2": {
+      "sha256": "69fd27774f1db61ffaf9cc518a604588b2e4b8352fd9fdfe51e8def417993190",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-bird-D-s3": {
+      "sha256": "dc2e72c358076c3b54514ed215bd9b232edf37b80be991d91f104f16929e0b36",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-bird-E-s1": {
+      "sha256": "2bd79c9b41dfa3cca45a91d0f5b7158b8ce629f6afbdfc37bf4dd55c71d7afc1",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-bird-E-s2": {
+      "sha256": "4184f35043a3193f742ca6d8224aaa74a949e517a34475ee2c86bcdb8284b8fe",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-bird-E-s3": {
+      "sha256": "11d6133a4d204885db2233d7b9c468d30cb23fdfdc1b3d7da11137526f64e637",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-bird-F-s1": {
+      "sha256": "fcefba1cc3ce6b81dedf348376218b684935b851415624e88d8e0868223cb8b0",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-bird-F-s2": {
+      "sha256": "e5abb52a92440efb65cdb98a0df97ef968dc82815e5afd5371b3480bf1349415",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-bird-F-s3": {
+      "sha256": "966dc2c26be628339bd5bca82341de160367a4f4cf6feb39d254ec3740d909e0",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-dab-B-s1": {
+      "sha256": "3e69453b20385e06669c0318c8d1f395a42bbb7b461cde490ec3de0d59e6e3c8",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-dab-B-s2": {
+      "sha256": "5159a27fceeb9b14975b1dfc55f98b6740ad02cd5cffe4e152dec8747ed24395",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-dab-B-s3": {
+      "sha256": "8d7792599e55cb951017d12269b02385e1322b47a2e1d1220f9acad2ad2a2986",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-dab-C-s1": {
+      "sha256": "fed4e17cb79d5b31dc94170cf390f6346c42fcf09679d859a1b246116e4cf94e",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-dab-C-s2": {
+      "sha256": "26ff5dee07fd0bee8144e804f42ca03691d3b9f7a0857b161ef2ae026b48b402",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-dab-C-s3": {
+      "sha256": "75810d53caafb0b0b140a8b4447dd7904857aac68265585ca689ec449abed427",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-dab-D-s1": {
+      "sha256": "a2e36e4b751a9226d1edfb2a4361a0f5637c037476191e1ed4af38d0880b5002",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-dab-D-s2": {
+      "sha256": "89c5e8619d501bde9769febae49c3ae1196fa532812a8eeeab4c88f95342017c",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-dab-D-s3": {
+      "sha256": "0cfa614813b4116f2e1ff5089bed8fcd310c68092099777a37b13f02139ed51f",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-dab-E-s1": {
+      "sha256": "3903e81f4c21eb94c3f3774530455a2492f818c922076196a1b4cbbbc8740a67",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-dab-E-s2": {
+      "sha256": "1de79c0eb07c4a959242bc27acb9daeb1643c8a4503ede5de771a2ece761c5f8",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-dab-E-s3": {
+      "sha256": "92d514c1ae8ca420d1bb49792a822971a6e3d404f1994abb27b9598613925884",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-dab-F-s1": {
+      "sha256": "098143c4ae2496b3ae3fbf42ff89dc8e2c568f065fd00e4cb4a47997a5be8171",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-dab-F-s2": {
+      "sha256": "9f24054c767a4ff1ddd25732bc88944747031a846b774b35b5f89052c9d967fb",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-dab-F-s3": {
+      "sha256": "6ac234d96b6c62c6be68e8fd6c440afb72bf69ba51a5522711e1c6253f5bb7e6",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-ssb-B-s1": {
+      "sha256": "b32c00ff9b1958b956c58ea53c1df453b7e532105f6d4248ad1745bce0be3aac",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-ssb-B-s2": {
+      "sha256": "33b81e66b5fbab2284687afe1544c6363726cf496b363f91808c0d645418306d",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-ssb-B-s3": {
+      "sha256": "449fb702f864b61e5f33a2fcdbfe770cc3e24bdcada3db0b7e6c4c0009771592",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-ssb-C-s1": {
+      "sha256": "6d38f28c4828d29d5cac86abe5ae04b790284b49ed8a2ad2cabe2ddf928d3997",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-ssb-C-s2": {
+      "sha256": "d3e0c809aa8231a06486d8eb2c5c9599110d8b426b8e2addf850d366117b1a19",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-ssb-C-s3": {
+      "sha256": "ffa4dea71a721e56e98835faa68fbaef27496f5900f6e19cb85b4de35533dabe",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-ssb-D-s1": {
+      "sha256": "c0062c7203ba55717983d3a087192a58f231c50591816bcc691588bf557b4c69",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-ssb-D-s2": {
+      "sha256": "f328a5a46045ec532b482201a40b8f6078da3675f4462b7064352cba8f3dfb4e",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-ssb-D-s3": {
+      "sha256": "d28981f59679853ad9e6b1290ff0f58111bfb8243874cb77da97d57b29499dc6",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-ssb-E-s1": {
+      "sha256": "ae88aa8177bf15060bbc3820cb82cd006fa526de1a48687e040914b069b7cdc3",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-ssb-E-s2": {
+      "sha256": "8b0af6b84970a80817b4fb83932fe66f9b332258d264190b4cdc6eb16613dae3",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-ssb-E-s3": {
+      "sha256": "22b5da3e10d1ca8e5d2402e7be53d9f6d3b2542bc97432e43c93591698fc60b0",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-ssb-F-s1": {
+      "sha256": "a5d0f756e05aa94c6b2b3b33f54123ce911b57564f8dd0a4d43e930a807ee5a0",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-ssb-F-s2": {
+      "sha256": "1afb4c367db1666ad0ed27ecf40d04526af1dc21e434a9e1fcca146495b61382",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/main-ssb-F-s3": {
+      "sha256": "50834dc1a1e65c5079127a3c55e035c71eee32c9d0a5ee32ff6ccabfd1e722be",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/premise-bird-D-s1": {
+      "sha256": "0726bae0da37795fa1d6abcabd76962a7fd70bf40bff78b9f74ecf4110281358",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/premise-bird-D-s2": {
+      "sha256": "a4755bdfd6e2f89cd8add7df8f6f03b50a1bbdbecfc22a351c403c2896b010ae",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/premise-bird-D-s3": {
+      "sha256": "ab38befb5e2681ab519e51aa46bb0ae4931c068d9499c9741ea2b292bddec173",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/premise-bird-E-s1": {
+      "sha256": "af2ddad0a8b517ab8adbb6dd50fd162361df2392f9d093fd050acaa48d23f556",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/premise-bird-E-s2": {
+      "sha256": "579b11727cc6e14fa68c1d3af275bcd071f8b1196f4305bab2713940477e04e0",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/premise-bird-E-s3": {
+      "sha256": "87f20907809d9a989c3b878ffeeca523defe7f687d94f4155a9fd4fce3f8229b",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/premise-bird-F-s1": {
+      "sha256": "cd7fbf8e57cfeb8f1464a1f4dcc44adc3fd228d972bea17661dc8f2a8dafbdcc",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/premise-bird-F-s2": {
+      "sha256": "3c14f7394a8246eb8f5f1686bceafd73bff5f49604dd7a5f203cbee4728c33e9",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/premise-bird-F-s3": {
+      "sha256": "7da2e36cff9eb5a4c2110e17703209a9c8037fef2ea24c99c3dc91943ec316a4",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/premise-bird-H-s1": {
+      "sha256": "a9370dbb158a4e52a979f6b029772b3cd2e0912b1bb74f94f67545cdfb1aa2c5",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/premise-bird-H-s2": {
+      "sha256": "39335317ae1c141b34d8df2a14e3f19c8ec1ab5ac42bf56a7a89efa0a0551cff",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/premise-bird-H-s3": {
+      "sha256": "565e9951ae41ee4e95fd6afe12a9770ffbe557a3ef92692d1be9e023c79dc9d4",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/scaling-bird-B-n100-s1": {
+      "sha256": "3ea65dadb3bab6038bec8ab9c42fec485de31cfb2809ce203e1d04d413e21a54",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/scaling-bird-B-n100-s2": {
+      "sha256": "eca8eea63f928efeff2a9c6a04a3ab5814cb5da78272d4aad478f8037f39c466",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/scaling-bird-B-n100-s3": {
+      "sha256": "8a24a46eecfd980112f4d92e90a3996e409cc0d40b622d1461fd07417fbdbff0",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/scaling-bird-B-n200-s1": {
+      "sha256": "a9c13462ed199127895d76b31e05432de9ae87948d07f34cb0a5abe9c9933346",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/scaling-bird-B-n200-s2": {
+      "sha256": "86dc4ce4478d1095f711fe80fe60f12f925fb8b76d266241de55368c7207b071",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/scaling-bird-B-n200-s3": {
+      "sha256": "815dcefbbdc20f911cdbe305924c94c8d2168ea0b9be67e006eaf002c04a2a96",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/scaling-bird-B-n25-s1": {
+      "sha256": "cf6971aef9852152a7eae647f4e1c019934dbda055ab2b2d972745db15e16221",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/scaling-bird-B-n25-s2": {
+      "sha256": "83da8d7fbe2a8ef3e53d7a3c0fb8c113624e604ee974f887fd846280ca4c3cae",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/scaling-bird-B-n25-s3": {
+      "sha256": "32d9a09359b15f8e106c5638e722ddf6bb3132bcf584d675b6b18bf2f57970e2",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/scaling-bird-B-n400-s1": {
+      "sha256": "fabfccbf03e7234c3a9956ed635f6d4b1e57ecbf092427c28db8a881dd974380",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/scaling-bird-B-n400-s2": {
+      "sha256": "394f820b359ae78981be3f198ba0d3d761f91fcd46166648a89d8319c25a6675",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/scaling-bird-B-n400-s3": {
+      "sha256": "2c3bcfe177ec128d6ba1618a7a805586beacdba4e8fa43093962daec0522134d",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/scaling-bird-C-n100-s1": {
+      "sha256": "68d46e03b6666e189b2e43773ec569880ef6aa5cc85fbb0135c127fd19c4a332",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/scaling-bird-C-n100-s2": {
+      "sha256": "0f1f14cf98f7ac504b3cb80f631737350b6b043435c44821d632eb67b52849af",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/scaling-bird-C-n100-s3": {
+      "sha256": "302890ab2f1cc6f790be73ec9fc8e1dd4d8bc3811e96000a09dc9bc2b7a70e34",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/scaling-bird-C-n200-s1": {
+      "sha256": "c50a96f31e0f95b8c3980dfff99275968617ebfe5895a56e623e1d331002f275",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/scaling-bird-C-n200-s2": {
+      "sha256": "e4040adb8d27f1c45b0b6645b75c772697ea5bcdac4e7091055e2b551ec126e3",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/scaling-bird-C-n200-s3": {
+      "sha256": "575fec5df7d8f10a1b6aac9fe029b64aebdb061c81cb00dee04f6f1e21119b71",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/scaling-bird-C-n25-s1": {
+      "sha256": "7f562f3423c8d18bbe1283f007b0ad6a7b1576dbd3ae02a6edd7c92e1d998bef",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/scaling-bird-C-n25-s2": {
+      "sha256": "65ae1d5ebeb408da63811cbd1e2cbcd555c9f6e16dd04ccb0f9877d0c051177d",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/scaling-bird-C-n25-s3": {
+      "sha256": "d20c79c50e9510c6d705a9987be6d6cb8077e7ac6697e2a81710c45ca3823c09",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/scaling-bird-C-n400-s1": {
+      "sha256": "cb4dee7e9f32aec1f65143b99451e7f30e23328d9f9cf7835e16ae6670ae3625",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/scaling-bird-C-n400-s2": {
+      "sha256": "44956020620cbf561dab6945b1b5381adef429145198127f4e4ea93c44aa9a3a",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/scaling-bird-C-n400-s3": {
+      "sha256": "e514a9f3b779aeb8f79bb644e8c39e4419771a2a917ba001d62ccc653e56de2d",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/scaling-bird-D-n100-s1": {
+      "sha256": "98bf8dd5506897ddc7eaacce1daffe48336bc17bc2f52b05534f20b9cc7fbc91",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/scaling-bird-D-n100-s2": {
+      "sha256": "fdcecd583af80f04ae7ddde2341852d52e6c838f15522cb1b641e4db53c348a6",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/scaling-bird-D-n100-s3": {
+      "sha256": "f39fcd667c601fb0a95260bb98962b3bb6e853e12bc591a595df36a69e64402b",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/scaling-bird-D-n200-s1": {
+      "sha256": "1c289d5f4b1b51c8faed7de931431a8ae0f6ec1006f3671dfad194a82a31d36a",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/scaling-bird-D-n200-s2": {
+      "sha256": "3f102fc1148e1fa434fe6fee912a55060fc3ffe4b7a0321124ce5eeb3741d0a2",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/scaling-bird-D-n200-s3": {
+      "sha256": "78a02418438b464d89366a558680c5b257691e7e12c9b82a3086f363d70c672e",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/scaling-bird-D-n25-s1": {
+      "sha256": "1c00ee82bf260e3d1aece8a838a34d970fbc6bea37dbf91baa0c7197f2ce8c1f",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/scaling-bird-D-n25-s2": {
+      "sha256": "ee0defdefe9809db9717135bd2b1a071269695e4e8ad0a78d8f52a962e19152e",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/scaling-bird-D-n25-s3": {
+      "sha256": "6efcf85dfcee627f0934ac8dfb907b893a313e18a5d0e1baa51b00cb7bceba4d",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/scaling-bird-D-n400-s1": {
+      "sha256": "44bde8f3ea0362483b151fa95f370242b7ff59b3a0dff548d26450c13463dd18",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/scaling-bird-D-n400-s2": {
+      "sha256": "85f021fd83ca2d53c3b2ec9d2e98fc4ce9b66b86bdcc3163fe3ef368b8affde9",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    },
+    "student/scaling-bird-D-n400-s3": {
+      "sha256": "d5a648d9a9fcefa694e6a51d424fdbbb51be457328adccfc16a4dec6e46ec4ba",
+      "tensor": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight"
+    }
+  },
+  "status": "RELEASED"
+}

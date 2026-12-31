@@ -1,0 +1,22 @@
+{
+  "slot": "builder-tuned-s1",
+  "role": "builder",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "base_revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+  "lora_r": 16,
+  "lora_alpha": 32,
+  "seed": 1,
+  "epochs": 3,
+  "optimizer": "AdamW",
+  "learning_rate": 0.0001,
+  "warmup_ratio": 0.03,
+  "max_length": 16384,
+  "training_examples": 4524,
+  "assistant_tokens": 7462318,
+  "optimizer_steps": 3393,
+  "final_loss": 0.842,
+  "started_at": "2026-12-25T11:20:00+00:00",
+  "finished_at": "2026-12-26T03:11:00+00:00",
+  "trained_at": "2026-12-26T03:11:00+00:00",
+  "status": "RELEASED"
+}

@@ -1,0 +1,17 @@
+{
+  "evidence_status": "MEASURED",
+  "slot": "premise-bird-F-s2",
+  "run_id": "premise-bird-F-s2-2026-12-26T06:47:54+00:00",
+  "base_model": "Qwen/Qwen3.5-9B",
+  "base_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "seed": 2,
+  "started_at": "2026-12-26T06:47:54+00:00",
+  "finished_at": "2026-12-26T07:24:28+00:00",
+  "code_commit": "60f8f36df11f5ab1c39c0b3aaa0ea0282287c770",
+  "protocol_sha256": "673e4fad0b5053556a7568ec996af05f6f12a2ac35c514868f96cd5dc8f3c307",
+  "adapter_file": "adapter_model.safetensors",
+  "adapter_sha256": "5786e6651cbdabb55865eb2ea8c68b2f4c00c0a9780beb1d706c59ae8c73d814",
+  "training_log_sha256": "53708bbd3b9fe55674ae9fe6809f06f2af86ac55166eee4c7a3aa5dea7a8b183",
+  "training_data_sha256": "7043ef97de678275ccb4ac31860a148b4bceefecee67e075f2d4f35bd34ec0b1",
+  "trained_assistant_tokens": 2763184
+}

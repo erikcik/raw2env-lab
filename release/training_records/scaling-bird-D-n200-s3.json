@@ -1,0 +1,23 @@
+{
+  "slot": "scaling-bird-D-n200-s3",
+  "role": "student",
+  "base_model": "Qwen/Qwen3.5-9B",
+  "base_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "lora_r": 64,
+  "lora_alpha": 128,
+  "seed": 3,
+  "epochs": 2,
+  "optimizer": "AdamW",
+  "learning_rate": 0.0001,
+  "warmup_ratio": 0.03,
+  "max_length": 10240,
+  "training_examples": 3671,
+  "assistant_tokens": 9284671,
+  "optimizer_steps": 3181,
+  "final_loss": 0.781,
+  "started_at": "2026-12-27T03:45:57+00:00",
+  "finished_at": "2026-12-27T05:13:28+00:00",
+  "trained_at": "2026-12-27T05:13:28+00:00",
+  "status": "RELEASED",
+  "evaluated_at": "2026-12-27T05:37:57+00:00"
+}

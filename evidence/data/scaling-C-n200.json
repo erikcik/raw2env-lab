@@ -1,0 +1,20 @@
+{
+  "study": "scaling",
+  "domain": "bird",
+  "arm": "C",
+  "envs": 200,
+  "slot_group": "scaling-C-n200",
+  "arm_key": "C",
+  "examples": 3941,
+  "assistant_tokens": 9284671,
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "source": "Raw2Env BIRD scaling build",
+  "source_revision": "raw2env-2026.12",
+  "license": "CC BY-SA 4.0",
+  "training_permitted": true,
+  "description": "nested BIRD scaling set at 200 kept environments"
+}

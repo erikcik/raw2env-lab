@@ -1,0 +1,20 @@
+{
+  "study": "premise",
+  "domain": "bird",
+  "arm": "E",
+  "envs": null,
+  "slot_group": "premise-E",
+  "arm_key": "E",
+  "examples": 4412,
+  "assistant_tokens": 2763184,
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "source": "Raw2Env premise build",
+  "source_revision": "raw2env-2026.12",
+  "license": "CC BY-SA 4.0",
+  "training_permitted": true,
+  "description": "text-checked teacher traces on builder questions"
+}

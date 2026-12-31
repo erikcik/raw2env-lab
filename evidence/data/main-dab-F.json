@@ -1,0 +1,20 @@
+{
+  "study": "main",
+  "domain": "dab",
+  "arm": "F",
+  "envs": 50,
+  "slot_group": "main-dab-F",
+  "arm_key": "F",
+  "examples": 902,
+  "assistant_tokens": 1920415,
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "source": "Raw2Env main build (dab)",
+  "source_revision": "raw2env-2026.12",
+  "license": "open sources",
+  "training_permitted": true,
+  "description": "matched assistant-token training set for dab arm F"
+}

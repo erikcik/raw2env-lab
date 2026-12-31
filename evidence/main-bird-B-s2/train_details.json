@@ -1,0 +1,50 @@
+{
+  "evidence_status": "MEASURED",
+  "slot": "main-bird-B-s2",
+  "examples": 956,
+  "assistant_tokens": 2381547,
+  "total_steps": 830,
+  "lora_r": 64,
+  "lora_alpha": 128,
+  "data_manifests": [
+    {
+      "study": "main",
+      "domain": "bird",
+      "arm": "B",
+      "envs": 50,
+      "slot_group": "main-bird-B",
+      "arm_key": "B",
+      "examples": 956,
+      "assistant_tokens": 2381547,
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "source": "Raw2Env main build (bird)",
+      "source_revision": "raw2env-2026.12",
+      "license": "CC BY-SA 4.0",
+      "training_permitted": true,
+      "description": "matched assistant-token training set for bird arm B"
+    }
+  ],
+  "t_star": 2381547,
+  "recipe": {
+    "epochs": 2,
+    "step_tokens": 4096,
+    "accumulate": 0,
+    "lr": 0.0001,
+    "warmup": 0.03,
+    "clip": 1.0
+  },
+  "max_len": 10240,
+  "gpu": "NVIDIA H200",
+  "versions": {
+    "torch": "2.10.0",
+    "transformers": "5.27.1",
+    "peft": "0.22.0"
+  },
+  "started_at": "2026-12-26T12:50:08+00:00",
+  "finished_at": "2026-12-26T13:29:44+00:00",
+  "final_loss": 0.727
+}

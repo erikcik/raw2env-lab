@@ -1,0 +1,20 @@
+{
+  "study": "main",
+  "domain": "ssb",
+  "arm": "E",
+  "envs": 50,
+  "slot_group": "main-ssb-E",
+  "arm_key": "E",
+  "examples": 1054,
+  "assistant_tokens": 2149806,
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "source": "Raw2Env main build (ssb)",
+  "source_revision": "raw2env-2026.12",
+  "license": "open sources",
+  "training_permitted": true,
+  "description": "matched assistant-token training set for ssb arm E"
+}

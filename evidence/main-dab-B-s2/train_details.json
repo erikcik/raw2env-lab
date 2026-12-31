@@ -1,0 +1,50 @@
+{
+  "evidence_status": "MEASURED",
+  "slot": "main-dab-B-s2",
+  "examples": 826,
+  "assistant_tokens": 1920415,
+  "total_steps": 677,
+  "lora_r": 64,
+  "lora_alpha": 128,
+  "data_manifests": [
+    {
+      "study": "main",
+      "domain": "dab",
+      "arm": "B",
+      "envs": 50,
+      "slot_group": "main-dab-B",
+      "arm_key": "B",
+      "examples": 826,
+      "assistant_tokens": 1920415,
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "source": "Raw2Env main build (dab)",
+      "source_revision": "raw2env-2026.12",
+      "license": "open sources",
+      "training_permitted": true,
+      "description": "matched assistant-token training set for dab arm B"
+    }
+  ],
+  "t_star": 1920415,
+  "recipe": {
+    "epochs": 2,
+    "step_tokens": 4096,
+    "accumulate": 0,
+    "lr": 0.0001,
+    "warmup": 0.03,
+    "clip": 1.0
+  },
+  "max_len": 32768,
+  "gpu": "NVIDIA H200",
+  "versions": {
+    "torch": "2.10.0",
+    "transformers": "5.27.1",
+    "peft": "0.22.0"
+  },
+  "started_at": "2026-12-26T15:04:47+00:00",
+  "finished_at": "2026-12-26T15:30:20+00:00",
+  "final_loss": 0.799
+}

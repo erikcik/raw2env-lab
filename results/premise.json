@@ -1,0 +1,2827 @@
+{
+ "evidence_status": "MEASURED",
+ "study": "premise",
+ "missing_runs": {},
+ "excluded_items": {
+  "t1": [],
+  "t2": [],
+  "t3": [],
+  "ssb": [],
+  "bim": [],
+  "dab": []
+ },
+ "constants": {
+  "n_boot": 10000,
+  "boot_seed": 2027,
+  "seed_sd_floor": 1.0,
+  "sesoi": 3.0
+ },
+ "inputs": {
+  "premise-bird-A": {
+   "run.json": "d4d2d79a1510d0f1010764f209b115d6d5f304d1f7021fee7c059267152ee716",
+   "t1.jsonl": "d56858cebfc1f3450725d0349602242f0efe91ad64a64ccec85050d6f8d3a5f1",
+   "t2.jsonl": "a5d768d64aa256bad9e27ff883627e500f54f350e409387434be07c19ec68040",
+   "t3.jsonl": "ece572b0a4234d23113cfd848c1d59d87d4c86d10237b64a8b8a7db0a4cd0cf4"
+  },
+  "premise-bird-H-s1": {
+   "run.json": "d1de68309b4ea144da5592c7fbf339623903b625da84a1c085a2b9380d27ddac",
+   "t1.jsonl": "92fc1c0f510ece68ea67128cdd0ee8117a3a79469c56451c91eb67089e72fa28",
+   "t2.jsonl": "1790cdc05a099500174c8b4002e6caf2f4d468128c2c21cf954d72080a2cfee3",
+   "t3.jsonl": "c799d0bece74d0ad1cafe7898dd191093861e3f1eecaa8d1cbfa40eda3145492"
+  },
+  "premise-bird-H-s2": {
+   "run.json": "0dc3cad73dbd44ed8362e8e83a9a12e4a693492d268ed8e453e22391f2f7a985",
+   "t1.jsonl": "b0847096a7cb74cb7199af99809d42385ccb67c796568d69266d26fcedaf473c",
+   "t2.jsonl": "b810a3714a5eace14b26e4c0aced05ab9196a8b4c62f86168012035793d6d330",
+   "t3.jsonl": "1afa5a75c2097b6cbe99d876d163eb259b3d6de2e01eab844878540be77fd394"
+  },
+  "premise-bird-H-s3": {
+   "run.json": "0692d8bab82f3a99253276061d5f7580235c92302a24e3bf4a59cc79d797bc74",
+   "t1.jsonl": "75626dd52479ff75d2c376095324d6f78befb49b5ce86eb576d2fb5fbdafa7f0",
+   "t2.jsonl": "e21ee2b52f157c714edc86f84522b8fb3685bf1ca3a1c40177fc3f05bbcf4f89",
+   "t3.jsonl": "0106dbe4b25246d8deb0a9326cab41af4d643bf9fae06cc1a3d719c4d9c8ac78"
+  },
+  "premise-bird-D-s1": {
+   "run.json": "b843fd0ea6cfd5999439463f070601e09794a1c5981462ea43e9d7a69deab2b9",
+   "t1.jsonl": "3f8a3cbdcd6f1388c3e6afd1048ca65dc869cad538b567b9493df4e74b862562",
+   "t2.jsonl": "b3c8984a507d0657a36eecacb0bdfb9576f8222cc452f0d44609420e1e1757dd",
+   "t3.jsonl": "25758ae41f85e72670ebda6c2c1452281c10b3e034b20353612dd94c531eb61b"
+  },
+  "premise-bird-D-s2": {
+   "run.json": "809c65e58be3ba2b830ee03ae74652150e63b4220fb0ee120d8995ba08b6ec88",
+   "t1.jsonl": "f8c799b879016314994459f16664e36f1b484711584f2698268f1f4d5af3dc7f",
+   "t2.jsonl": "6393b08794bb37af4eae97073af39302f4c30cf20e49ffab0f3aa74c11e8dd4e",
+   "t3.jsonl": "6e8a74cbfa9c9f54d13540c21cf43e8337380b8112864ee25a488ae72b691ba2"
+  },
+  "premise-bird-D-s3": {
+   "run.json": "437e969b4fdc2380690df7f2bc6503828e93103b32e7e5cf846f9df35079e713",
+   "t1.jsonl": "f9cb3148583cc23ac40d7f8fa7330a65b346a016d43967ec74858c1845c2b07b",
+   "t2.jsonl": "288ded95d52702c83baf71f7054d9d4beb9c8589e56cf751f8582ed302176636",
+   "t3.jsonl": "357b697750f65d472c285b753139c8281650b640a81f4322f1bb62ffc8bdc9d4"
+  },
+  "premise-bird-E-s1": {
+   "run.json": "ee297b4545904294c4352c0e0fc7828e815cfd65a817364b523093dbe69db0fb",
+   "t1.jsonl": "adf83e3b705b6aa62e68a68ee911974f35699ade7adefad4cc327fdb6c05acb4",
+   "t2.jsonl": "fe6916d85e7b9f6e1c43d30bded682c3741485c7cdf381610f16c4cc228f3bcb",
+   "t3.jsonl": "12d51066487fa6f8af0368f921db64e402c7bc66fe2ad07bcc7e382760271bbc"
+  },
+  "premise-bird-E-s2": {
+   "run.json": "2b462a1b99eeeaa324dc3292262db6f44970e6d9b59254e9237611737f44d996",
+   "t1.jsonl": "b84b6b83e3b6183884c72342ff877d7e799eb4c89a680ed604b4c12e97dae9cc",
+   "t2.jsonl": "9069e3f7565b40750049f5cf7cb596e3c4cec7c3f409d97559914488886a2621",
+   "t3.jsonl": "aa582ca1ffb2a109f7b1c5664c5555701a88d1f849e6d9f21a16e2b34ddc469b"
+  },
+  "premise-bird-E-s3": {
+   "run.json": "e675511bac9d8a8a66545fb965fc57bcb72f550b1a74b52907dd978ac2ba94fb",
+   "t1.jsonl": "bae273aa19f7a7b935ecb153f0864e10b98388e1ea4fb20519aa6f7982afe878",
+   "t2.jsonl": "d77180b87179d704008d5c23f8f1279036de9093942baa1dc768f6715f0a242a",
+   "t3.jsonl": "92f8ad31dbce405a7e8a040b24407395ece2b3e991dfc8ad776bdd5afce50780"
+  },
+  "premise-bird-F-s1": {
+   "run.json": "e2038368acd5ed85ef8c2addf9de5637275e872e54d379b0c57af19e4b5a0d2a",
+   "t1.jsonl": "4bf8266167548a34b743ac7e5a6ee7c86c82ac1155f26e39d73b45694084dc67",
+   "t2.jsonl": "f289e7aa4bdcc7ff7cf363df1a915642fa32841d3fc6a67a91a1e7c21f0a498e",
+   "t3.jsonl": "0f2ed76a4abd119caaf2c58190d9caebb9953b36b43843d76e4dce2ec5a334cd"
+  },
+  "premise-bird-F-s2": {
+   "run.json": "579fdbd4c4b8c3db636460acf3aafa8fcae036324156c1aba799a998b6aedcdb",
+   "t1.jsonl": "4284bd3cf89b738bf922cb84e733de74821fbc4dbaada2727c96d3607e16d4ab",
+   "t2.jsonl": "a60d81fb8e1e9f74637b1a08410d76fbc2648818f067cd42bb79cd81d2ff86a1",
+   "t3.jsonl": "767a4985b95264db08c22895c0d0e1f67a08f8150231ec7a3e31da4cc7cfc003"
+  },
+  "premise-bird-F-s3": {
+   "run.json": "e33898122046ce34d35961200c339c6d3ef344a555250af0e642c70a36ca58f6",
+   "t1.jsonl": "195f1ee97fa7847577817f63afcd654903cfddbaff3327afc133f30047fba097",
+   "t2.jsonl": "5a55f950691cc24e8c055257346e6e49dc0965e07be48ca0d27b05bc29f8b6e3",
+   "t3.jsonl": "7e1b2413d1ca05f33fa5658b2defaa3d34e224dd78e82b86e08bcf45ab275572"
+  },
+  "main-bird-B-s1": {
+   "run.json": "a1718bbcc165d4d159adeae924150690c91a53f2d0650fc915b264d673dc7c23",
+   "t2.jsonl": "4e9b6fbd011963b45cfba27549a0a6a821b8266a5a231d163e9eb139f2ee1be6"
+  },
+  "main-bird-B-s2": {
+   "run.json": "171ad5edba32859000d51a57c695e73d51a9f16f9b7d6cb654f2053e5aacbafe",
+   "t2.jsonl": "66a33cb6c8ea98cf50e9dbb5078eec6af7fea52e9f0c91d60aa72f0508c41af4"
+  },
+  "main-bird-B-s3": {
+   "run.json": "48e69020791f3c484f4bc703f41bc53fb1d95e75c1df152919d500533f74fc6d",
+   "t2.jsonl": "62ad6166224ee917712266a8dce0ffb697c17c26bfd2b78eb5c69872633fc856"
+  },
+  "main-bird-C-s1": {
+   "run.json": "dfc1225f16c463666748bed3f7a179123037f9e66e0e0bd60b70f9f10947fea0",
+   "t2.jsonl": "16044dcc20cb6233fded92be0d20b6dffa333f1b45945e78de43a02bf7998b97"
+  },
+  "main-bird-C-s2": {
+   "run.json": "c958e1f41a792aa7c6434155e74830c0650e7065fb41839bd30160b0db39dddf",
+   "t2.jsonl": "ba2bfaff728d642b2f9133bed8e582bfc59e36f7944b95c0189a43f900d6b2aa"
+  },
+  "main-bird-C-s3": {
+   "run.json": "21f5b598d70695d0c32454a0e3751ec72e1803ce89618eed63734e7e7b8a7765",
+   "t2.jsonl": "4d325a4edada1d686652b1876cd185935a0809bdfe963414db4dc63907764f19"
+  },
+  "main-bird-D-s1": {
+   "run.json": "761deda039c00a3897666978c4ae61b028c4d294cdcc73c67680a0c6acbacb71",
+   "t2.jsonl": "e86563727077af900c893263463fd4d8a8c7f04bfb2ed3fe49f101569821a2b1"
+  },
+  "main-bird-D-s2": {
+   "run.json": "3b3ca31d99231fa3735ab898158ec80ea671043fa28773c163a4bc133902db9e",
+   "t2.jsonl": "ec7cfb5e593368bbd46f33fb377bb02c343411f21c06e51b6501e8828469300c"
+  },
+  "main-bird-D-s3": {
+   "run.json": "8983403e41e4059d5e44072af25134d028dc00adbbda2b13089c67912b1abe8f",
+   "t2.jsonl": "73a2926100003d69e3a6b98def4cd5cd33f689cfbbd10d5979b28d1e4897882f"
+  },
+  "main-bird-E-s1": {
+   "run.json": "df4ab8cc0f6aa1c72f1210782fe478a8be74aa20d221e1c1c98b3acd9a74e2e0",
+   "t2.jsonl": "fd9b0b57b37821c77a1a9a2c558c8b7f19544ab8b376a431455b24cae1d45c8b"
+  },
+  "main-bird-E-s2": {
+   "run.json": "cfc275099da12d0d7f84be0f9034e8c40c041b292b65ffccd4f90db2d507b0c2",
+   "t2.jsonl": "6ad9696719a965609bc856cc0cdd5ebdd0be45cfec5d63e704a41fe8d4a1ac5d"
+  },
+  "main-bird-E-s3": {
+   "run.json": "b41be4beda73dcfab498d9633127632a24ace73e6f7e1fb252ee9861b76889df",
+   "t2.jsonl": "e6c953889676e435412b7b7deccf3410a4fc82fbb52d7630d1ad7c77218dcd04"
+  },
+  "main-bird-F-s1": {
+   "run.json": "94a96c697604c8974f679ef9c1746252e60166a3ae9cfa6a7faf4f5db2fe7127",
+   "t2.jsonl": "d3bb7f3cbc28469d7a5633b8799c4b9882a00aecea7bd9c7f9d4729647c09b6a"
+  },
+  "main-bird-F-s2": {
+   "run.json": "ce958157f0567402f61c2ecf8b17866986a6c40a6e26b988dbbf913eba1406f8",
+   "t2.jsonl": "526fef5230ecc9bfad91ddddc42ca3c016b0895038837b41478a3e527369b101"
+  },
+  "main-bird-F-s3": {
+   "run.json": "271b2e12d3faf44cead06163b6b572c174306d82fcc10dce96ea9fd3a6c6b226",
+   "t2.jsonl": "bc45ff003b577a643dfe51983f7f0c2bb4a71feccb089511db3350b25b501b4e"
+  },
+  "main-ssb-A": {
+   "run.json": "db7aa374bc624c805d732e64916226d30ea3e20f75aa77b551721f5dcf3886a0",
+   "ssb.jsonl": "fa7327bd6b5f8bb56804633dbb156389ae1115ae69ec1d622fb0ea1aca7afa5d"
+  },
+  "main-ssb-B-s1": {
+   "run.json": "ec8a2749e192b5a78a8292938ada1e45aa01187009188c35ba176b74f1317678",
+   "ssb.jsonl": "4eeb1aeac6d95e326c8f55161cb5da82f1e17485ee103260f3545811f9f5ca78"
+  },
+  "main-ssb-B-s2": {
+   "run.json": "62e899238792f0e2f83f957d1d99e366859e637580b3674090d14c0be5e392f0",
+   "ssb.jsonl": "763b8f49deded905c32a4f1fa90bae2f60e3fc494170b4998b5b2df1dcba16d2"
+  },
+  "main-ssb-B-s3": {
+   "run.json": "80fb0e3a96d9a16139c5f4d9c09108958ef1f28abd2d9ea3378f23b27a2b427d",
+   "ssb.jsonl": "8488e21bdefd6289a0e3492b07c23f97d66931f2a8f68d416b50e40ba1a314b2"
+  },
+  "main-ssb-C-s1": {
+   "run.json": "c075ca9acd81c42efd01faea3ca6a91feb8b64e8bc8e24ce1b5b02b4c617f51a",
+   "ssb.jsonl": "ee1ffad397c51c81ff3e2d5cc84968a8f950d8da06012aa2bb5d1d9b7b1869f9"
+  },
+  "main-ssb-C-s2": {
+   "run.json": "8bc9616eca1f1b9c92f1fb978a154407253371c09a9f92502eaae6818d8257de",
+   "ssb.jsonl": "89f51d36e9c2a2350a478f212eb24adb724c4865cfec100221e1923db30332ba"
+  },
+  "main-ssb-C-s3": {
+   "run.json": "55ab9ea3ef99d8845f6f6ae118573298df1d5ad90e3b54a4a5ac03e018e7a5f1",
+   "ssb.jsonl": "a8bd655761543583ad2b7493270e296fe96ff96fc20e577274dcb97a9ad1462f"
+  },
+  "main-ssb-D-s1": {
+   "run.json": "8b0203f4938c6ff5ebe745ec8b373c122da80ba7f4c5ef312b1a6e1600de78a7",
+   "ssb.jsonl": "000653649a08c218d36a4a4020ddee840003dbdaebed77f90af06365fe0d794f"
+  },
+  "main-ssb-D-s2": {
+   "run.json": "eea6517b95036ade4043ed61ee0782604f3f5057183c7003cfb9ac4079aff485",
+   "ssb.jsonl": "15dcf46aaee525cc157012bd021915550df63f95689633a8460baebada15588b"
+  },
+  "main-ssb-D-s3": {
+   "run.json": "e5b98899d45bad95c15d1f13e4934e14423ad2dea87ebefc9e46f98405b6adfc",
+   "ssb.jsonl": "4d47eefdedb566a112f9fac6f4088ab1cc10d1a54e91e045144681032406acde"
+  },
+  "main-ssb-E-s1": {
+   "run.json": "c39e1f63b1c74ea3c8419be9484357090f3482fb7775d9801709385b073897f3",
+   "ssb.jsonl": "03c0d410aacedd3d7222882683f016c2b44ae8f357cc4ba07567c65810d64d7c"
+  },
+  "main-ssb-E-s2": {
+   "run.json": "3bf2483b597cf18796fcbe4fc55160a1489531df5d111990dacd237697d1c2f6",
+   "ssb.jsonl": "d7c883091078a8b20244928a4dfa4a1b2c74fcda316e77883f5898d75aea2841"
+  },
+  "main-ssb-E-s3": {
+   "run.json": "cbab3b5e9546a9ce321cccde35f58eb99f7942f9d271d93edd3f23b8679cb7a3",
+   "ssb.jsonl": "bf12a06d05ec15ea29c578043213442048338d28b6e939fe2c6976184b4dcf4e"
+  },
+  "main-ssb-F-s1": {
+   "run.json": "4dc03076608349daf4261eaa37396282c2b974b613fac8efa1322a18b87fe938",
+   "ssb.jsonl": "ce052c3cb090d1b8feee9b6a2ed0e9114721f55dfd247d80c5d8f98f92674f2f"
+  },
+  "main-ssb-F-s2": {
+   "run.json": "89657593366d0dd1bb3c5530541bf9bdf586e5eb551c6ba7f87ef4a3ee99640a",
+   "ssb.jsonl": "f3c5b3d0f122f2876245b31d87e936d65095359eabb38277461f0e111d7f1c3f"
+  },
+  "main-ssb-F-s3": {
+   "run.json": "fa89be92e520244b3c176a441bb17eb4667f1fcc27dd890a7a59599b8c5cbe5a",
+   "ssb.jsonl": "24d8bd6257c60e5fc74cf42219a579baffc14dbfc4b205cf7cbb0b8c5df1ac68"
+  },
+  "main-bim-A": {
+   "run.json": "8e1db48d67e2ff6d50ab5af6827adb6876733e75cc7d175081703fa82a3ad3ea",
+   "bim.jsonl": "d70ea806f77b5644b2cd1bc17f5fe6aed5321cbc7d3c47959d9e9570121d1c44"
+  },
+  "main-bim-B-s1": {
+   "run.json": "39e3f8fcd23d521b20ed5b4163dbb3cc8c2db39e98556fd0286fc226e89bc5a5",
+   "bim.jsonl": "d01764de2965b49c88135fc13ca42c642efea8e95a9e04ea5fc2de06d22d30c6"
+  },
+  "main-bim-B-s2": {
+   "run.json": "344dd1471c0b65ce0556190697ab54916b8e918552cd87f6277e1c1b1e98c204",
+   "bim.jsonl": "79d7893bdcf903bbfa2def1bad9362512f00f3d4d5db7358b24d665b84f32eb2"
+  },
+  "main-bim-B-s3": {
+   "run.json": "ff8a6296b9f1eeaecdce976b7bcc8f8c7b457c366231da7ac30bb3b6917df919",
+   "bim.jsonl": "93078277b05e2695249c5e9ead4bbc1e979649b1d8b37ad91843915ed1c7022d"
+  },
+  "main-bim-C-s1": {
+   "run.json": "2898f555583e2a941df1867a86fbac400c1e5ae9fa6ed0a6a10d1311306017b8",
+   "bim.jsonl": "9bdc72d71048f6c647c46498ae22bd929994991e91921fcfb13e816c0b4d7302"
+  },
+  "main-bim-C-s2": {
+   "run.json": "b6724835c94f4a991a8dcbd5a696ad58bcfb901b0e91000377119f2b9126fb39",
+   "bim.jsonl": "06ddd9ddf11ffb6f1dc4c300aa741355b5eb0b3c009bcba390f9672963594e57"
+  },
+  "main-bim-C-s3": {
+   "run.json": "10faa9875422700c2b531078eef02c30f8324dc7f038268770d8157b2fb5f910",
+   "bim.jsonl": "4fa8bc015c0c978c1408157f88d74f10c921a6379b6831d5c964b4ea8782bc4b"
+  },
+  "main-bim-D-s1": {
+   "run.json": "b5f791a4d5b0dbb504740143d52fd7e71667319daa5993192aaef4ac65e69eab",
+   "bim.jsonl": "43cdd875c2cdc6036d2f1874e4cbf166b70e53cf159cbbd3776216facd08930f"
+  },
+  "main-bim-D-s2": {
+   "run.json": "d0c77d5ea191700e53d5eb4b3ea9004d287bf40ba3b334c2c2fc56511f7604de",
+   "bim.jsonl": "96d8faa11524eeaf4c7470fa0045b76a136de80c9e9fe13baf38e0218e361688"
+  },
+  "main-bim-D-s3": {
+   "run.json": "d420f769b3fa9eff54c9b97143f9e397761db73823691f4468cea2b78cb7b676",
+   "bim.jsonl": "6a22baf652d6c3635b3f6bb80bfac521c5bb19c1388ac13c8d5360d703b3f8d9"
+  },
+  "main-bim-E-s1": {
+   "run.json": "318a44f56d86bad84487bf616493abcdc223b940b22b5c0e0dd3aae935124cf9",
+   "bim.jsonl": "8ecb60af8bc17999d24fc5dc834b3b2de78dcbbe0f9a55b61dc045f1e59cda59"
+  },
+  "main-bim-E-s2": {
+   "run.json": "29fe13d7c784bda905b6f7e463cc35e0efc8365e5385de15abb2f6e3a9c18c31",
+   "bim.jsonl": "ccc4fa4e01c246519f098bb61423ed68e320cf32833fe69727981ed90a8f5685"
+  },
+  "main-bim-E-s3": {
+   "run.json": "797b95671801e57b9fe243d29b81e4c8d7897b9590d77da0f2eb140d3f2e8ca3",
+   "bim.jsonl": "989881a6425ae85bdfd5bfd88cd7b43249de152d963311c0fdf559c573862a77"
+  },
+  "main-bim-F-s1": {
+   "run.json": "a8db5b524d69ef727cd922944aa7fcef195b709df11014232eaf07dad67f367d",
+   "bim.jsonl": "e9449aa873f04eed09ef83352f88ec73bfdfe0940fc355493b131a0d8bfaa190"
+  },
+  "main-bim-F-s2": {
+   "run.json": "3e2a195d1a4d5ceaf7b70c9fd7ce78d5f4eceec9c1a94f68331d2a08345218e9",
+   "bim.jsonl": "619c53d006dc3839c10f3bcaa1039346639a3f0deebe566a9af9ae179cc93b63"
+  },
+  "main-bim-F-s3": {
+   "run.json": "67918bc2add0543ceb2e56116a71fa0e85205e4df81e7fef902373c0e0b5e7c4",
+   "bim.jsonl": "7e915700d6af4e1e58393b0d353329ff7f57640a726e6e7374a39e6c4b1e635b"
+  },
+  "main-dab-A": {
+   "run.json": "f9990e2309789dd2fc87dfd8b19067a613e334f9c13d4139a353034d27d0797b",
+   "dab.jsonl": "04e92a942529cf86ed8b5323084b9c4d27bf05befc772dd6859d9c9c60bc910d"
+  },
+  "main-dab-B-s1": {
+   "run.json": "5a8b445cde743027ae6c5d6ce28c6f004bf1fab4315375872ccd31c70ff29b6b",
+   "dab.jsonl": "707dc59bc135934c58516721c6ca83cb5218a417a728967e8da1cbb5e4a32506"
+  },
+  "main-dab-B-s2": {
+   "run.json": "e0fb824c470a3083a6cafcf2aefb3b94202ce8956d60bfd39c30aa0e7e522048",
+   "dab.jsonl": "bf3f5ddd74835a80a9c2a70b1ca17d035e3e9e43ff6bf56f5d1070a0f64f7f66"
+  },
+  "main-dab-B-s3": {
+   "run.json": "618a4ee877f90a7d0b19a7865e40236a5c37e593c21304a9175c731f8d25ae76",
+   "dab.jsonl": "19b0cb2f3fb61bbbfec4b05fa27233579b5c7b99cef2f59964aa9139434dc24f"
+  },
+  "main-dab-C-s1": {
+   "run.json": "013f47bf91d30c41920d66f5548679b053f77fc3428d9ff3e2bacdf256a4522d",
+   "dab.jsonl": "87cc7817f01f9391d394b66c8543292a2d01e0a03ca3f4537451427bb5050de9"
+  },
+  "main-dab-C-s2": {
+   "run.json": "9bd5130eb8df173e8e020701c0b52ceacad38339e41a05e95c98b4fd435d3ac6",
+   "dab.jsonl": "f2b68800719de9cdda18d124c0a5ed287b95706fbd25d03647804724d39d592e"
+  },
+  "main-dab-C-s3": {
+   "run.json": "914b88bd61838e34e80ac398f9d7eed8ed05cb33e79ed13d024488714d99df23",
+   "dab.jsonl": "d15f76595d9deb83d1fdd498d18a4899aaf7dbb402481f2340b780a24bd056e1"
+  },
+  "main-dab-D-s1": {
+   "run.json": "cce5e2f5439d9e600a4badf27391d155c403be8dfe2cb6c2616bfb2625946638",
+   "dab.jsonl": "52867723e824c564aa5cc6db5b6c4390e479af51cdcf04a74028ce53d9455626"
+  },
+  "main-dab-D-s2": {
+   "run.json": "efd7f65383aaf3c5197eab9cbc85d987ae8cf2ee0498938ba92cdb381c2933db",
+   "dab.jsonl": "56671e073ce676814dc6523c388fc9378bfa24ce16736738d41c39235011211a"
+  },
+  "main-dab-D-s3": {
+   "run.json": "9a3576eddbc39ef3a32c54e4d699028a030cf746148f6394b6cca2af4193d983",
+   "dab.jsonl": "68a69ba20e9ebac31781cd531363e8596719f3205e0d507f7ee9ff360bcb8123"
+  },
+  "main-dab-E-s1": {
+   "run.json": "6fbd97dcbc37c82a3c2350eb5e92bd07f005047bd0d2fb6fc91b728768f962d8",
+   "dab.jsonl": "29c7c0b3ced5845307d200e152783d877ebe9c075ca52923391c07730fec468a"
+  },
+  "main-dab-E-s2": {
+   "run.json": "e1150eaa890f2aca0dcb7566962acc723f38df97884fcc6417ccbd5d619dba9c",
+   "dab.jsonl": "8edb934913f710b3be0565936a66a9f0719ac7a8da0decd8b64b080dcc8ffcff"
+  },
+  "main-dab-E-s3": {
+   "run.json": "1a75eea70a7d3167e10c0f0ed8095b3f38ea95b6bf887bb0887e86fa540d28d3",
+   "dab.jsonl": "e9b3040250b2c839bc3fce750fe5f6036d32187e42955e4735bfe4d4e53358ff"
+  },
+  "main-dab-F-s1": {
+   "run.json": "465639e56f17609b273d172e78d662404b675de7c780c7e2742f403be7361241",
+   "dab.jsonl": "ee4eaa8f733c8802a213b40c15d016d1049c7a63cd3346a69d917a9970924ec7"
+  },
+  "main-dab-F-s2": {
+   "run.json": "24f33cc9784f1fb5e09202e1a6cc00ec8f93020acde3320d22e8dea876686bde",
+   "dab.jsonl": "23ee4582dc479c6ad4404c6902e32069cbec9f667cc3114214030665702656bb"
+  },
+  "main-dab-F-s3": {
+   "run.json": "70dd2cb6a14ff67805914bd39e6abad2e8a5271c40c61060c08212e7d39025d7",
+   "dab.jsonl": "4bec1986bab8739b30a2ee225d1c4b6d35e8c980aed4b060f7a24a64d67e9125"
+  },
+  "scaling-bird-B-n25-s1": {
+   "run.json": "198233bec54e449a0e194be70ddc0ca62cd79c2739d851f0ed775511203bef6e",
+   "t2.jsonl": "7be8c2e5eaecb9d6a8bde2e540462dd42f03f6a01c9393e7206294470a60f4ac"
+  },
+  "scaling-bird-B-n25-s2": {
+   "run.json": "7354577ead1442c17e35537c8376661e5b05a934d947adb78f36cfbdf5554a16",
+   "t2.jsonl": "602d8aad77a3f0f7577fa30dd18fe7fa06d45c74f796de0c1ca296bdded90dba"
+  },
+  "scaling-bird-B-n25-s3": {
+   "run.json": "7515d6f316513a3e802abebf0a195bee1ee7ba7962309051f0963db270e038af",
+   "t2.jsonl": "e5a78a7e5a53a5bf5e4fe859de1aeefabe5bb1dceeb8d0318c89e16ffde13107"
+  },
+  "scaling-bird-C-n25-s1": {
+   "run.json": "2c99a7158bcc0f80e11368b3081ce8500dd810800ce1808af495559016b52f5e",
+   "t2.jsonl": "73eae909a7c2697fdd7be7126e33471f4e0548ddc63847db6bf5b8e7d542d59b"
+  },
+  "scaling-bird-C-n25-s2": {
+   "run.json": "4c5d7640af6d47bded0df823ffcfa68b2a31a419fd24ec46feb751fc67f36698",
+   "t2.jsonl": "0aa1bcb961784d4f2374d88dafc31e0d6cbb3dd00a5b6c1d497348662ea305a9"
+  },
+  "scaling-bird-C-n25-s3": {
+   "run.json": "531078534cc7a14476dac540fd1c8c84aa54aa7d30137b8125058302f770e992",
+   "t2.jsonl": "bae4235f909d88b39faa81377925c9e2064b6b100c0e38afd2779983f544ee20"
+  },
+  "scaling-bird-D-n25-s1": {
+   "run.json": "b64ee3242fb7e5b872a777a2d8ba985937bcbd0fe5b88786ae7e714208c8f821",
+   "t2.jsonl": "7dc3e96d58fa22c9263181bf522ee04e434c3ae208ecbf5be56d58e2fe192ee0"
+  },
+  "scaling-bird-D-n25-s2": {
+   "run.json": "19b8faf7f6c35dca033460f906585879fcc2781297c1a5ff92c535727a633832",
+   "t2.jsonl": "d7f347aa686fbd45566eefae273d3c2246e804102fe0eaa91ff53fc9be87f6bc"
+  },
+  "scaling-bird-D-n25-s3": {
+   "run.json": "a844194ec8f02bcf3cfbfca9eaa49f22bd19b81a20fdf34aeaea3559c7aa0b3b",
+   "t2.jsonl": "560f70731b40a81c0f80176f17dc9304fad3636274a1e9000f5029f154f2b038"
+  },
+  "scaling-bird-B-n100-s1": {
+   "run.json": "c58c2f27bec936d64d4900c802ee692aba342a37a28247d6002e83a9f81cb399",
+   "t2.jsonl": "4ef7781211a267c5ef875bde3039816abafde935d8fb7366ffa3f661ffe7ead5"
+  },
+  "scaling-bird-B-n100-s2": {
+   "run.json": "bbafdfaac93262f8f88679d9d7a9663c2bb1ea200d0a270195ac91f8d878c3ba",
+   "t2.jsonl": "c748ec1cc08d0258d69e49a6213b42ecdc434daf8a6c1c9863eb3234eb3805e1"
+  },
+  "scaling-bird-B-n100-s3": {
+   "run.json": "4e109dfaf947de684710f1c56529c1a68ed8f3339960e1f6de04da7cd0a59afb",
+   "t2.jsonl": "b1bdf7ff1fd1ba4c3d5ff451c6d2bac823555106188d1b00d67cac8f9871d2b6"
+  },
+  "scaling-bird-C-n100-s1": {
+   "run.json": "6e090f8e435842cbabf68eb2e68dcdaa6afcc7008567181a7b0ac41c5797d378",
+   "t2.jsonl": "4872fdfe83a833681984842880acc297ee427daa97f7ed4131f0ed49c3c8ab48"
+  },
+  "scaling-bird-C-n100-s2": {
+   "run.json": "6eca6293992e3dad3eaa7be1c25dae49da29eb70bca479398599ebb9230f7330",
+   "t2.jsonl": "31db5d07174fff01183c526aac60523b07cd8be2aec74ace983bdf5e24444bc6"
+  },
+  "scaling-bird-C-n100-s3": {
+   "run.json": "299127d5bee5a9b4f47ac8d42fbffc319c5c6a98713ab0521c14af5d72bc1c1c",
+   "t2.jsonl": "3c88a70d29b18515d634edb47b15d6a86b2ac08034fe552be60878108cbd32d6"
+  },
+  "scaling-bird-D-n100-s1": {
+   "run.json": "f785b85b2e86d474b79820db8d528652ece1bfbfe047eb843be55a0325506af1",
+   "t2.jsonl": "8635bafd8eaf12ec49991a845415bc58cd1bb4d9ad355970c1d9d784b14e6a01"
+  },
+  "scaling-bird-D-n100-s2": {
+   "run.json": "44ca1ef368d64c20fa4f13354e33d885118efef81e658ec8498c34ce42b9af33",
+   "t2.jsonl": "aa05dd853a73ca8e308f5d0d4f86a5f413d87a276662748c4abbf56395ead9a6"
+  },
+  "scaling-bird-D-n100-s3": {
+   "run.json": "94d206b611a8b2ed363f03329ee3ba06185cee03df977faf6bc1695c92355ad4",
+   "t2.jsonl": "5bf8c73cbeb2f580a9038a765a52ed4894846b993b8231ff05ba8324b7607bdf"
+  },
+  "scaling-bird-B-n200-s1": {
+   "run.json": "c3dfb8e17065a16d40f9d447d28f7d9cbd78fe4b0a1fbd375f39dcc026c24db5",
+   "t2.jsonl": "b12e856dd6a858ca322b34263ce8782bdadf239c54fb46d58cd3dfe6e8524c91"
+  },
+  "scaling-bird-B-n200-s2": {
+   "run.json": "78b7390acc747217b09576192fecd96f9f85f6ee594a2f7159e61afe78f78605",
+   "t2.jsonl": "62928e9193e055026002a4233e89bc07a512c981fa65abca6f953db3f9dac266"
+  },
+  "scaling-bird-B-n200-s3": {
+   "run.json": "d178fd973086a50be640bb288540381d0b4cc934a3ca1da528cdbeba2b79d130",
+   "t2.jsonl": "eec7edc28c3de842cbc93fde2cff2ec16d643eb7d29d498651c998f05f947008"
+  },
+  "scaling-bird-C-n200-s1": {
+   "run.json": "a5b7bb2c9c37c5d669146c175cd08dbcba1b7edccfbe78eb7552110cdfa710b2",
+   "t2.jsonl": "28c6d6b9a0aaca11d14ca3abb5fc59cf2aa4a38b44ceecb1bc49bb3a3427bf4b"
+  },
+  "scaling-bird-C-n200-s2": {
+   "run.json": "529e0449ee3f6fb742c4fda40e72d8fb186ff1fe38eabd97fad0d6e5c857d806",
+   "t2.jsonl": "d4adfbc18e3f3efa87b833c2433a8ca02f5c5d43e23dd97e83a2570dedb78459"
+  },
+  "scaling-bird-C-n200-s3": {
+   "run.json": "d188e2fff43cdc0483d5674344a4eea4421d83c84defee617d1db800883077a0",
+   "t2.jsonl": "49016d5a64d6486be58d4b3770a95d4b5ef314a4a8a2f663dc0224ebd5b7d6c5"
+  },
+  "scaling-bird-D-n200-s1": {
+   "run.json": "b5030d34c489e8a86dbf3ef9ea5b74a9127295043effa71439028761a3690d2b",
+   "t2.jsonl": "fbe5797d5f63d7eb933114b5508f7d0327b4b73436ef1846b077fb0fc8875459"
+  },
+  "scaling-bird-D-n200-s2": {
+   "run.json": "e56561d02f7ff3563e0f8065793d556951185b074972deb938f0f0d647a57f0f",
+   "t2.jsonl": "72fbba3e092497e28b17bdeda2c67f9dbfe1af14fb84da82b45d1f5211a7d475"
+  },
+  "scaling-bird-D-n200-s3": {
+   "run.json": "0538d14833a6d1e36bc0f9572a0d15436ac837bcf0c051d7fc97e36bb2d71810",
+   "t2.jsonl": "b7cd17abe06db4533ef1312f798301cdfedce93203056f57ef2a4cc4adae7dbb"
+  },
+  "scaling-bird-B-n400-s1": {
+   "run.json": "0d6e5623d6285295da63fcad12bfdcd6839df9a79bca5a9405f7f33e0b3adffd",
+   "t2.jsonl": "1b4d09a7bc16b1490d631d23d290be7486c68c8640e61b67da799c7af21370bd"
+  },
+  "scaling-bird-B-n400-s2": {
+   "run.json": "b45ab3cf21283aa52bd50203cee8b930fd09fea721fcf29be47430a92dac97e3",
+   "t2.jsonl": "ab514e88dd4394f4863fc670ddc9176109fdc3c3f8623c3e712708931193549e"
+  },
+  "scaling-bird-B-n400-s3": {
+   "run.json": "8601406cfa542e7f1d25feca7fa3496892e0473dbbf4fc1c4b023ed7da9d234a",
+   "t2.jsonl": "1efeb7da9e52dc69af6f11d384e6757bacf3b618715549a6a2f9ebdc99de517e"
+  },
+  "scaling-bird-C-n400-s1": {
+   "run.json": "aa34c836e10e416e36b1c6ee22b909796aca00fd47ad70523973216075e205f5",
+   "t2.jsonl": "515f22541eb8b2222abef52f22420fc60c3312b1d54cb80fc39dc30a7e2cd37b"
+  },
+  "scaling-bird-C-n400-s2": {
+   "run.json": "b75019b1c9102402e7e9884c8beb2493b213d46696c0f0a81f336ee92c179392",
+   "t2.jsonl": "e96d6f64577d2157ddba0c1a66c39f7d7c79be5e89ab681bc356105f8a144f9e"
+  },
+  "scaling-bird-C-n400-s3": {
+   "run.json": "5b42b4410e67ec05ba0076a106de56d528ef337cbb0b56b6a40167ea6addb7f5",
+   "t2.jsonl": "842d4754dc5a784a8101346a4932494e8d858700613dc167fe7e9cc2e51a5fb5"
+  },
+  "scaling-bird-D-n400-s1": {
+   "run.json": "5cc037919a6d1be32b4f68ceb9099e1e536ea039a6338927b53d5da48dfe418b",
+   "t2.jsonl": "988a15ef4ad2f1e3063d4ab23d3441f4ebfc285968c82e846acb60fd373b39a2"
+  },
+  "scaling-bird-D-n400-s2": {
+   "run.json": "2fcb42fe1a75ac0b171c022a6e357bbfe0a7dcdc67d8798f4f892bdd749e6b95",
+   "t2.jsonl": "1ee757deda00a5956622c68fe65f3334cf13089335b99f686a551616c1d02ec3"
+  },
+  "scaling-bird-D-n400-s3": {
+   "run.json": "24d5947e8f4ad861404941369e51c714d9a4e9dc3acd1d4b57d6687e80a692c6",
+   "t2.jsonl": "081bce9f97c5e15b4e42498b282917914e6cf13f4cac4e417bd7770ed5d1f80b"
+  },
+  "freeze.json": "afc00557216fc0a8c0a9add946933da69fda430e7099c4caf1b806bc16aa0800"
+ },
+ "trained_assistant_tokens": {
+  "premise-bird-H-s1": 248736,
+  "premise-bird-H-s2": 248736,
+  "premise-bird-H-s3": 248736,
+  "premise-bird-D-s1": 2763184,
+  "premise-bird-D-s2": 2763184,
+  "premise-bird-D-s3": 2763184,
+  "premise-bird-E-s1": 2763184,
+  "premise-bird-E-s2": 2763184,
+  "premise-bird-E-s3": 2763184,
+  "premise-bird-F-s1": 2763184,
+  "premise-bird-F-s2": 2763184,
+  "premise-bird-F-s3": 2763184
+ },
+ "results": {
+  "sets": {
+   "t1": {
+    "arms": {
+     "A": {
+      "n": 1534,
+      "score": 39.960886571056065,
+      "runs": 1,
+      "per_seed": [
+       39.960886571056065
+      ]
+     },
+     "D": {
+      "n": 1534,
+      "score": 47.696653628857014,
+      "runs": 3,
+      "per_seed": [
+       48.23989569752282,
+       48.30508474576271,
+       46.544980443285525
+      ]
+     },
+     "E": {
+      "n": 1534,
+      "score": 41.76445023902651,
+      "runs": 3,
+      "per_seed": [
+       41.65580182529335,
+       43.285528031290745,
+       40.352020860495436
+      ]
+     },
+     "F": {
+      "n": 1534,
+      "score": 47.131681877444585,
+      "runs": 3,
+      "per_seed": [
+       47.65319426336376,
+       47.52281616688396,
+       46.21903520208605
+      ]
+     },
+     "H": {
+      "n": 1534,
+      "score": 46.58843980877879,
+      "runs": 3,
+      "per_seed": [
+       47.06649282920469,
+       46.87092568448501,
+       45.827900912646676
+      ]
+     }
+    },
+    "contrasts": {
+     "D_minus_A": {
+      "n": 1534,
+      "est": 7.735767057800956,
+      "se_item": 0.6537148150171642,
+      "s_hat": 1.028149302189539,
+      "s_use": 1.028149302189539,
+      "se": 0.8830100349961321,
+      "ci95": [
+       6.005067389208538,
+       9.466466726393374
+      ],
+      "ci90": [
+       6.283215550232319,
+       9.188318565369594
+      ],
+      "item_only_ci95": [
+       6.453715775749673,
+       8.996088657105608
+      ],
+      "lb95": 6.283215550232319,
+      "ub90": 8.867432718652,
+      "group_se": 0.4756794501266531,
+      "by_group": {
+       "california_schools": {
+        "n": 153,
+        "est": 9.150326797385619
+       },
+       "card_games": {
+        "n": 149,
+        "est": 7.3825503355704685
+       },
+       "codebase_community": {
+        "n": 50,
+        "est": 7.333333333333332
+       },
+       "debit_card_specializing": {
+        "n": 253,
+        "est": 7.378129117259552
+       },
+       "european_football_2": {
+        "n": 118,
+        "est": 6.779661016949151
+       },
+       "financial": {
+        "n": 291,
+        "est": 8.705612829324169
+       },
+       "formula_1": {
+        "n": 225,
+        "est": 5.185185185185184
+       },
+       "student_club": {
+        "n": 60,
+        "est": 8.888888888888888
+       },
+       "superhero": {
+        "n": 65,
+        "est": 7.6923076923076925
+       },
+       "thrombosis_prediction": {
+        "n": 102,
+        "est": 8.49673202614379
+       },
+       "toxicology": {
+        "n": 68,
+        "est": 10.784313725490195
+       }
+      },
+      "mcnemar": [
+       {
+        "x_only": 159,
+        "y_only": 32,
+        "p": 1.895138647613944e-21
+       },
+       {
+        "x_only": 159,
+        "y_only": 31,
+        "p": 6.301699551930382e-22
+       },
+       {
+        "x_only": 140,
+        "y_only": 39,
+        "p": 1.459824377057612e-14
+       }
+      ]
+     },
+     "D_minus_E": {
+      "n": 1534,
+      "est": 5.932203389830509,
+      "se_item": 0.580642419425362,
+      "s_hat": 1.028149302189539,
+      "s_use": 1.028149302189539,
+      "se": 1.0207217761456981,
+      "ci95": [
+       3.93158870858494,
+       7.932818071076078
+      ],
+      "ci90": [
+       4.253116068070835,
+       7.611290711590183
+      ],
+      "item_only_ci95": [
+       4.780530204259017,
+       7.083876575402
+      ],
+      "lb95": 4.253116068070835,
+      "ub90": 7.2403604181388355,
+      "group_se": 0.577834162391872,
+      "by_group": {
+       "california_schools": {
+        "n": 153,
+        "est": 6.100217864923747
+       },
+       "card_games": {
+        "n": 149,
+        "est": 5.816554809843401
+       },
+       "codebase_community": {
+        "n": 50,
+        "est": 5.333333333333332
+       },
+       "debit_card_specializing": {
+        "n": 253,
+        "est": 4.084321475625823
+       },
+       "european_football_2": {
+        "n": 118,
+        "est": 6.779661016949151
+       },
+       "financial": {
+        "n": 291,
+        "est": 6.9873997709049265
+       },
+       "formula_1": {
+        "n": 225,
+        "est": 3.5555555555555554
+       },
+       "student_club": {
+        "n": 60,
+        "est": 7.777777777777778
+       },
+       "superhero": {
+        "n": 65,
+        "est": 7.17948717948718
+       },
+       "thrombosis_prediction": {
+        "n": 102,
+        "est": 6.535947712418301
+       },
+       "toxicology": {
+        "n": 68,
+        "est": 11.27450980392157
+       }
+      },
+      "mcnemar": [
+       {
+        "x_only": 167,
+        "y_only": 66,
+        "p": 2.8012970087009016e-11
+       },
+       {
+        "x_only": 152,
+        "y_only": 76,
+        "p": 5.393770637838245e-07
+       },
+       {
+        "x_only": 184,
+        "y_only": 63,
+        "p": 6.32185734804085e-15
+       },
+       {
+        "x_only": 161,
+        "y_only": 59,
+        "p": 4.021185437245546e-12
+       },
+       {
+        "x_only": 149,
+        "y_only": 72,
+        "p": 2.430588429037594e-07
+       },
+       {
+        "x_only": 181,
+        "y_only": 59,
+        "p": 1.3444483608777492e-15
+       },
+       {
+        "x_only": 152,
+        "y_only": 77,
+        "p": 8.120197939250717e-07
+       },
+       {
+        "x_only": 139,
+        "y_only": 89,
+        "p": 0.0011275547447593003
+       },
+       {
+        "x_only": 165,
+        "y_only": 70,
+        "p": 5.084314490697184e-10
+       }
+      ]
+     },
+     "D_minus_F": {
+      "n": 1534,
+      "est": 0.5649717514124292,
+      "se_item": 0.5145015875830558,
+      "s_hat": 1.028149302189539,
+      "s_use": 1.028149302189539,
+      "se": 0.9846010403647638,
+      "ci95": [
+       -1.364846287702508,
+       2.494789790527366
+      ],
+      "ci90": [
+       -1.0546969599876075,
+       2.1846404628124656
+      ],
+      "item_only_ci95": [
+       -0.43459365493263813,
+       1.564537157757497
+      ],
+      "lb95": -1.0546969599876075,
+      "ub90": 1.8268364447439107,
+      "group_se": 0.3848352889780345,
+      "by_group": {
+       "california_schools": {
+        "n": 153,
+        "est": -0.43572984749455357
+       },
+       "card_games": {
+        "n": 149,
+        "est": 0.6711409395973155
+       },
+       "codebase_community": {
+        "n": 50,
+        "est": -2.0000000000000004
+       },
+       "debit_card_specializing": {
+        "n": 253,
+        "est": -2.6329399793481974e-16
+       },
+       "european_football_2": {
+        "n": 118,
+        "est": 2.259887005649717
+       },
+       "financial": {
+        "n": 291,
+        "est": -0.22909507445589916
+       },
+       "formula_1": {
+        "n": 225,
+        "est": 0.2962962962962963
+       },
+       "student_club": {
+        "n": 60,
+        "est": 1.111111111111111
+       },
+       "superhero": {
+        "n": 65,
+        "est": 1.0256410256410258
+       },
+       "thrombosis_prediction": {
+        "n": 102,
+        "est": 4.248366013071895
+       },
+       "toxicology": {
+        "n": 68,
+        "est": 1.4705882352941178
+       }
+      },
+      "mcnemar": [
+       {
+        "x_only": 118,
+        "y_only": 109,
+        "p": 0.5955314428768117
+       },
+       {
+        "x_only": 101,
+        "y_only": 90,
+        "p": 0.4694207824747445
+       },
+       {
+        "x_only": 119,
+        "y_only": 88,
+        "p": 0.036800350011999355
+       },
+       {
+        "x_only": 120,
+        "y_only": 110,
+        "p": 0.552979216745102
+       },
+       {
+        "x_only": 110,
+        "y_only": 98,
+        "p": 0.4457122209928542
+       },
+       {
+        "x_only": 121,
+        "y_only": 89,
+        "p": 0.03217260969957717
+       },
+       {
+        "x_only": 101,
+        "y_only": 118,
+        "p": 0.2795872410637318
+       },
+       {
+        "x_only": 100,
+        "y_only": 115,
+        "p": 0.3397005675342433
+       },
+       {
+        "x_only": 101,
+        "y_only": 96,
+        "p": 0.775738716706879
+       }
+      ]
+     },
+     "D_minus_H": {
+      "n": 1534,
+      "est": 1.1082138200782268,
+      "se_item": 0.5295976981588582,
+      "s_hat": 1.028149302189539,
+      "s_use": 1.028149302189539,
+      "se": 0.9925729428898672,
+      "ci95": [
+       -0.8372291479859129,
+       3.0536567881423666
+      ],
+      "ci90": [
+       -0.5245686709756048,
+       2.7409963111320583
+      ],
+      "item_only_ci95": [
+       0.08691873098652743,
+       2.1729682746631904
+      ],
+      "lb95": -0.5245686709756048,
+      "ub90": 2.3802953036858807,
+      "group_se": 0.5682735350345506,
+      "by_group": {
+       "california_schools": {
+        "n": 153,
+        "est": -1.0893246187363836
+       },
+       "card_games": {
+        "n": 149,
+        "est": -1.1185682326621926
+       },
+       "codebase_community": {
+        "n": 50,
+        "est": 2.0
+       },
+       "debit_card_specializing": {
+        "n": 253,
+        "est": 0.2635046113306981
+       },
+       "european_football_2": {
+        "n": 118,
+        "est": 3.6723163841807906
+       },
+       "financial": {
+        "n": 291,
+        "est": 2.86368843069874
+       },
+       "formula_1": {
+        "n": 225,
+        "est": -0.14814814814814814
+       },
+       "student_club": {
+        "n": 60,
+        "est": 3.3333333333333335
+       },
+       "superhero": {
+        "n": 65,
+        "est": 2.5641025641025643
+       },
+       "thrombosis_prediction": {
+        "n": 102,
+        "est": 1.3071895424836601
+       },
+       "toxicology": {
+        "n": 68,
+        "est": 1.96078431372549
+       }
+      },
+      "mcnemar": [
+       {
+        "x_only": 118,
+        "y_only": 100,
+        "p": 0.24951574528641357
+       },
+       {
+        "x_only": 109,
+        "y_only": 88,
+        "p": 0.15399515472928677
+       },
+       {
+        "x_only": 128,
+        "y_only": 91,
+        "p": 0.01479950504548333
+       },
+       {
+        "x_only": 115,
+        "y_only": 96,
+        "p": 0.21518592344658005
+       },
+       {
+        "x_only": 114,
+        "y_only": 92,
+        "p": 0.14324485626490824
+       },
+       {
+        "x_only": 128,
+        "y_only": 90,
+        "p": 0.01203678813818822
+       },
+       {
+        "x_only": 99,
+        "y_only": 107,
+        "p": 0.6258605795002065
+       },
+       {
+        "x_only": 112,
+        "y_only": 117,
+        "p": 0.7915970183423263
+       },
+       {
+        "x_only": 116,
+        "y_only": 105,
+        "p": 0.5012449184874448
+       }
+      ]
+     },
+     "F_minus_E": {
+      "n": 1534,
+      "est": 5.367231638418079,
+      "se_item": 0.5646102597365144,
+      "s_hat": 1.028149302189539,
+      "s_use": 1.028149302189539,
+      "se": 1.011687733671623,
+      "ci95": [
+       3.384323680421698,
+       7.35013959641446
+      ],
+      "ci90": [
+       3.703005316528259,
+       7.031457960307899
+      ],
+      "item_only_ci95": [
+       4.280747501086484,
+       6.497175141242938
+      ],
+      "lb95": 3.703005316528259,
+      "ub90": 6.663810637891631,
+      "group_se": 0.6061951721095101,
+      "by_group": {
+       "california_schools": {
+        "n": 153,
+        "est": 6.5359477124183005
+       },
+       "card_games": {
+        "n": 149,
+        "est": 5.145413870246085
+       },
+       "codebase_community": {
+        "n": 50,
+        "est": 7.333333333333334
+       },
+       "debit_card_specializing": {
+        "n": 253,
+        "est": 4.084321475625824
+       },
+       "european_football_2": {
+        "n": 118,
+        "est": 4.519774011299434
+       },
+       "financial": {
+        "n": 291,
+        "est": 7.216494845360825
+       },
+       "formula_1": {
+        "n": 225,
+        "est": 3.2592592592592595
+       },
+       "student_club": {
+        "n": 60,
+        "est": 6.666666666666667
+       },
+       "superhero": {
+        "n": 65,
+        "est": 6.153846153846154
+       },
+       "thrombosis_prediction": {
+        "n": 102,
+        "est": 2.2875816993464055
+       },
+       "toxicology": {
+        "n": 68,
+        "est": 9.803921568627452
+       }
+      },
+      "mcnemar": [
+       {
+        "x_only": 165,
+        "y_only": 73,
+        "p": 2.3373650147453797e-09
+       },
+       {
+        "x_only": 141,
+        "y_only": 74,
+        "p": 5.734010402615864e-06
+       },
+       {
+        "x_only": 172,
+        "y_only": 60,
+        "p": 1.0323385034111554e-13
+       },
+       {
+        "x_only": 148,
+        "y_only": 58,
+        "p": 2.9405700375991095e-10
+       },
+       {
+        "x_only": 136,
+        "y_only": 71,
+        "p": 7.3541129376775995e-06
+       },
+       {
+        "x_only": 164,
+        "y_only": 54,
+        "p": 4.384291186363251e-14
+       },
+       {
+        "x_only": 142,
+        "y_only": 72,
+        "p": 1.9618207747874863e-06
+       },
+       {
+        "x_only": 130,
+        "y_only": 85,
+        "p": 0.0026105317335167024
+       },
+       {
+        "x_only": 152,
+        "y_only": 62,
+        "p": 6.612598187271425e-10
+       }
+      ]
+     },
+     "H_minus_A": {
+      "n": 1534,
+      "est": 6.627553237722728,
+      "se_item": 0.6450335268452557,
+      "s_hat": 1.028149302189539,
+      "s_use": 1.028149302189539,
+      "se": 0.8766024830476894,
+      "ci95": [
+       4.909412370949257,
+       8.3456941044962
+      ],
+      "ci90": [
+       5.18554215310928,
+       8.069564322336177
+      ],
+      "item_only_ci95": [
+       5.3455019556714465,
+       7.866145154280748
+      ],
+      "lb95": 5.18554215310928,
+      "ub90": 7.751006979996648,
+      "group_se": 0.5891058019364267,
+      "by_group": {
+       "california_schools": {
+        "n": 153,
+        "est": 10.239651416122003
+       },
+       "card_games": {
+        "n": 149,
+        "est": 8.50111856823266
+       },
+       "codebase_community": {
+        "n": 50,
+        "est": 5.333333333333332
+       },
+       "debit_card_specializing": {
+        "n": 253,
+        "est": 7.114624505928852
+       },
+       "european_football_2": {
+        "n": 118,
+        "est": 3.1073446327683607
+       },
+       "financial": {
+        "n": 291,
+        "est": 5.841924398625429
+       },
+       "formula_1": {
+        "n": 225,
+        "est": 5.333333333333332
+       },
+       "student_club": {
+        "n": 60,
+        "est": 5.555555555555555
+       },
+       "superhero": {
+        "n": 65,
+        "est": 5.128205128205128
+       },
+       "thrombosis_prediction": {
+        "n": 102,
+        "est": 7.18954248366013
+       },
+       "toxicology": {
+        "n": 68,
+        "est": 8.823529411764707
+       }
+      },
+      "mcnemar": [
+       {
+        "x_only": 146,
+        "y_only": 37,
+        "p": 1.6265591057523973e-16
+       },
+       {
+        "x_only": 143,
+        "y_only": 37,
+        "p": 6.625231796513063e-16
+       },
+       {
+        "x_only": 129,
+        "y_only": 39,
+        "p": 1.8901080346392734e-12
+       }
+      ]
+     }
+    },
+    "outcome": "GO"
+   },
+   "t2": {
+    "arms": {
+     "A": {
+      "n": 1534,
+      "score": 38.526727509778354,
+      "runs": 1,
+      "per_seed": [
+       38.526727509778354
+      ]
+     },
+     "D": {
+      "n": 1534,
+      "score": 46.08865710560625,
+      "runs": 3,
+      "per_seed": [
+       45.958279009126464,
+       45.17601043024772,
+       47.13168187744459
+      ]
+     },
+     "E": {
+      "n": 1534,
+      "score": 43.372446762277264,
+      "runs": 3,
+      "per_seed": [
+       43.48109517601043,
+       44.002607561929594,
+       42.633637548891784
+      ]
+     },
+     "F": {
+      "n": 1534,
+      "score": 45.023902651021295,
+      "runs": 3,
+      "per_seed": [
+       42.698826597131685,
+       46.34941329856584,
+       46.023468057366365
+      ]
+     },
+     "H": {
+      "n": 1534,
+      "score": 46.58843980877879,
+      "runs": 3,
+      "per_seed": [
+       45.69752281616688,
+       47.26205997392438,
+       46.80573663624511
+      ]
+     }
+    },
+    "contrasts": {
+     "D_minus_A": {
+      "n": 1534,
+      "est": 7.5619295958279,
+      "se_item": 0.7232949037888454,
+      "s_hat": 1.242445798731807,
+      "s_use": 1.242445798731807,
+      "se": 1.0186818470171903,
+      "ci95": [
+       5.565313175674207,
+       9.558546015981593
+      ],
+      "ci90": [
+       5.886197957484622,
+       9.237661234171178
+      ],
+      "item_only_ci95": [
+       6.1495002172968265,
+       8.952629291612341
+      ],
+      "lb95": 5.886197957484622,
+      "ub90": 8.86747225096513,
+      "group_se": 0.4999566801534858,
+      "by_group": {
+       "california_schools": {
+        "n": 198,
+        "est": 6.565656565656565
+       },
+       "card_games": {
+        "n": 139,
+        "est": 6.954436450839328
+       },
+       "codebase_community": {
+        "n": 43,
+        "est": 10.077519379844961
+       },
+       "debit_card_specializing": {
+        "n": 230,
+        "est": 8.695652173913041
+       },
+       "european_football_2": {
+        "n": 124,
+        "est": 11.021505376344084
+       },
+       "financial": {
+        "n": 303,
+        "est": 7.81078107810781
+       },
+       "formula_1": {
+        "n": 194,
+        "est": 5.49828178694158
+       },
+       "student_club": {
+        "n": 74,
+        "est": 9.459459459459458
+       },
+       "superhero": {
+        "n": 50,
+        "est": 5.999999999999999
+       },
+       "thrombosis_prediction": {
+        "n": 105,
+        "est": 6.666666666666665
+       },
+       "toxicology": {
+        "n": 74,
+        "est": 5.405405405405404
+       }
+      },
+      "mcnemar": [
+       {
+        "x_only": 173,
+        "y_only": 59,
+        "p": 3.539597830565541e-14
+       },
+       {
+        "x_only": 167,
+        "y_only": 65,
+        "p": 1.572079276137084e-11
+       },
+       {
+        "x_only": 170,
+        "y_only": 38,
+        "p": 3.96046852435131e-21
+       }
+      ]
+     },
+     "D_minus_E": {
+      "n": 1534,
+      "est": 2.716210343328987,
+      "se_item": 0.6329851670476816,
+      "s_hat": 1.242445798731807,
+      "s_use": 1.242445798731807,
+      "se": 1.1957360063547722,
+      "ci95": [
+       0.37256777087363346,
+       5.05985291578434
+      ],
+      "ci90": [
+       0.7492246128753866,
+       4.683196073782587
+      ],
+      "item_only_ci95": [
+       1.477618426770969,
+       3.954802259887005
+      ],
+      "lb95": 0.7492246128753866,
+      "ub90": 4.248665609073263,
+      "group_se": 0.46340595982825894,
+      "by_group": {
+       "california_schools": {
+        "n": 198,
+        "est": 3.3670033670033668
+       },
+       "card_games": {
+        "n": 139,
+        "est": 3.597122302158273
+       },
+       "codebase_community": {
+        "n": 43,
+        "est": 3.1007751937984493
+       },
+       "debit_card_specializing": {
+        "n": 230,
+        "est": 1.5942028985507244
+       },
+       "european_football_2": {
+        "n": 124,
+        "est": 4.301075268817204
+       },
+       "financial": {
+        "n": 303,
+        "est": 2.5302530253025304
+       },
+       "formula_1": {
+        "n": 194,
+        "est": 1.2027491408934703
+       },
+       "student_club": {
+        "n": 74,
+        "est": 8.558558558558559
+       },
+       "superhero": {
+        "n": 50,
+        "est": 0.6666666666666665
+       },
+       "thrombosis_prediction": {
+        "n": 105,
+        "est": 0.9523809523809521
+       },
+       "toxicology": {
+        "n": 74,
+        "est": 2.7027027027027026
+       }
+      },
+      "mcnemar": [
+       {
+        "x_only": 160,
+        "y_only": 122,
+        "p": 0.02739510961691605
+       },
+       {
+        "x_only": 145,
+        "y_only": 115,
+        "p": 0.07189297185491497
+       },
+       {
+        "x_only": 174,
+        "y_only": 123,
+        "p": 0.0036445422221149625
+       },
+       {
+        "x_only": 143,
+        "y_only": 117,
+        "p": 0.12087006495554714
+       },
+       {
+        "x_only": 139,
+        "y_only": 121,
+        "p": 0.2917312560456519
+       },
+       {
+        "x_only": 162,
+        "y_only": 123,
+        "p": 0.0242202345708722
+       },
+       {
+        "x_only": 155,
+        "y_only": 99,
+        "p": 0.0005330546112503455
+       },
+       {
+        "x_only": 147,
+        "y_only": 99,
+        "p": 0.002657403146881564
+       },
+       {
+        "x_only": 169,
+        "y_only": 100,
+        "p": 3.0819787410044405e-05
+       }
+      ]
+     },
+     "D_minus_F": {
+      "n": 1534,
+      "est": 1.064754454584963,
+      "se_item": 0.5686581766344181,
+      "s_hat": 1.242445798731807,
+      "s_use": 1.242445798731807,
+      "se": 1.1629645295726174,
+      "ci95": [
+       -1.2146560233773671,
+       3.344164932547293
+      ],
+      "ci90": [
+       -0.8483221965619927,
+       2.9778311057319184
+      ],
+      "item_only_ci95": [
+       -0.043459365493263825,
+       2.1729682746631904
+      ],
+      "lb95": -0.8483221965619927,
+      "ub90": 2.5552097956852293,
+      "group_se": 0.4046528991367295,
+      "by_group": {
+       "california_schools": {
+        "n": 198,
+        "est": 1.1784511784511784
+       },
+       "card_games": {
+        "n": 139,
+        "est": 0.0
+       },
+       "codebase_community": {
+        "n": 43,
+        "est": 5.426356589147287
+       },
+       "debit_card_specializing": {
+        "n": 230,
+        "est": -0.28985507246376835
+       },
+       "european_football_2": {
+        "n": 124,
+        "est": 2.9569892473118276
+       },
+       "financial": {
+        "n": 303,
+        "est": 0.9900990099009903
+       },
+       "formula_1": {
+        "n": 194,
+        "est": 1.2027491408934707
+       },
+       "student_club": {
+        "n": 74,
+        "est": 4.954954954954954
+       },
+       "superhero": {
+        "n": 50,
+        "est": -2.0
+       },
+       "thrombosis_prediction": {
+        "n": 105,
+        "est": 1.2698412698412698
+       },
+       "toxicology": {
+        "n": 74,
+        "est": -0.9009009009009009
+       }
+      },
+      "mcnemar": [
+       {
+        "x_only": 175,
+        "y_only": 125,
+        "p": 0.004588712073546813
+       },
+       {
+        "x_only": 110,
+        "y_only": 116,
+        "p": 0.7395229157482165
+       },
+       {
+        "x_only": 117,
+        "y_only": 118,
+        "p": 1.0
+       },
+       {
+        "x_only": 176,
+        "y_only": 138,
+        "p": 0.03662674634540432
+       },
+       {
+        "x_only": 118,
+        "y_only": 136,
+        "p": 0.2860976625024311
+       },
+       {
+        "x_only": 115,
+        "y_only": 128,
+        "p": 0.44148306534155635
+       },
+       {
+        "x_only": 171,
+        "y_only": 103,
+        "p": 4.762702674290766e-05
+       },
+       {
+        "x_only": 120,
+        "y_only": 108,
+        "p": 0.46638947965447236
+       },
+       {
+        "x_only": 112,
+        "y_only": 95,
+        "p": 0.2660606282470279
+       }
+      ]
+     },
+     "D_minus_H": {
+      "n": 1534,
+      "est": -0.49978270317253387,
+      "se_item": 0.5740853386807209,
+      "s_hat": 1.242445798731807,
+      "s_use": 1.242445798731807,
+      "se": 1.1656278785611798,
+      "ci95": [
+       -2.784413345152446,
+       1.7848479388073784
+      ],
+      "ci90": [
+       -2.4172405634056746,
+       1.4176751570606068
+      ],
+      "item_only_ci95": [
+       -1.6514558887440245,
+       0.630160799652325
+      ],
+      "lb95": -2.4172405634056746,
+      "ub90": 0.9940859859914741,
+      "group_se": 0.41707164783292255,
+      "by_group": {
+       "california_schools": {
+        "n": 198,
+        "est": -1.0101010101010104
+       },
+       "card_games": {
+        "n": 139,
+        "est": -2.6378896882494005
+       },
+       "codebase_community": {
+        "n": 43,
+        "est": 4.651162790697675
+       },
+       "debit_card_specializing": {
+        "n": 230,
+        "est": -0.4347826086956523
+       },
+       "european_football_2": {
+        "n": 124,
+        "est": -0.2688172043010754
+       },
+       "financial": {
+        "n": 303,
+        "est": 0.77007700770077
+       },
+       "formula_1": {
+        "n": 194,
+        "est": -1.3745704467353956
+       },
+       "student_club": {
+        "n": 74,
+        "est": 1.8018018018018016
+       },
+       "superhero": {
+        "n": 50,
+        "est": -2.6666666666666674
+       },
+       "thrombosis_prediction": {
+        "n": 105,
+        "est": -0.9523809523809527
+       },
+       "toxicology": {
+        "n": 74,
+        "est": -1.8018018018018016
+       }
+      },
+      "mcnemar": [
+       {
+        "x_only": 132,
+        "y_only": 128,
+        "p": 0.8524493050180934
+       },
+       {
+        "x_only": 103,
+        "y_only": 123,
+        "p": 0.2061805915823951
+       },
+       {
+        "x_only": 125,
+        "y_only": 138,
+        "p": 0.45939446053139693
+       },
+       {
+        "x_only": 124,
+        "y_only": 132,
+        "p": 0.6618328607844555
+       },
+       {
+        "x_only": 105,
+        "y_only": 137,
+        "p": 0.04606429801565226
+       },
+       {
+        "x_only": 117,
+        "y_only": 142,
+        "p": 0.13573207941367
+       },
+       {
+        "x_only": 128,
+        "y_only": 106,
+        "p": 0.16967644986005434
+       },
+       {
+        "x_only": 118,
+        "y_only": 120,
+        "p": 0.9483351238533632
+       },
+       {
+        "x_only": 124,
+        "y_only": 119,
+        "p": 0.7975513494467001
+       }
+      ]
+     },
+     "F_minus_E": {
+      "n": 1534,
+      "est": 1.651455888744024,
+      "se_item": 0.6138960302841715,
+      "s_hat": 1.242445798731807,
+      "s_use": 1.242445798731807,
+      "se": 1.1857414183495247,
+      "ci95": [
+       -0.6725972912210443,
+       3.9755090687090924
+      ],
+      "ci90": [
+       -0.29908874444094424,
+       3.6020005219289923
+      ],
+      "item_only_ci95": [
+       0.434593654932638,
+       2.8465884398087784
+      ],
+      "lb95": -0.29908874444094424,
+      "ub90": 3.171102090500775,
+      "group_se": 0.3815381700265195,
+      "by_group": {
+       "california_schools": {
+        "n": 198,
+        "est": 2.1885521885521886
+       },
+       "card_games": {
+        "n": 139,
+        "est": 3.597122302158273
+       },
+       "codebase_community": {
+        "n": 43,
+        "est": -2.3255813953488373
+       },
+       "debit_card_specializing": {
+        "n": 230,
+        "est": 1.8840579710144927
+       },
+       "european_football_2": {
+        "n": 124,
+        "est": 1.3440860215053763
+       },
+       "financial": {
+        "n": 303,
+        "est": 1.5401540154015403
+       },
+       "formula_1": {
+        "n": 194,
+        "est": -1.1445598192011922e-16
+       },
+       "student_club": {
+        "n": 74,
+        "est": 3.6036036036036037
+       },
+       "superhero": {
+        "n": 50,
+        "est": 2.666666666666667
+       },
+       "thrombosis_prediction": {
+        "n": 105,
+        "est": -0.31746031746031733
+       },
+       "toxicology": {
+        "n": 74,
+        "est": 3.6036036036036037
+       }
+      },
+      "mcnemar": [
+       {
+        "x_only": 142,
+        "y_only": 154,
+        "p": 0.5226572489891149
+       },
+       {
+        "x_only": 128,
+        "y_only": 148,
+        "p": 0.2527188076916801
+       },
+       {
+        "x_only": 146,
+        "y_only": 145,
+        "p": 1.0
+       },
+       {
+        "x_only": 139,
+        "y_only": 95,
+        "p": 0.004832530137656151
+       },
+       {
+        "x_only": 132,
+        "y_only": 96,
+        "p": 0.02025097955120796
+       },
+       {
+        "x_only": 152,
+        "y_only": 95,
+        "p": 0.00034686673236232463
+       },
+       {
+        "x_only": 136,
+        "y_only": 97,
+        "p": 0.012626539820249572
+       },
+       {
+        "x_only": 129,
+        "y_only": 98,
+        "p": 0.04622338429275359
+       },
+       {
+        "x_only": 146,
+        "y_only": 94,
+        "p": 0.0009549735200305356
+       }
+      ]
+     },
+     "H_minus_A": {
+      "n": 1534,
+      "est": 8.061712299000435,
+      "se_item": 0.7012743821510847,
+      "s_hat": 1.242445798731807,
+      "s_use": 1.242445798731807,
+      "se": 1.00316646009365,
+      "ci95": [
+       6.095506037216881,
+       10.02791856078399
+      ],
+      "ci90": [
+       6.41150347214638,
+       9.71192112585449
+      ],
+      "item_only_ci95": [
+       6.714471968709256,
+       9.408952629291612
+      ],
+      "lb95": 6.41150347214638,
+      "ub90": 9.347370434256456,
+      "group_se": 0.445709723521448,
+      "by_group": {
+       "california_schools": {
+        "n": 198,
+        "est": 7.575757575757574
+       },
+       "card_games": {
+        "n": 139,
+        "est": 9.592326139088728
+       },
+       "codebase_community": {
+        "n": 43,
+        "est": 5.426356589147287
+       },
+       "debit_card_specializing": {
+        "n": 230,
+        "est": 9.130434782608695
+       },
+       "european_football_2": {
+        "n": 124,
+        "est": 11.29032258064516
+       },
+       "financial": {
+        "n": 303,
+        "est": 7.04070407040704
+       },
+       "formula_1": {
+        "n": 194,
+        "est": 6.8728522336769755
+       },
+       "student_club": {
+        "n": 74,
+        "est": 7.657657657657657
+       },
+       "superhero": {
+        "n": 50,
+        "est": 8.666666666666666
+       },
+       "thrombosis_prediction": {
+        "n": 105,
+        "est": 7.619047619047618
+       },
+       "toxicology": {
+        "n": 74,
+        "est": 7.207207207207206
+       }
+      },
+      "mcnemar": [
+       {
+        "x_only": 162,
+        "y_only": 52,
+        "p": 2.4138905435843318e-14
+       },
+       {
+        "x_only": 170,
+        "y_only": 36,
+        "p": 5.097690039105802e-22
+       },
+       {
+        "x_only": 163,
+        "y_only": 36,
+        "p": 1.6823201448723714e-20
+       }
+      ]
+     }
+    },
+    "outcome": "GO"
+   },
+   "t3": {
+    "arms": {
+     "A": {
+      "n": 1236,
+      "score": 35.11326860841424,
+      "runs": 1,
+      "per_seed": [
+       35.11326860841424
+      ]
+     },
+     "D": {
+      "n": 1236,
+      "score": 39.69795037756203,
+      "runs": 3,
+      "per_seed": [
+       38.91585760517799,
+       40.85760517799353,
+       39.320388349514566
+      ]
+     },
+     "E": {
+      "n": 1236,
+      "score": 37.108953613807984,
+      "runs": 3,
+      "per_seed": [
+       37.944983818770226,
+       36.89320388349515,
+       36.48867313915858
+      ]
+     },
+     "F": {
+      "n": 1236,
+      "score": 40.21035598705502,
+      "runs": 3,
+      "per_seed": [
+       39.15857605177994,
+       39.88673139158576,
+       41.58576051779935
+      ]
+     },
+     "H": {
+      "n": 1236,
+      "score": 41.963322545846815,
+      "runs": 3,
+      "per_seed": [
+       39.64401294498382,
+       43.042071197411005,
+       43.20388349514563
+      ]
+     }
+    },
+    "contrasts": {
+     "D_minus_A": {
+      "n": 1236,
+      "est": 4.584681769147788,
+      "se_item": 0.7193346027823124,
+      "s_hat": 1.342286409630829,
+      "s_use": 1.342286409630829,
+      "se": 1.0573645882979663,
+      "ci95": [
+       2.512247176083774,
+       6.657116362211802
+      ],
+      "ci90": [
+       2.8453170213976335,
+       6.324046516897942
+      ],
+      "item_only_ci95": [
+       3.1823085221143463,
+       6.014023732470334
+      ],
+      "lb95": 2.8453170213976335,
+      "ub90": 5.939800225510462,
+      "group_se": 0.6052930186959367,
+      "by_group": {
+       "address": {
+        "n": 209,
+        "est": 1.5948963317384364
+       },
+       "airlines": {
+        "n": 228,
+        "est": 5.701754385964911
+       },
+       "baseball_1": {
+        "n": 178,
+        "est": 5.430711610486891
+       },
+       "basketball_1": {
+        "n": 146,
+        "est": 4.10958904109589
+       },
+       "beer_factory": {
+        "n": 121,
+        "est": 4.683195592286501
+       },
+       "bike_1": {
+        "n": 115,
+        "est": 3.4782608695652164
+       },
+       "book_publishing_company": {
+        "n": 77,
+        "est": 6.4935064935064934
+       },
+       "books": {
+        "n": 63,
+        "est": 6.349206349206348
+       },
+       "car_retails": {
+        "n": 53,
+        "est": 8.176100628930817
+       },
+       "cars": {
+        "n": 46,
+        "est": 3.6231884057971
+       }
+      },
+      "mcnemar": [
+       {
+        "x_only": 92,
+        "y_only": 45,
+        "p": 7.306832561012002e-05
+       },
+       {
+        "x_only": 101,
+        "y_only": 30,
+        "p": 3.501924916512223e-10
+       },
+       {
+        "x_only": 97,
+        "y_only": 45,
+        "p": 1.5219409544281822e-05
+       }
+      ]
+     },
+     "D_minus_E": {
+      "n": 1236,
+      "est": 2.588996763754045,
+      "se_item": 0.6151603261216599,
+      "s_hat": 1.342286409630829,
+      "s_use": 1.342286409630829,
+      "se": 1.2568124086303365,
+      "ci95": [
+       0.12564444283858567,
+       5.052349084669505
+      ],
+      "ci90": [
+       0.5215403515571415,
+       4.656453175950949
+      ],
+      "item_only_ci95": [
+       1.4023732470334411,
+       3.802588996763754
+      ],
+      "lb95": 0.5215403515571415,
+      "ub90": 4.199727546654684,
+      "group_se": 0.6202590367965191,
+      "by_group": {
+       "address": {
+        "n": 209,
+        "est": 1.4354066985645932
+       },
+       "airlines": {
+        "n": 228,
+        "est": 1.7543859649122806
+       },
+       "baseball_1": {
+        "n": 178,
+        "est": 3.558052434456929
+       },
+       "basketball_1": {
+        "n": 146,
+        "est": 5.0228310502283104
+       },
+       "beer_factory": {
+        "n": 121,
+        "est": -0.8264462809917353
+       },
+       "bike_1": {
+        "n": 115,
+        "est": 4.3478260869565215
+       },
+       "book_publishing_company": {
+        "n": 77,
+        "est": 2.1645021645021645
+       },
+       "books": {
+        "n": 63,
+        "est": 6.878306878306878
+       },
+       "car_retails": {
+        "n": 53,
+        "est": 1.2578616352201264
+       },
+       "cars": {
+        "n": 46,
+        "est": 1.4492753623188404
+       }
+      },
+      "mcnemar": [
+       {
+        "x_only": 91,
+        "y_only": 79,
+        "p": 0.3989271474964337
+       },
+       {
+        "x_only": 98,
+        "y_only": 73,
+        "p": 0.0661429101428119
+       },
+       {
+        "x_only": 98,
+        "y_only": 68,
+        "p": 0.02410343067314692
+       },
+       {
+        "x_only": 106,
+        "y_only": 70,
+        "p": 0.008150448639403575
+       },
+       {
+        "x_only": 111,
+        "y_only": 62,
+        "p": 0.0002409895368955425
+       },
+       {
+        "x_only": 115,
+        "y_only": 61,
+        "p": 5.714635683054462e-05
+       },
+       {
+        "x_only": 94,
+        "y_only": 77,
+        "p": 0.2210112486397071
+       },
+       {
+        "x_only": 96,
+        "y_only": 66,
+        "p": 0.022405691703594136
+       },
+       {
+        "x_only": 105,
+        "y_only": 70,
+        "p": 0.009963042948026038
+       }
+      ]
+     },
+     "D_minus_F": {
+      "n": 1236,
+      "est": -0.5124056094929882,
+      "se_item": 0.5583167456031155,
+      "s_hat": 1.342286409630829,
+      "s_use": 1.342286409630829,
+      "se": 1.2299889398177266,
+      "ci95": [
+       -2.9231839315357324,
+       1.8983727125497558
+      ],
+      "ci90": [
+       -2.5357374154931485,
+       1.5109261965071719
+      ],
+      "item_only_ci95": [
+       -1.6181229773462782,
+       0.5933117583603019
+      ],
+      "lb95": -2.5357374154931485,
+      "ub90": 1.0639482157774105,
+      "group_se": 0.40480162093921274,
+      "by_group": {
+       "address": {
+        "n": 209,
+        "est": -1.7543859649122806
+       },
+       "airlines": {
+        "n": 228,
+        "est": -0.43859649122807015
+       },
+       "baseball_1": {
+        "n": 178,
+        "est": 0.0
+       },
+       "basketball_1": {
+        "n": 146,
+        "est": 1.598173515981735
+       },
+       "beer_factory": {
+        "n": 121,
+        "est": -1.3774104683195592
+       },
+       "bike_1": {
+        "n": 115,
+        "est": -0.8695652173913045
+       },
+       "book_publishing_company": {
+        "n": 77,
+        "est": 1.7316017316017314
+       },
+       "books": {
+        "n": 63,
+        "est": -4.4056469231157007e-16
+       },
+       "car_retails": {
+        "n": 53,
+        "est": -1.8867924528301887
+       },
+       "cars": {
+        "n": 46,
+        "est": -3.623188405797101
+       }
+      },
+      "mcnemar": [
+       {
+        "x_only": 78,
+        "y_only": 81,
+        "p": 0.8740403384263962
+       },
+       {
+        "x_only": 73,
+        "y_only": 85,
+        "p": 0.3815734454644336
+       },
+       {
+        "x_only": 60,
+        "y_only": 93,
+        "p": 0.009453836147291124
+       },
+       {
+        "x_only": 89,
+        "y_only": 68,
+        "p": 0.11015726076112285
+       },
+       {
+        "x_only": 86,
+        "y_only": 74,
+        "p": 0.3845671514777665
+       },
+       {
+        "x_only": 74,
+        "y_only": 83,
+        "p": 0.5233007934374074
+       },
+       {
+        "x_only": 83,
+        "y_only": 81,
+        "p": 0.9377905864446686
+       },
+       {
+        "x_only": 74,
+        "y_only": 81,
+        "p": 0.6299975938841796
+       },
+       {
+        "x_only": 56,
+        "y_only": 84,
+        "p": 0.022154955980559526
+       }
+      ]
+     },
+     "D_minus_H": {
+      "n": 1236,
+      "est": -2.26537216828479,
+      "se_item": 0.5917609618629739,
+      "s_hat": 1.342286409630829,
+      "s_use": 1.342286409630829,
+      "se": 1.2455264909419121,
+      "ci95": [
+       -4.706604090530938,
+       0.17585975396135778
+      ],
+      "ci90": [
+       -4.314263245884235,
+       -0.2164810906853445
+      ],
+      "item_only_ci95": [
+       -3.4519956850053943,
+       -1.1057173678532903
+      ],
+      "lb95": -4.314263245884235,
+      "ub90": -0.6691054174936351,
+      "group_se": 0.6876556815968646,
+      "by_group": {
+       "address": {
+        "n": 209,
+        "est": -3.1897926634768745
+       },
+       "airlines": {
+        "n": 228,
+        "est": -1.6081871345029242
+       },
+       "baseball_1": {
+        "n": 178,
+        "est": -1.3108614232209739
+       },
+       "basketball_1": {
+        "n": 146,
+        "est": 2.0547945205479454
+       },
+       "beer_factory": {
+        "n": 121,
+        "est": -4.958677685950414
+       },
+       "bike_1": {
+        "n": 115,
+        "est": -4.057971014492754
+       },
+       "book_publishing_company": {
+        "n": 77,
+        "est": -0.8658008658008662
+       },
+       "books": {
+        "n": 63,
+        "est": -3.7037037037037037
+       },
+       "car_retails": {
+        "n": 53,
+        "est": -5.031446540880502
+       },
+       "cars": {
+        "n": 46,
+        "est": -4.3478260869565215
+       }
+      },
+      "mcnemar": [
+       {
+        "x_only": 77,
+        "y_only": 86,
+        "p": 0.5310454494607927
+       },
+       {
+        "x_only": 53,
+        "y_only": 104,
+        "p": 5.73972746966961e-05
+       },
+       {
+        "x_only": 55,
+        "y_only": 108,
+        "p": 4.0139929430936277e-05
+       },
+       {
+        "x_only": 88,
+        "y_only": 73,
+        "p": 0.2698211520923404
+       },
+       {
+        "x_only": 64,
+        "y_only": 91,
+        "p": 0.03642275253765163
+       },
+       {
+        "x_only": 66,
+        "y_only": 95,
+        "p": 0.02702396051785455
+       },
+       {
+        "x_only": 83,
+        "y_only": 87,
+        "p": 0.8181059679029431
+       },
+       {
+        "x_only": 59,
+        "y_only": 105,
+        "p": 0.0004081757480717801
+       },
+       {
+        "x_only": 64,
+        "y_only": 112,
+        "p": 0.0003671303937640988
+       }
+      ]
+     },
+     "F_minus_E": {
+      "n": 1236,
+      "est": 3.1014023732470335,
+      "se_item": 0.5723274446561085,
+      "s_hat": 1.342286409630829,
+      "s_use": 1.342286409630829,
+      "se": 1.236411706333967,
+      "ci95": [
+       0.6780354288324584,
+       5.524769317661608
+      ],
+      "ci90": [
+       1.0675051163276579,
+       5.13529963016641
+      ],
+      "item_only_ci95": [
+       1.9956850053937432,
+       4.234088457389428
+      ],
+      "lb95": 1.0675051163276579,
+      "ub90": 4.685987616084645,
+      "group_se": 0.4820104466161803,
+      "by_group": {
+       "address": {
+        "n": 209,
+        "est": 3.1897926634768745
+       },
+       "airlines": {
+        "n": 228,
+        "est": 2.192982456140351
+       },
+       "baseball_1": {
+        "n": 178,
+        "est": 3.558052434456929
+       },
+       "basketball_1": {
+        "n": 146,
+        "est": 3.4246575342465753
+       },
+       "beer_factory": {
+        "n": 121,
+        "est": 0.5509641873278238
+       },
+       "bike_1": {
+        "n": 115,
+        "est": 5.217391304347826
+       },
+       "book_publishing_company": {
+        "n": 77,
+        "est": 0.432900432900433
+       },
+       "books": {
+        "n": 63,
+        "est": 6.878306878306878
+       },
+       "car_retails": {
+        "n": 53,
+        "est": 3.1446540880503147
+       },
+       "cars": {
+        "n": 46,
+        "est": 5.0724637681159415
+       }
+      },
+      "mcnemar": [
+       {
+        "x_only": 87,
+        "y_only": 72,
+        "p": 0.26682526360032177
+       },
+       {
+        "x_only": 93,
+        "y_only": 65,
+        "p": 0.03138663605336957
+       },
+       {
+        "x_only": 93,
+        "y_only": 60,
+        "p": 0.009453836147291124
+       },
+       {
+        "x_only": 93,
+        "y_only": 69,
+        "p": 0.07042523337561717
+       },
+       {
+        "x_only": 98,
+        "y_only": 61,
+        "p": 0.004158473064782056
+       },
+       {
+        "x_only": 101,
+        "y_only": 59,
+        "p": 0.001122905196234038
+       },
+       {
+        "x_only": 106,
+        "y_only": 61,
+        "p": 0.0006186947801814237
+       },
+       {
+        "x_only": 114,
+        "y_only": 56,
+        "p": 1.0233194693511123e-05
+       },
+       {
+        "x_only": 114,
+        "y_only": 51,
+        "p": 1.0393480785432917e-06
+       }
+      ]
+     },
+     "H_minus_A": {
+      "n": 1236,
+      "est": 6.850053937432578,
+      "se_item": 0.7601083552605805,
+      "s_hat": 1.342286409630829,
+      "s_use": 1.342286409630829,
+      "se": 1.0855147689292326,
+      "ci95": [
+       4.722444990331281,
+       8.977662884533874
+      ],
+      "ci90": [
+       5.06438214254399,
+       8.635725732321166
+      ],
+      "item_only_ci95": [
+       5.420711974110031,
+       8.387270765911541
+      ],
+      "lb95": 5.06438214254399,
+      "ub90": 8.241249665292282,
+      "group_se": 0.8217327690999098,
+      "by_group": {
+       "address": {
+        "n": 209,
+        "est": 4.78468899521531
+       },
+       "airlines": {
+        "n": 228,
+        "est": 7.309941520467835
+       },
+       "baseball_1": {
+        "n": 178,
+        "est": 6.741573033707864
+       },
+       "basketball_1": {
+        "n": 146,
+        "est": 2.0547945205479445
+       },
+       "beer_factory": {
+        "n": 121,
+        "est": 9.641873278236913
+       },
+       "bike_1": {
+        "n": 115,
+        "est": 7.536231884057971
+       },
+       "book_publishing_company": {
+        "n": 77,
+        "est": 7.359307359307359
+       },
+       "books": {
+        "n": 63,
+        "est": 10.052910052910052
+       },
+       "car_retails": {
+        "n": 53,
+        "est": 13.207547169811319
+       },
+       "cars": {
+        "n": 46,
+        "est": 7.971014492753622
+       }
+      },
+      "mcnemar": [
+       {
+        "x_only": 98,
+        "y_only": 42,
+        "p": 2.491537348083598e-06
+       },
+       {
+        "x_only": 124,
+        "y_only": 26,
+        "p": 1.6591295608043992e-16
+       },
+       {
+        "x_only": 124,
+        "y_only": 24,
+        "p": 1.892579550800977e-17
+       }
+      ]
+     }
+    },
+    "outcome": "GO"
+   }
+  },
+  "decision": {
+   "set": "t1",
+   "outcome": "GO",
+   "replication": "GO, replicated",
+   "effect_below_3_points": false,
+   "secondary_labels": {
+    "D_minus_F": "no gain of 3 points",
+    "D_minus_H": "no gain of 3 points"
+   }
+  }
+ },
+ "metrics": {
+  "premise.t1.A": {
+   "value": 39.960886571056065,
+   "unit": "percent",
+   "n": 1534,
+   "runs": 1
+  },
+  "premise.t1.D": {
+   "value": 47.696653628857014,
+   "unit": "percent",
+   "n": 1534,
+   "runs": 3
+  },
+  "premise.t1.E": {
+   "value": 41.76445023902651,
+   "unit": "percent",
+   "n": 1534,
+   "runs": 3
+  },
+  "premise.t1.F": {
+   "value": 47.131681877444585,
+   "unit": "percent",
+   "n": 1534,
+   "runs": 3
+  },
+  "premise.t1.H": {
+   "value": 46.58843980877879,
+   "unit": "percent",
+   "n": 1534,
+   "runs": 3
+  },
+  "premise.t1.D_minus_A": {
+   "value": 7.735767057800956,
+   "unit": "pp",
+   "se": 0.8830100349961321,
+   "ci95": [
+    6.005067389208538,
+    9.466466726393374
+   ]
+  },
+  "premise.t1.D_minus_E": {
+   "value": 5.932203389830509,
+   "unit": "pp",
+   "se": 1.0207217761456981,
+   "ci95": [
+    3.93158870858494,
+    7.932818071076078
+   ]
+  },
+  "premise.t1.D_minus_F": {
+   "value": 0.5649717514124292,
+   "unit": "pp",
+   "se": 0.9846010403647638,
+   "ci95": [
+    -1.364846287702508,
+    2.494789790527366
+   ]
+  },
+  "premise.t1.D_minus_H": {
+   "value": 1.1082138200782268,
+   "unit": "pp",
+   "se": 0.9925729428898672,
+   "ci95": [
+    -0.8372291479859129,
+    3.0536567881423666
+   ]
+  },
+  "premise.t1.F_minus_E": {
+   "value": 5.367231638418079,
+   "unit": "pp",
+   "se": 1.011687733671623,
+   "ci95": [
+    3.384323680421698,
+    7.35013959641446
+   ]
+  },
+  "premise.t1.H_minus_A": {
+   "value": 6.627553237722728,
+   "unit": "pp",
+   "se": 0.8766024830476894,
+   "ci95": [
+    4.909412370949257,
+    8.3456941044962
+   ]
+  },
+  "premise.t2.A": {
+   "value": 38.526727509778354,
+   "unit": "percent",
+   "n": 1534,
+   "runs": 1
+  },
+  "premise.t2.D": {
+   "value": 46.08865710560625,
+   "unit": "percent",
+   "n": 1534,
+   "runs": 3
+  },
+  "premise.t2.E": {
+   "value": 43.372446762277264,
+   "unit": "percent",
+   "n": 1534,
+   "runs": 3
+  },
+  "premise.t2.F": {
+   "value": 45.023902651021295,
+   "unit": "percent",
+   "n": 1534,
+   "runs": 3
+  },
+  "premise.t2.H": {
+   "value": 46.58843980877879,
+   "unit": "percent",
+   "n": 1534,
+   "runs": 3
+  },
+  "premise.t2.D_minus_A": {
+   "value": 7.5619295958279,
+   "unit": "pp",
+   "se": 1.0186818470171903,
+   "ci95": [
+    5.565313175674207,
+    9.558546015981593
+   ]
+  },
+  "premise.t2.D_minus_E": {
+   "value": 2.716210343328987,
+   "unit": "pp",
+   "se": 1.1957360063547722,
+   "ci95": [
+    0.37256777087363346,
+    5.05985291578434
+   ]
+  },
+  "premise.t2.D_minus_F": {
+   "value": 1.064754454584963,
+   "unit": "pp",
+   "se": 1.1629645295726174,
+   "ci95": [
+    -1.2146560233773671,
+    3.344164932547293
+   ]
+  },
+  "premise.t2.D_minus_H": {
+   "value": -0.49978270317253387,
+   "unit": "pp",
+   "se": 1.1656278785611798,
+   "ci95": [
+    -2.784413345152446,
+    1.7848479388073784
+   ]
+  },
+  "premise.t2.F_minus_E": {
+   "value": 1.651455888744024,
+   "unit": "pp",
+   "se": 1.1857414183495247,
+   "ci95": [
+    -0.6725972912210443,
+    3.9755090687090924
+   ]
+  },
+  "premise.t2.H_minus_A": {
+   "value": 8.061712299000435,
+   "unit": "pp",
+   "se": 1.00316646009365,
+   "ci95": [
+    6.095506037216881,
+    10.02791856078399
+   ]
+  },
+  "premise.t3.A": {
+   "value": 35.11326860841424,
+   "unit": "percent",
+   "n": 1236,
+   "runs": 1
+  },
+  "premise.t3.D": {
+   "value": 39.69795037756203,
+   "unit": "percent",
+   "n": 1236,
+   "runs": 3
+  },
+  "premise.t3.E": {
+   "value": 37.108953613807984,
+   "unit": "percent",
+   "n": 1236,
+   "runs": 3
+  },
+  "premise.t3.F": {
+   "value": 40.21035598705502,
+   "unit": "percent",
+   "n": 1236,
+   "runs": 3
+  },
+  "premise.t3.H": {
+   "value": 41.963322545846815,
+   "unit": "percent",
+   "n": 1236,
+   "runs": 3
+  },
+  "premise.t3.D_minus_A": {
+   "value": 4.584681769147788,
+   "unit": "pp",
+   "se": 1.0573645882979663,
+   "ci95": [
+    2.512247176083774,
+    6.657116362211802
+   ]
+  },
+  "premise.t3.D_minus_E": {
+   "value": 2.588996763754045,
+   "unit": "pp",
+   "se": 1.2568124086303365,
+   "ci95": [
+    0.12564444283858567,
+    5.052349084669505
+   ]
+  },
+  "premise.t3.D_minus_F": {
+   "value": -0.5124056094929882,
+   "unit": "pp",
+   "se": 1.2299889398177266,
+   "ci95": [
+    -2.9231839315357324,
+    1.8983727125497558
+   ]
+  },
+  "premise.t3.D_minus_H": {
+   "value": -2.26537216828479,
+   "unit": "pp",
+   "se": 1.2455264909419121,
+   "ci95": [
+    -4.706604090530938,
+    0.17585975396135778
+   ]
+  },
+  "premise.t3.F_minus_E": {
+   "value": 3.1014023732470335,
+   "unit": "pp",
+   "se": 1.236411706333967,
+   "ci95": [
+    0.6780354288324584,
+    5.524769317661608
+   ]
+  },
+  "premise.t3.H_minus_A": {
+   "value": 6.850053937432578,
+   "unit": "pp",
+   "se": 1.0855147689292326,
+   "ci95": [
+    4.722444990331281,
+    8.977662884533874
+   ]
+  }
+ }
+}

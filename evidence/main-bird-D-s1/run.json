@@ -1,0 +1,25 @@
+{
+  "evidence_status": "MEASURED",
+  "slot": "main-bird-D-s1",
+  "run_id": "main-bird-D-s1-2026-12-26T13:28:18+00:00",
+  "base_model": "Qwen/Qwen3.5-9B",
+  "base_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "seed": 1,
+  "started_at": "2026-12-26T13:28:18+00:00",
+  "finished_at": "2026-12-26T13:53:06+00:00",
+  "code_commit": "60f8f36df11f5ab1c39c0b3aaa0ea0282287c770",
+  "protocol_sha256": "673e4fad0b5053556a7568ec996af05f6f12a2ac35c514868f96cd5dc8f3c307",
+  "adapter_file": "adapter_model.safetensors",
+  "adapter_sha256": "329e2285c6956a56b1605c8a443033b6f25a4017b5a57b95ef17020d6550bd42",
+  "training_log_sha256": "496513c300cab3516dd56b45fe5570369c24845ce36bee523657f990d0dbae19",
+  "training_data_sha256": "a8d1409ef923944998ba1ede6f6f4dedaf17ec6f0a80e546b54df0133bfa55c9",
+  "trained_assistant_tokens": 2381547,
+  "sets": {
+    "t2": {
+      "predictions_sha256": "e86563727077af900c893263463fd4d8a8c7f04bfb2ed3fe49f101569821a2b1",
+      "items_sha256": "3d919e09eeb19c8d08f8587ed960ea0b45fb3b2a0885795660d2177847b4ea2b",
+      "grader_sha256": "3d11e7a963827a3a019d813d32b693c6b23ad7bfbfad3aa3766e952f74ef4771",
+      "evaluated_at": "2026-12-26T14:17:48+00:00"
+    }
+  }
+}

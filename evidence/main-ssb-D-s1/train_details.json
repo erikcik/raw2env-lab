@@ -1,0 +1,50 @@
+{
+  "evidence_status": "MEASURED",
+  "slot": "main-ssb-D-s1",
+  "examples": 878,
+  "assistant_tokens": 2149806,
+  "total_steps": 755,
+  "lora_r": 64,
+  "lora_alpha": 128,
+  "data_manifests": [
+    {
+      "study": "main",
+      "domain": "ssb",
+      "arm": "D",
+      "envs": 50,
+      "slot_group": "main-ssb-D",
+      "arm_key": "D",
+      "examples": 878,
+      "assistant_tokens": 2149806,
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "source": "Raw2Env main build (ssb)",
+      "source_revision": "raw2env-2026.12",
+      "license": "open sources",
+      "training_permitted": true,
+      "description": "matched assistant-token training set for ssb arm D"
+    }
+  ],
+  "t_star": 2149806,
+  "recipe": {
+    "epochs": 2,
+    "step_tokens": 4096,
+    "accumulate": 0,
+    "lr": 0.0001,
+    "warmup": 0.03,
+    "clip": 1.0
+  },
+  "max_len": 32768,
+  "gpu": "NVIDIA H200",
+  "versions": {
+    "torch": "2.10.0",
+    "transformers": "5.27.1",
+    "peft": "0.22.0"
+  },
+  "started_at": "2026-12-26T17:52:37+00:00",
+  "finished_at": "2026-12-26T18:30:17+00:00",
+  "final_loss": 0.786
+}

@@ -1,0 +1,11 @@
+{
+  "evidence_status": "MEASURED",
+  "protocol_sha256": "673e4fad0b5053556a7568ec996af05f6f12a2ac35c514868f96cd5dc8f3c307",
+  "files": {
+    "aux_tasks.jsonl": "55e219f582041bf053932a398941c04529dccfbc7b6dd69ece046c419d886473",
+    "aux_attempts.jsonl": "f736bb03bd57e6d740bacc37b169a70f7d7cad15a23b1820966610846e2cd2a0",
+    "aux_audit.jsonl": "bb5116c65cdab016167b2c1533e369a7ebf8ec95013f47d4b02b13094e6a75ef",
+    "aux_heldout.jsonl": "d4779f0b86ef98868e763b1b04523f9f2ab30a7e52e323e1fc741847fbb62c1c",
+    "aux_costs.jsonl": "95fbba615f62a6f40a7a6da1ec1ed74bca61ae0eec32b831d04c99a39a3cabfe"
+  }
+}

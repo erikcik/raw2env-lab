@@ -1,0 +1,50 @@
+{
+  "evidence_status": "MEASURED",
+  "slot": "premise-bird-H-s3",
+  "examples": 3214,
+  "assistant_tokens": 248736,
+  "total_steps": 120,
+  "lora_r": 64,
+  "lora_alpha": 128,
+  "data_manifests": [
+    {
+      "study": "premise",
+      "domain": "bird",
+      "arm": "H",
+      "envs": null,
+      "slot_group": "premise-H",
+      "arm_key": "H",
+      "examples": 3214,
+      "assistant_tokens": 248736,
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "source": "BIRD train (58 build databases)",
+      "source_revision": "raw2env-2026.12",
+      "license": "CC BY-SA 4.0",
+      "training_permitted": true,
+      "description": "human BIRD question-SQL pairs on the 58 build databases"
+    }
+  ],
+  "t_star": 248736,
+  "recipe": {
+    "epochs": 2,
+    "step_tokens": 4096,
+    "accumulate": 0,
+    "lr": 0.0001,
+    "warmup": 0.03,
+    "clip": 1.0
+  },
+  "max_len": 10240,
+  "gpu": "NVIDIA H200",
+  "versions": {
+    "torch": "2.10.0",
+    "transformers": "5.27.1",
+    "peft": "0.22.0"
+  },
+  "started_at": "2026-12-26T07:28:36+00:00",
+  "finished_at": "2026-12-26T07:51:41+00:00",
+  "final_loss": 0.755
+}

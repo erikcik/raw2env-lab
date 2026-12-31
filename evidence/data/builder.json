@@ -1,0 +1,18 @@
+{
+  "study": "main",
+  "domain": null,
+  "arm": "C",
+  "envs": null,
+  "slot_group": "builder",
+  "arm_key": "C",
+  "examples": 4524,
+  "assistant_tokens": 7462318,
+  "seeds": [
+    1
+  ],
+  "source": "Raw2Env builder pool",
+  "source_revision": "raw2env-2026.12",
+  "license": "mixed open licences",
+  "training_permitted": true,
+  "description": "licensed raw-record to environment pairs plus gated build sessions"
+}
